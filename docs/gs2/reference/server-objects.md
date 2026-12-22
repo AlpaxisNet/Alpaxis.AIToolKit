@@ -9,7 +9,7 @@ This page is the index and holds the rules every object shares. The members are 
 | [Player](server-objects-player.md) | `TServerPlayer`: `player`, `findplayer(...)`, `new TServerPlayer(account)` |
 | [NPCs and weapons](server-objects-npc.md) | `TServerNPC` (`this` in an NPC) and `TServerWeapon` (`this` in a weapon), the show-image objects |
 | [Levels and gmaps](server-objects-level.md) | `TServerLevel` (`level`, `findlevel`), tile layers, signs, chests, links, level collections |
-| [Variables, strings and arrays](server-objects-vars.md) | `TGraalVar` members that every object has, string methods, array methods |
+| [Variables, strings and arrays](server-objects-vars.md) | `TScriptVar` members that every object has, string methods, array methods |
 | [Discord bots](discord-bots.md) | `TDiscordBot`, `TDiscordRequest`: slash commands, messages, buttons, moderation |
 | [Kingdoms](kingdoms.md) | `TKingdom`, `TKingdomRank`, `TKingdomMember` and the kingdom functions |
 | [Other objects](server-objects-other.md) | the `server` object, `TSocket`, `THTTPServer`, `TCURLRequest`/`THTTPRequest`, SQL requests, ping requests, random generators, drawing panels, flag groups, call stack entries |
@@ -48,10 +48,10 @@ This page is the index and holds the rules every object shares. The members are 
 Members are registered per type and inherited:
 
 ```
-TServerPlayer -> Player -> GaniObj (shared character members) -> Script -> TGraalVar members
-TServerNPC (level NPC) -> GaniObj -> Script -> TGraalVar members
+TServerPlayer -> Player -> GaniObj (shared character members) -> Script -> TScriptVar members
+TServerNPC (level NPC) -> GaniObj -> Script -> TScriptVar members
 TServerWeapon -> TServerNPC members, minus a list of excluded ones
-TServerLevel (level or gmap) -> TGraalVar members
+TServerLevel (level or gmap) -> TScriptVar members
 ```
 
 - A name is found first on the object's own table, then on its parent's. A child that registers the same name replaces the parent's member, setter included.
@@ -91,7 +91,7 @@ Setting a player property calls the player's property sender: the new value is s
 |--------|------------------------|
 | a player | `TServerPlayer` |
 | a weapon | `TServerWeapon` |
-| a plain object or other variable | its object type name (`TGraalVar`, or `TStaticVar` for a static variable) |
+| a plain object or other variable | its object type name (`TScriptVar`, or `TStaticVar` for a static variable) |
 | a string value | the empty text |
 | a socket | `TSocket` |
 | an HTTP server | `THTTPServer` |
@@ -119,7 +119,7 @@ These members exist in the NPC-Server help but are **not registered** on the Alp
 | level | `getz` | the GS1 form exists and always returns 0 (levels have no ground height) |
 | level | `testplayer` | listed as a client-only name; does nothing |
 | any variable | `ignoreevents`, `loadini`, `timershow` | not registered |
-| socket | `requesturlasgamefile`, `adddnsentry`, `usegraalsockets` (binding with it fails) | see [Other objects](server-objects-other.md) |
+| socket | `requesturlasgamefile`, `adddnsentry`, `usegamesockets` (binding with it fails) | see [Other objects](server-objects-other.md) |
 | level | `tiledefs`, images of a level | not implemented |
 
 Also `player.maxhearts`, `this.maxhearts` and `player.iscarrying` (used in some examples of [Functions reference](functions-reference.md) and [Events reference](events-reference.md)) are **not registered** on the server: use `player.fullhearts` or `player.maxhp`, and the `carries*` members (`carriesbush` ... `carriesnpc`). `iscarrying` is a client-side variable.

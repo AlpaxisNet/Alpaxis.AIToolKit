@@ -46,6 +46,7 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - `join()` works for the side it is written on: a class with a client part needs a `join()` after `//#CLIENTSIDE` too.
 - **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: a gani that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
 - Values inside a `new Gui...Profile` block must be literals.
+- Client 7.022 renamed `graalversion` to `gameversion`, `GraalControl` to `GameControl`, `$pref::Graal::` to `$pref::game::` and more. The old names are being removed and then fail without a message. Never write them; list: `docs/gs2/reference/renamed-names.md`, whole server: skill `alpaxis-convert-names`.
 - The only header is `//#CLIENTSIDE`; there is no `//#GS2` line.
 
 ## After writing

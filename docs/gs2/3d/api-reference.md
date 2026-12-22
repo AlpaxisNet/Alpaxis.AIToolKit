@@ -6,7 +6,7 @@ Every name a client script can use on an Alpaxis 3D server, with the page that e
 
 | Name | Kind | Page |
 | --- | --- | --- |
-| `isgraal3d` | boolean | [Scenes and assets](scenes-and-assets.md#joining-a-3d-server) |
+| `isgame3d` | boolean | [Scenes and assets](scenes-and-assets.md#joining-a-3d-server) |
 | `ServerConnection`, `ServerConnection.camera` | object variables | [Objects and events](objects-and-events.md#the-object-tree), [Camera and input](camera-and-input.md#the-camera) |
 | `MissionGroup` | iterable object | [Objects and events](objects-and-events.md#the-object-tree) |
 | `GlobalActionMap` | object | [Camera and input](camera-and-input.md#actionmap) |
@@ -19,7 +19,7 @@ Every name a client script can use on an Alpaxis 3D server, with the page that e
 
 | Class | Parent | Members | Page |
 | --- | --- | --- | --- |
-| `SimObject` | `TGraalVar` | | [Objects and events](objects-and-events.md#the-object-tree) |
+| `SimObject` | `TScriptVar` | | [Objects and events](objects-and-events.md#the-object-tree) |
 | `SimGroup` | `SimObject` | the objects of a group, iterable | same |
 | `GameConnection` | `SimGroup` | `camera` | same |
 | `SceneObject` | `SimObject` | `position`, `forwardvector` | [SceneObject](objects-and-events.md#sceneobject) |
@@ -29,7 +29,7 @@ Every name a client script can use on an Alpaxis 3D server, with the page that e
 | `Sun` | `SimObject` | `direction`, `color`, `ambient` | [Sun](sky-sun-and-shaders.md#sun) |
 | `ActionMap` | | `bind`, `unbind`, `getbinding`, `getcommand`, `push`, `pop`, `save`, `load` | [ActionMap](camera-and-input.md#actionmap) |
 | `Terraformer` | | `loadgreyscale`, `savegreyscale`, `setterrain` | [Terraformer](controls-and-editors.md#terraformer) |
-| `GuiGraal3DCtrl`, `GuiInputCtrl` | `GuiControl` | none of their own | [Controls](controls-and-editors.md) |
+| `GuiGame3DCtrl`, `GuiInputCtrl` | `GuiControl` | none of their own | [Controls](controls-and-editors.md) |
 | `GuiShapeNameHud` | `GuiControl` | label and damage-text settings | [GuiShapeNameHud](controls-and-editors.md#guishapenamehud) |
 | `GuiPlayerView` | `GuiControl` | `shape`, `shapeobject`, `modelrotx`, `modelrotz`, `cameraz`, light colors | [GuiPlayerView](controls-and-editors.md#guiplayerview) |
 | `GuiMapOverviewCtrl` | `GuiBitmapCtrl` | `mapalpha`, `pointsize` | [GuiMapOverviewCtrl](controls-and-editors.md#guimapoverviewctrl) |
@@ -37,11 +37,11 @@ Every name a client script can use on an Alpaxis 3D server, with the page that e
 | `EditManager` | `GuiControl` | named by the engine, no script members listed | |
 | `DynamicShapeReplicator` | `GameObject` | named by the engine, no script members listed | |
 
-The classes `GameMovementInterpolate`, `GameMovementList`, `GameMovementRigid` and `TMovementRigid` (all `TGraalVar`) are what [`movetype`](movement-and-queries.md#movetype) makes; they have no members a script can call.
+The classes `GameMovementInterpolate`, `GameMovementList`, `GameMovementRigid` and `TMovementRigid` (all `TScriptVar`) are what [`movetype`](movement-and-queries.md#movetype) makes; they have no members a script can call.
 
 ## Events
 
-All in [Objects and events](objects-and-events.md#events): `onGraal3DLoginStep`, `onGhostAlwaysStarted`, `onGhostAlwaysObjectReceived`, `onRCChat`, `onRPGMessage`, `onAdd`, `onRemove`, `onMount`, `onUnmount`, `onCollision`, `onImpact`, `onEnterLiquid`, `onLeaveLiquid`, `onEndAnimation`, `onInputEvent`, plus the editors' `onGuiUpdate`, `onClick`, `onDblClick` and `onRightClick`.
+All in [Objects and events](objects-and-events.md#events): `onGame3DLoginStep`, `onGhostAlwaysStarted`, `onGhostAlwaysObjectReceived`, `onRCChat`, `onRPGMessage`, `onAdd`, `onRemove`, `onMount`, `onUnmount`, `onCollision`, `onImpact`, `onEnterLiquid`, `onLeaveLiquid`, `onEndAnimation`, `onInputEvent`, plus the editors' `onGuiUpdate`, `onClick`, `onDblClick` and `onRightClick`.
 
 ## Value formats
 

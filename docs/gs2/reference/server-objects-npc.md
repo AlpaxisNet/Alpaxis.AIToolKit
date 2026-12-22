@@ -34,7 +34,7 @@ temp.near = this.level.findareanpcs(x, y, w, h);   // visible NPCs in a rectangl
 | `visible` | RW | visibility |
 | `layer` | RW | draw layer as scripts number it; a negative write is ignored |
 | `dir`, `sprite`, `ani`, `aniparams`, `attr`, `colors`, `red`, `green`, `blue`, `alpha`, `mode`, `rotation`, `zoom`, `stretchx`, `stretchy` | RW | same members as a player (see [player](server-objects-player.md)); NPC values have **no limits** |
-| `attr` on a database NPC | RW | `attr[1]..attr[255]` work, but count only on `attr[1]..attr[30]` being saved: set the others again in `onCreated` |
+| `attr` on a database NPC | RW | `attr[1]..attr[255]`; all of them are saved with the NPC (servers older than client 7.021 saved only the first 30) |
 | `chat` | RW | text shown above the NPC |
 | `nick` | RW | |
 | `head`/`headimg`, `body`/`bodyimg`, `sword`/`swordimg`, `shield`/`shieldimg`, `horseimg` | RW | character images (cropped to 123 / 200 / 120 / 200 / 200 characters) |

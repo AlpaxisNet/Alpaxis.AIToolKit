@@ -5,6 +5,7 @@ This is an Alpaxis project, and the Alpaxis AI ToolKit is installed. For work on
 - Tilesets, pics1, addtiledef, tile types: `alpaxis-kit:alpaxis-tilesets`
 - Animations (.gani): `alpaxis-kit:alpaxis-ganis`
 - Particles, emitters, visual effects: `alpaxis-kit:alpaxis-particles`
+- A server that still uses the old names (`graalversion`, `GraalControl`): `alpaxis-kit:alpaxis-convert-names`
 
 GS2 looks like JavaScript but behaves differently, and many functions that seem obvious do not exist. Do not write it from memory: look names and parameters up in the kit's `docs/gs2`. The skill says where the kit is; the project does not need a copy of it.
 

@@ -4,7 +4,7 @@ GuiControl is the base GUI control. **All GUI controls inherit from GuiControl**
 
 **Inheritance Hierarchy:**
 ```
-TGraalVar
+TScriptVar
   └── GuiControl (base class)
         ├── GuiTextCtrl
         │     ├── GuiWindowCtrl
@@ -43,7 +43,7 @@ TGraalVar
         ├── GuiDrawingPanel
         ├── GuiHtmlCtrl
         ├── GuiTilesCtrl
-        └── GuiGraalCtrl
+        └── GuiGameCtrl
 ```
 
 **Important:** Every GUI control inherits the common variables, functions, and events from GuiControl. Only control-specific additions are documented for each control type.
@@ -389,7 +389,7 @@ function MyInput.onAction(text) {
 | `text` | string | Current text |
 | `maxchars` | int | Longest text (default 255; `0` for no limit) |
 | `password` | boolean | Shows stars instead of the text |
-| `inputtype` | string | `default` or `password`; on phones also `email`, `url` and `numbers` |
+| `inputtype` | string | `password` shows stars, on every client. On Android it also chooses the [on-screen keyboard](client-globals-screen-input-gui.md#on-screen-keyboard-android): `default`, `password`, `numbers`, `email` or `url` |
 | `historysize` | int | How many entered texts the arrow keys bring back (default 0) |
 | `tabcomplete` | boolean | The Tab key calls `onTabComplete` |
 | `showcursor` | boolean | Whether the cursor is shown |
@@ -1272,7 +1272,7 @@ Shows a tile map in the GUI.
 |---------|-----|
 | `GuiHtmlCtrl` | Pages written in HTML and CSS, see [GuiHtmlCtrl](gui-html-ctrl.md) |
 | `GuiArrayCtrl` | Base of the lists and trees. Events `onSelect(column, row)` and `onOpenMenu(column, row, x, y)` |
-| `GuiGraalCtrl` | The control that shows the game. `isrendering = false` leaves only the GUI |
+| `GuiGameCtrl` | The control that shows the game; its object is [`GameControl`](client-globals-screen-input-gui.md#the-game-view-gamecontrol), `GameControl3D` in 3D. `isrendering = false` leaves only the GUI |
 | `GuiPMCtrl` | Shows private messages: `showpm(player)`, `addpm(player)`, `clear()` |
 | `GuiPMEditCtrl` | Field to write one: `sendpm(player)`, `sendmasspm(players)`, `clear()` |
 | `GuiPMHistoryCtrl` | Shows the history with a player: `showhistory(player)` |

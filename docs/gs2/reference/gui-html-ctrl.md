@@ -43,7 +43,7 @@ function onCreated() {
     @ "<div class='item' id='sword'><img src='sword1.png'></div>"
     @ "<div class='item' id='shield'><img src='shield1.png'></div>"
     @ "</div></div>";
-  GraalControl.addcontrol(Shop);
+  GameControl.addcontrol(Shop);
 }
 
 function Shop.onHtmlClick(id, x, y) {
@@ -251,7 +251,7 @@ Sign.html = "<div class='sign'>Campfire</div>";
 Sign.layer = "world";
 Sign.levelx = 16.5;
 Sign.levely = 15.5;
-GraalControl.addcontrol(Sign);
+GameControl.addcontrol(Sign);
 ```
 
 A web page or video in such a control is still a window of the platform's web engine over the game, so it is not hidden by anything drawn in the level, and follows the control as it moves with the view.

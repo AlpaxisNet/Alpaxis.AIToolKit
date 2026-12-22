@@ -162,4 +162,4 @@ function onPlayerLogin(pl) {
 time (internal name `__anonymous:N`, freed when nothing refers to it). `TStaticVar.destroy()` empties it and cancels its timers.
 An unknown `new` type stores empty text and the event goes on. Global objects are not saved.
 
-Details of the object types are in [Server objects](server-objects.md) and [TGraalVar objects](server-objects-vars.md).
+Details of the object types are in [Server objects](server-objects.md) and [TScriptVar objects](server-objects-vars.md).

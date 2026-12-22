@@ -16,12 +16,13 @@ It should stay separate from server-specific documentation. Do not document the 
 - [Compiler reference](reference/compiler-reference.md) - What the GS2 compiler accepts and rejects: operators and precedence, statements, builtins, errors, limits.
 - [Runtime semantics](reference/runtime-semantics.md) - How the server engine really behaves: conversions, scopes and persistence, call lookup, events, timers, errors.
 - [Server-side globals](reference/server-globals.md) - Every server global function, variable and event with exact parameters and traps.
-- [Server-side objects](reference/server-objects.md) - Members of `player`, `this` (NPC), levels, `TGraalVar`, strings and arrays.
+- [Server-side objects](reference/server-objects.md) - Members of `player`, `this` (NPC), levels, `TScriptVar`, strings and arrays.
 - [Client-side globals](reference/client-globals.md) - Every client function, variable, event and object member (after `//#CLIENTSIDE`) with exact parameters.
 - [Voice chat](reference/voice-chat.md) - Microphone preferences and functions on the client, voice recognition, `player.voicerange`, `savevoice()`, talking events and server options.
 - [Discord bots](reference/discord-bots.md) - `TDiscordBot` on the server: slash commands, messages, buttons, forms, polls, roles and moderation, with examples.
 - [Kingdoms](reference/kingdoms.md) - Members, ranks, rights, allies and enemies of kingdoms or guilds kept by the server.
 - [Tile layers](reference/tile-layers.md) and [Login globals](reference/login-globals.md) - Layers drawn over the players and `player.z2`; replacing the standard windows and adding to the F8 menu.
 - [Shaders and lights](reference/client-shaders.md), [ParticleSystem](reference/particle-system.md), [GuiHtmlCtrl](reference/gui-html-ctrl.md) and [Gamepads](reference/gamepads.md) - Alpaxis client additions: pixel shaders and lighting, particles and weather, HTML and CSS pages, gamepad input.
+- [Names that changed in client 7.022](reference/renamed-names.md) - `gameversion`, `GameControl`, `$pref::game::*` and the others.
 - [Asset file formats](formats/README.md) - `.nw` levels, `.gmap` files and `.gani` animations, with recipes to author them by hand or tool.
 - [Reference](reference/) - API references, events, GUI controls and layout patterns, GUI profiles and styling, particle engine, advanced features, and the machine-readable definitions database.

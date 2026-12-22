@@ -13,6 +13,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
 - When editing existing code, check what depends on it so the change does not break other features. Do not edit other features to make one work.
 - For work on levels, tilesets, ganis, particles or scripts, read the matching `SKILL.md` in the [skills](#skills) first.
 - Nothing from one game server belongs here: no names, art, scripts or paths of a server. The examples of the tools use only the pictures that `tools/examples/make_demo.py` draws.
+- Use the names of client 7.022 (`GameControl`, `gameversion`, `$pref::game::`). The old Graal names belong only on the page [Names that changed](docs/gs2/reference/renamed-names.md) and in the skill `alpaxis-convert-names`; the level ending `.graal` and `graal.heights` are still real.
 - After changing a tool, run the demo of the [tools page](docs/tools/README.md#try-it), look at the pictures, and update its manual and skill.
 - When adding a documentation page, add it to the Documentation Index below.
 
@@ -26,6 +27,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
 - [Ganis](skills/alpaxis-ganis/SKILL.md)
 - [Particles](skills/alpaxis-particles/SKILL.md)
 - [Set up the kit in a project](skills/alpaxis-ai-kit-init/SKILL.md)
+- [Convert a server to the new names](skills/alpaxis-convert-names/SKILL.md)
 
 ### Tools
 
@@ -52,6 +54,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
   - [Timeouts and looping](docs/gs2/basics/timeouts.md)
   - [Variables](docs/gs2/basics/variables.md)
 - Reference:
+  - [Names that changed in client 7.022](docs/gs2/reference/renamed-names.md)
   - [Advanced GS2 features](docs/gs2/reference/advanced-features.md)
   - [Events reference](docs/gs2/reference/events-reference.md)
   - [Functions reference](docs/gs2/reference/functions-reference.md)

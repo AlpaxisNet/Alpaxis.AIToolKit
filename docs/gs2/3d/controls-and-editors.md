@@ -6,7 +6,7 @@ GUI controls that belong to the 3D engine, and the classes for editing the world
 
 For ordinary GUI controls see [GUI controls and layout patterns](../reference/gui-controls.md).
 
-## GuiGraal3DCtrl
+## GuiGame3DCtrl
 
 A child of `GuiControl` with no members of its own. It carries the 3D view and holds the game's keyboard focus, which `keydown2` needs. Keys, both mouse buttons, pointer movement and the wheel reach the world through it.
 
@@ -78,7 +78,7 @@ new GuiWindowCtrl("PreviewWindow") {
     lightdirection = "0 1 -1";
   }
 }
-GraalControl.addcontrol(PreviewWindow);
+GameControl.addcontrol(PreviewWindow);
 Preview.shape = "chair.dts";
 ```
 

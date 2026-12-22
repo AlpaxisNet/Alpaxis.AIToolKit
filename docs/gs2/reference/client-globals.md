@@ -45,7 +45,7 @@ The `adventure_*` functions, by purpose (level 1 or 2 only):
 
 | Group | Functions |
 | --- | --- |
-| Program | `adventure_quit`, `adventure_restartapplication`, `adventure_reconnect`, `adventure_installgraal(folder, desktopIcon, startMenu)`, `adventure_addmenulink(title, args, icon)`, `adventure_adddesktopicon(title, args, icon)`, `adventure_savegraaloptions`, `adventure_setgraalcontrolrecreate(b)`, `adventure_setremovevars(b)`, `adventure_runfailsafeconnector`, `adventure_getbuildtime`, `adventure_setframetick(ms)`, `adventure_getframetick` |
+| Program | `adventure_quit`, `adventure_restartapplication`, `adventure_reconnect`, `adventure_installgame(folder, desktopIcon, startMenu)`, `adventure_addmenulink(title, args, icon)`, `adventure_adddesktopicon(title, args, icon)`, `adventure_savegameoptions`, `adventure_setgamecontrolrecreate(b)`, `adventure_setremovevars(b)`, `adventure_runfailsafeconnector`, `adventure_getbuildtime`, `adventure_setframetick(ms)`, `adventure_getframetick` |
 | Account | `adventure_geteditnickname`, `adventure_geteditaccountnames`, `adventure_setnickname(text)`, `adventure_setaccountname(text)`, `adventure_setpassword(text)`, `adventure_setchat(text)` (says a chat line as if typed) |
 | System ids | `adventure_getosid`, `adventure_getnetworkid`, `adventure_getsystemid(0..3)` (product id hash, network id, volume serial hash, OS version), `adventure_getmacaddress` (six hex numbers, each padded to two characters with a **space**, not zero), `adventure_getserverip`, `adventure_getinstallationpath`, `adventure_getapplicationfolder(1 user folder, 2 program folder, other data folder)`, `adventure_getregistryvalue(key, name)`, `adventure_setregistryvalue(key, name, value)` |
 | Window and input | `adventure_setfullscreen(b)`, `adventure_openserverlist`, `adventure_openexternalpm`, `adventure_openexternaloptions`, `adventure_invokekeyevent(type, key, text, modifiers)` (type 1 down, 4 repeat, other up), `adventure_invokemouseevent(kind, button, x, y, modifiers, useVideoArea)`, `adventure_settextedittext(control, text)`, `adventure_getcontrolbinding(action, slot)`, `adventure_setcontrolbinding(action, slot, key)`, `adventure_updatemidivolume`, `adventure_updatemp3volume`, `adventure_updateradiovolume`, `adventure_setallowrecordbyscript(b)` |
@@ -140,9 +140,9 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::audio::microactivatebyvolume` | variable ($pref) | [globals-variables](client-globals-variables.md), [voice chat](voice-chat.md#preferences) |
 | `$pref::audio::microactivationlevel` | variable ($pref) | [globals-variables](client-globals-variables.md), [voice chat](voice-chat.md#preferences) |
 | `$pref::audio::microinputdevice` | variable ($pref) | [globals-variables](client-globals-variables.md), [voice chat](voice-chat.md#preferences) |
+| `$pref::audio::micronoisesuppression` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::audio::microon` | variable ($pref) | [globals-variables](client-globals-variables.md), [voice chat](voice-chat.md#preferences) |
 | `$pref::audio::microvolumefactor` | variable ($pref) | [globals-variables](client-globals-variables.md), [voice chat](voice-chat.md#preferences) |
-| `$pref::audio::micronoisesuppression` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::audio::midivolume` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::audio::mp3volume` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::audio::radiovolume` | variable ($pref) | [globals-variables](client-globals-variables.md) |
@@ -160,23 +160,23 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::capture::showmouse` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::capture::size` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::capture::videobitrate` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::allowglobalpms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::automapping` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::defaultfontname` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::defaultfontsize` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::discordpresence` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::displaytrayicon` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::dontsavepasswords` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::dontsavepms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::filescan` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::language` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::limitnicknames` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::loadbuddylistfromserver` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::nicknamelimit` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::nomassmessages` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::notoalls` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::showyourselfonbuddylists` | variable ($pref) | [globals-variables](client-globals-variables.md) |
-| `$pref::graal::utf8fontfile` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::allowglobalpms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::automapping` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::defaultfontname` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::defaultfontsize` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::discordpresence` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::displaytrayicon` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::dontsavepasswords` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::dontsavepms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::filescan` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::language` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::limitnicknames` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::loadbuddylistfromserver` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::nicknamelimit` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::nomassmessages` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::notoalls` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::showyourselfonbuddylists` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::utf8fontfile` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::net::logpackets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::scripting::sockets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::scripting::strictsockets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
@@ -317,6 +317,9 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `freeallresources` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `freefileresources` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `freezeplayer` | function | [globals-player-world](client-globals-player-world.md) |
+| `gamecontrolhasfocus` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `gameplugincookie` | variable | [globals-variables](client-globals-variables.md) |
+| `gameversion` | variable | [globals-variables](client-globals-variables.md) |
 | `getascii` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `getbasepackage` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `getboxcenter` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
@@ -370,8 +373,6 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `getutctime` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `getz` | function | [globals-player-world](client-globals-player-world.md) |
 | `ghostsnear` | variable | [globals-variables](client-globals-variables.md) |
-| `graalcontrolhasfocus` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
-| `graalplugincookie` | variable | [globals-variables](client-globals-variables.md) |
 | `gravity` | variable | [globals-variables](client-globals-variables.md) |
 | `hearts` | NPC property | [objects](client-objects.md) |
 | `height` | NPC property | [objects](client-objects.md) |
@@ -403,8 +404,8 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `isdownloadingfiles` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isfocused` | variable | [globals-variables](client-globals-variables.md) |
 | `isfullscreenmode` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
-| `isgraal3d` | variable | [globals-variables](client-globals-variables.md) |
-| `isgraalplugin` | variable | [globals-variables](client-globals-variables.md) |
+| `isgame3d` | variable | [globals-variables](client-globals-variables.md) |
+| `isgameplugin` | variable | [globals-variables](client-globals-variables.md) |
 | `isimgpixeltransparent` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isimgrectangletransparent` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isleader` | variable | [globals-variables](client-globals-variables.md) |
@@ -543,7 +544,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `onwater` | function | [globals-player-world](client-globals-player-world.md) |
 | `onwater2` | function | [globals-player-world](client-globals-player-world.md) |
 | `onweaponfired` | event | [globals-events](client-globals-events.md) |
-| `opengraalurl` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `opengameurl` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `openurl` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `openurl2` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `parsejson` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
@@ -697,6 +698,9 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `timevar` | variable | [globals-variables](client-globals-variables.md) |
 | `timevar2` | variable | [globals-variables](client-globals-variables.md) |
 | `toggledebugger` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `TouchScreenKeyboard::issupported` | variable | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `TouchScreenKeyboard::open` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `TouchScreenKeyboard::visible` | variable | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `trace` | function | [globals-player-world](client-globals-player-world.md) |
 | `triggeraction` | function | [globals-player-world](client-globals-player-world.md) |
 | `triggerserver` | function | [globals-player-world](client-globals-player-world.md) |

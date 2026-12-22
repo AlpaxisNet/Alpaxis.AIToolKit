@@ -9,7 +9,7 @@ What client-side GS2 can do on an Alpaxis 3D server of the Alpaxis network, and 
 - [Camera and input](camera-and-input.md) - The connection's camera, camera modes, angles, keyboard and mouse, `ActionMap`.
 - [Movement, collision and world queries](movement-and-queries.md) - `movetype`, collision and liquid events, ray casts, picking, ground height.
 - [Sky, sun, fog and shaders](sky-sun-and-shaders.md) - `Sky` and `Sun` members, storms and fog volumes, GLSL on shapes, the world clock.
-- [3D controls and editors](controls-and-editors.md) - `GuiShapeNameHud`, `GuiPlayerView`, `GuiMapOverviewCtrl`, `GuiGraal3DCtrl`, `GuiInputCtrl`, `Terraformer`, `TerrainEditor`, `WorldEditor`.
+- [3D controls and editors](controls-and-editors.md) - `GuiShapeNameHud`, `GuiPlayerView`, `GuiMapOverviewCtrl`, `GuiGame3DCtrl`, `GuiInputCtrl`, `Terraformer`, `TerrainEditor`, `WorldEditor`.
 - [Multiplayer](multiplayer.md) - Reporting the player's pose, remote players as objects, the pose atlas.
 - [3D API reference](api-reference.md) - Every name in one place, and what has no script members.
 
@@ -34,7 +34,7 @@ State of the 3D build per platform:
 | Web | Runs, through a translated OpenGL on a canvas of its own. |
 | Android | The engine loads and draws through an OpenGL translation library and was seen rendering on an emulator. Treat it as experimental. |
 
-Mission editing (`TerrainEditor`, `WorldEditor`) and `GuiMapOverviewCtrl` are desktop builds only. Scripts that use a 3D class on a client without the 3D engine fail, so check [`isgraal3d`](scenes-and-assets.md#joining-a-3d-server) first.
+Mission editing (`TerrainEditor`, `WorldEditor`) and `GuiMapOverviewCtrl` are desktop builds only. Scripts that use a 3D class on a client without the 3D engine fail, so check [`isgame3d`](scenes-and-assets.md#joining-a-3d-server) first.
 
 ## Mental model
 

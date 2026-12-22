@@ -2,7 +2,7 @@
 
 Members that client-side GS2 (after `//#CLIENTSIDE`) can use on the client's objects: the NPC (`this` in an NPC or weapon script), players, the level and show images. Unqualified calls resolve on `this`, so `showimg(...)` and `this.showimg(...)` are the same.
 
-Server members of the same classes are in [server objects](server-objects.md), [server NPC](server-objects-npc.md), [server player](server-objects-player.md) and [server level](server-objects-level.md); members of every variable (`join`, `trigger`, `savestring`, `loadlines`, arrays, strings) are in [server objects: TGraalVar](server-objects-vars.md). Global functions are in [client globals](client-globals.md). GUI controls are in [GUI controls](gui-controls.md), particle emitters in [particle engine](particle-engine.md).
+Server members of the same classes are in [server objects](server-objects.md), [server NPC](server-objects-npc.md), [server player](server-objects-player.md) and [server level](server-objects-level.md); members of every variable (`join`, `trigger`, `savestring`, `loadlines`, arrays, strings) are in [server objects: TScriptVar](server-objects-vars.md). Global functions are in [client globals](client-globals.md). GUI controls are in [GUI controls](gui-controls.md), particle emitters in [particle engine](particle-engine.md).
 
 Class chain on the client: `TServerNPC` is a `TServerPlayer`, which is a `TGaniObject`, which is a level object. The main player is a `TPlayer` (a `TServerPlayer` too). A member of a base class works on every derived class.
 

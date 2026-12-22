@@ -50,12 +50,13 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `servername` | text | read only | Name of the connected server. |
 | `serverstartconnect`, `serverstartparams` | text | read and write | Texts the program was started with for connecting to a server. |
 | `allowloginreconnect` | boolean | read and write | Lets the client log in again by itself after the connection broke. Writing it resets the reconnect state. |
-| `isgraal3d` | boolean | read only | The server is an Alpaxis 3D server. |
+| `gameversion` | number | read only | Build of the client, for example `7.022`. The server reads it as `player.gameversion`. |
+| `isgame3d` | boolean | read only | The server is an Alpaxis 3D server. |
 | `downloadfile`, `lastdownloadfile`, `downloadpos`, `downloadsize` | text, text, integer, integer | read only | See [download state](client-globals-files-sound-net.md#download-state). |
 | `minfilecachesize` | integer | read and write | Files below this size in bytes are kept in memory instead of on disk; `0` or less saves everything (default `0`). |
 | `scriptlogwritetoreadonly` | boolean | read and write | Allows writing to read-only script variables with a log line. |
-| `graalplugincookie` | text | read only | Cookie when running as a browser plug-in. |
-| `isgraalplugin` | boolean | read only | Running inside a parent window. |
+| `gameplugincookie` | text | read only | Cookie when running as a browser plug-in. |
+| `isgameplugin` | boolean | read only | Running inside a parent window. |
 
 ## Time, sound, screen
 
@@ -88,21 +89,21 @@ These variables are the player's saved options. Read or assign them by their ful
 
 | Name | Type | Meaning |
 | --- | --- | --- |
-| `$pref::graal::language` | text | Language code; assigning loads that language. |
-| `$pref::graal::defaultfontsize` | integer | Font size of player chat and nicknames. |
-| `$pref::graal::defaultfontname` | text | Font of player chat and nicknames. |
-| `$pref::Alpaxis::utf8fontfile` | text | Font file for UTF-8 text (all code pages from 1). Assigning clears the ranges set by `addUTF8FontRange`. |
-| `$pref::graal::dontsavepasswords`, `$pref::graal::dontsavepms` | boolean | Do not store passwords / private messages. |
-| `$pref::graal::automapping` | boolean | Automatic mapping. |
-| `$pref::graal::nomassmessages`, `$pref::graal::notoalls` | boolean | Refuse mass messages / to-all messages. |
-| `$pref::graal::loadbuddylistfromserver` | boolean | Load the buddy list from the server. |
-| `$pref::graal::allowglobalpms` | boolean | Accept private messages from anyone. |
-| `$pref::graal::showyourselfonbuddylists` | boolean | Let others see you online. |
-| `$pref::graal::displaytrayicon` | boolean | Tray icon. |
-| `$pref::graal::limitnicknames` | boolean | Shorten long nicknames. |
-| `$pref::graal::nicknamelimit` | integer | The length they are shortened to. |
-| `$pref::graal::filescan` | boolean | Scan the whole Alpaxis folder for files at start (default off). |
-| `$pref::graal::discordpresence` | boolean | Windows and Linux: the player's Discord profile shows the server and level they are in (default on; a change shows within 15 seconds). Readable everywhere; assignment works **only on the Login server**. |
+| `$pref::game::language` | text | Language code; assigning loads that language. |
+| `$pref::game::defaultfontsize` | integer | Font size of player chat and nicknames. |
+| `$pref::game::defaultfontname` | text | Font of player chat and nicknames. |
+| `$pref::game::utf8fontfile` | text | Font file for UTF-8 text (all code pages from 1). Assigning clears the ranges set by `addUTF8FontRange`. |
+| `$pref::game::dontsavepasswords`, `$pref::game::dontsavepms` | boolean | Do not store passwords / private messages. |
+| `$pref::game::automapping` | boolean | Automatic mapping. |
+| `$pref::game::nomassmessages`, `$pref::game::notoalls` | boolean | Refuse mass messages / to-all messages. |
+| `$pref::game::loadbuddylistfromserver` | boolean | Load the buddy list from the server. |
+| `$pref::game::allowglobalpms` | boolean | Accept private messages from anyone. |
+| `$pref::game::showyourselfonbuddylists` | boolean | Let others see you online. |
+| `$pref::game::displaytrayicon` | boolean | Tray icon. |
+| `$pref::game::limitnicknames` | boolean | Shorten long nicknames. |
+| `$pref::game::nicknamelimit` | integer | The length they are shortened to. |
+| `$pref::game::filescan` | boolean | Scan the whole Alpaxis folder for files at start (default off). |
+| `$pref::game::discordpresence` | boolean | Windows and Linux: the player's Discord profile shows the server and level they are in (default on; a change shows within 15 seconds). Readable everywhere; assignment works **only on the Login server**. |
 
 ### Audio
 
@@ -110,7 +111,7 @@ All volumes are integers, default `100`. `$pref::audio::reversestereo` (boolean)
 
 | Name | Meaning |
 | --- | --- |
-| `$pref::audio::midivolume` | MIDI music volume. Calling `adventure_savegraaloptions` stops music at `0`. |
+| `$pref::audio::midivolume` | MIDI music volume. Calling `adventure_savegameoptions` stops music at `0`. |
 | `$pref::audio::mp3volume` | Volume of music files. |
 | `$pref::audio::radiovolume` | Volume of web radio streams (music names with `://`). |
 | `$pref::audio::voicevolume` | Volume of other players' voices in [voice chat](voice-chat.md); `0` plays none. |

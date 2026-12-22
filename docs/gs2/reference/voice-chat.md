@@ -60,11 +60,11 @@ $pref::audio::microactivatebyvolume = false;
 
 ```gs2
 //#CLIENTSIDE
-function GraalControl.onKeyDown(keycode) {
+function GameControl.onKeyDown(keycode) {
   if (keycode == 86) setmicrokeypressed(true);    // V
 }
 
-function GraalControl.onKeyUp(keycode) {
+function GameControl.onKeyUp(keycode) {
   if (keycode == 86) setmicrokeypressed(false);
 }
 ```

@@ -44,7 +44,7 @@ A scene may fix the camera's field of view (`CameraFieldOfView` in the [manifest
 | `rightmousebutton` | Whether the right button is held (for the control that has the focus; `rightmousebuttonglobal` ignores the focus). |
 | `mousescreenx`, `mousescreeny` | The pointer's screen place (integers, readable and writable), for mouse look. |
 
-`keydown2` needs the 3D view (`GuiGraal3DCtrl`, see [controls](controls-and-editors.md#guigraal3dctrl)) to hold the keyboard focus. Keys, both mouse buttons, pointer movement and the wheel reach the world through that view.
+`keydown2` needs the 3D view (`GuiGame3DCtrl`, see [controls](controls-and-editors.md#guigame3dctrl)) to hold the keyboard focus. Keys, both mouse buttons, pointer movement and the wheel reach the world through that view.
 
 Mouse look: keep the last pointer place while the right button is held, add the difference times a small factor to yaw and pitch, and clamp the pitch (for example `±1.4` and `0.003` per pixel).
 

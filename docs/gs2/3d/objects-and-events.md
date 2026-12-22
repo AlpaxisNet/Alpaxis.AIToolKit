@@ -7,7 +7,7 @@ The objects a client script can reach in a 3D world, their members, and the even
 Class chain (a member of a base class works on every derived class):
 
 ```
-TGraalVar > SimObject > SceneObject > GameObject > Camera
+TScriptVar > SimObject > SceneObject > GameObject > Camera
                       > SimGroup > GameConnection
                       > Sun
             SceneObject > Sky
@@ -93,7 +93,7 @@ Limits: text images ignore the blend mode, and an image cannot show another 3D o
 
 | Event | Raised on | Parameters |
 | --- | --- | --- |
-| `onGraal3DLoginStep` | the script universe | the step (phase): 2 when the ghost download begins; 6 is the useful 3D-view-entry hook |
+| `onGame3DLoginStep` | the script universe | the step (phase): 2 when the ghost download begins; 6 is the useful 3D-view-entry hook |
 | `onGhostAlwaysStarted` | the server connection | the object count |
 | `onGhostAlwaysObjectReceived` | the server connection and the script universe | |
 | `onRCChat` | the script universe | message |

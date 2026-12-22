@@ -60,7 +60,7 @@ Create with `new TSocket(name)`. Needs the script feature `sockets`; without it 
 | `error` | R | last problem or `""` |
 | `enablessl` | RW | set before `connect` |
 | `sslcertfile`, `sslkeyfile`, `sslcipherlist`, `sslprotocol`, `sslverifycert` | RW | TLS settings |
-| `usegraalsockets` | RW | **not supported**: `bind` fails |
+| `usegamesockets` | RW | **not supported**: `bind` fails |
 
 Events: `onConnect`, `onConnectFailed`, `onBind`, `onBindFailed`, `onNewClient(socket)`, `onReceiveData`, `onReceiveDataPackage(package)`, `onReceiveUDPData`, `onClose`. Events go to the first joined class of the socket that has the function, then to the creating script's `function Name.onEvent()` and `catchevent` handlers.
 

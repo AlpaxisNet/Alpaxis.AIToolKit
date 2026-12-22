@@ -40,7 +40,7 @@ function onCreated() {
 | `ipaddresshash` | R | text | 32 hex digits of an HMAC of the address (stable per address; never reveals it) |
 | `computerid` | R | number | the device id; `-1` without one |
 | `computerfirstlogin` | R | number | derived from the address |
-| `graalversion` | R | number | the version of the player's client (`6.113`); `0` when it has none |
+| `gameversion` | R | number | the build of the player's Alpaxis client, for example `7.022`; for a client that sent none, the number of its protocol version, or `0` |
 | `platform` | R | text | the operating system of the client, for example `"android"` |
 | `logintime` | R | number | time of login |
 | `onlinetime` | R | number | seconds online |

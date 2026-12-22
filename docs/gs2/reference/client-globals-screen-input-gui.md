@@ -13,9 +13,78 @@ Global functions and variables of client-side GS2 for the keyboard, the mouse, t
 | `keyname(action)` | Name of the key bound to the default action (0..10); empty if none. | text |
 | `keyname2(vk)` | Name of the key with virtual-key code `vk`. | text |
 | `getkeycode(name)` | Key code of a key name; `0` when there is no such key. | integer |
-| `graalcontrolhasfocus(chatBarCounts)` | Is the focus on the game (not on another GUI control). With `true` the chat bar also counts as the game. | boolean |
+| `gamecontrolhasfocus(chatBarCounts)` | Is the focus on the game (not on another GUI control). With `true` the chat bar also counts as the game. | boolean |
 
 `getascii("a")` (code of the first character) gives the key code for letters: `keydown2(getascii("A"), true)`.
+
+### The game view: GameControl
+
+`GameControl` is the control that shows the game, on a 3D server `GameControl3D`. It is the parent for your own controls (`GameControl.addcontrol(MyWindow)`) and gets the keys while the game has the focus:
+
+```gs2
+//#CLIENTSIDE
+function GameControl.onKeyDown(keycode) {
+  if (keycode == getkeycode("p")) player.chat = "P";
+}
+```
+
+A script can give it a second name. From client 7.023 handlers written for that name are called too:
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  with (GameControl) { makevar("MyView") = this; }
+}
+```
+
+In a script that is loaded after it:
+
+```gs2
+//#CLIENTSIDE
+function MyView.onKeyDown(keycode) {
+  if (keycode == getkeycode("p")) player.chat = "P";
+}
+```
+
+- This works for every global object with a name, not only for the game view, and for `catchevent` too.
+- The name must be set before the script with the handlers is loaded, so do not put both into one script.
+- When one script has a handler for both names, only the one for the real name (`GameControl`) runs.
+
+### On-screen keyboard (Android)
+
+A script on a phone or tablet can take text in two ways. Prefer a text field; use `TouchScreenKeyboard` when there is no field to type into.
+
+| | `GuiTextEditCtrl` with `inputtype` | `TouchScreenKeyboard` |
+| --- | --- | --- |
+| Where it exists | Every client; only Android changes the keyboard | Android only |
+| Opens | When the field gets the focus | When a script calls `TouchScreenKeyboard::open(text)` |
+| Kind of keyboard | `default`, `password`, `numbers`, `email` or `url`; any other value is plain text | Always plain text |
+| Where the text goes | Into the field; Enter calls its `onAction` | Into the `text` of the object that `open` returned |
+| Closes | When the focus leaves the text fields | On Enter or Back |
+
+`inputtype = "numbers"` only chooses the keyboard; set `numbersonly` in the profile to refuse other characters.
+
+| Name | Meaning |
+| --- | --- |
+| `TouchScreenKeyboard::issupported` | `true` on Android. Elsewhere the class does not exist and this is empty. |
+| `TouchScreenKeyboard::visible` | `true` while a script holds the keyboard open. It then takes every key, also when a text field has the focus. |
+| `TouchScreenKeyboard::open(text)` | Opens it with a starting text. Takes only the text; there is no `TouchScreenKeyboardType`. |
+
+No event tells that the player finished typing, so check `visible`:
+
+```gs2
+//#CLIENTSIDE
+function askTitle() {
+  if (!TouchScreenKeyboard::issupported) return;
+  this.keyboard = TouchScreenKeyboard::open("");
+  scheduleevent(0.1, "CheckKeyboard");
+}
+
+function onCheckKeyboard() {
+  if (TouchScreenKeyboard::visible) scheduleevent(0.1, "CheckKeyboard");
+  else echo(this.keyboard.text);
+}
+```
 
 ### Key and mouse events
 
@@ -45,14 +114,14 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
 | `supportsopenglshader()` | Can OpenGL shaders be used. |
-| `isapplicationactive`, `isopengl`, `isgraal3d`, `isgraalplugin` (variables) | Window active / OpenGL window / connected to a 3D server / running inside a parent window. |
+| `isapplicationactive`, `isopengl`, `isgame3d`, `isgameplugin` (variables) | Window active / OpenGL window / connected to a 3D server / running inside a parent window. |
 | `getmemoryusage()` | Working set of the process in bytes. |
 | `getplayerlisticons()` | Array of the names of the status icons of the player list. |
 | `setcursor2(image)` | Picture of the mouse cursor of the main canvas. |
 | `cursoron()`, `cursoroff()`, `iscursoron()` | Show / hide / ask the cursor of the main canvas. |
 | `openurl(url)` | Opens the web address in the system browser. |
 | `openurl2(url, a, b)` | Same as `openurl`; the two extra numbers are ignored. |
-| `opengraalurl(url)` | Opens an Alpaxis link (`alpaxis://...`) in the game. |
+| `opengameurl(url)` | Opens an Alpaxis link (`alpaxis://...`) in the game. |
 | `toggledebugger()` | Opens or hides the debug window: frame and tick rates, slow frames, script times, network, sockets, level and error pages, and a GUI page that lists the controls and the `showimg`/`showtext` images with their properties. No key opens it by itself; see [below](#a-key-for-the-debug-window). |
 
 ### A key for the debug window
@@ -61,7 +130,7 @@ Held modifiers are part of the key code of a control's `onKeyDown` (Shift adds 2
 
 ```gs2
 //#CLIENTSIDE
-function GraalControl.onKeyDown(keycode) {
+function GameControl.onKeyDown(keycode) {
   if (keycode == 989) toggledebugger();
 }
 ```

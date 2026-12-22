@@ -76,8 +76,13 @@ To write the file yourself, run `/alpaxis-ai-kit-init` in Claude Code or `$alpax
 | [`alpaxis-ganis`](skills/alpaxis-ganis/SKILL.md) | Animations |
 | [`alpaxis-particles`](skills/alpaxis-particles/SKILL.md) | Particle effects |
 | [`alpaxis-ai-kit-init`](skills/alpaxis-ai-kit-init/SKILL.md) | Marking a project as Alpaxis |
+| [`alpaxis-convert-names`](skills/alpaxis-convert-names/SKILL.md) | Converting a server to the names of client 7.022 |
 
 The tools need Python 3.10 and two packages: `python -m pip install -r tools/requirements.txt`. The [tools page](docs/tools/README.md) has a demo that runs without any game files.
+
+## Scripts from before client 7.022
+
+Client 7.022 renamed `graalversion`, `GraalControl`, `$pref::Graal::*` and other names. Some old ones may still work for a while, but all will be removed. Run `/alpaxis-convert-names` with the Alpaxis Remote Control open to find and change them on the connected server. The [list of names](docs/gs2/reference/renamed-names.md) lists every name.
 
 ## Who it is for
 

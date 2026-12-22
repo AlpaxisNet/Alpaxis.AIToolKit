@@ -1,4 +1,4 @@
-# TGraalVar Members, Strings and Arrays (server side)
+# TScriptVar Members, Strings and Arrays (server side)
 
 Members that **every object and variable** has on the server (`this`, `player`, `level`, plain objects made with `new`, static variables), plus the methods of strings and arrays. Back to the [overview](server-objects.md).
 
@@ -28,7 +28,7 @@ Members that **every object and variable** has on the server (`this`, `player`, 
 | `hasfunction(name)` | whether the function exists |
 | `isinclass(name)` | exact-case check of joined classes |
 | `join(class)`, `leave(class)` | join or leave a class (class names are exact) |
-| `objecttype()` | `TGraalVar` or `TStaticVar` |
+| `objecttype()` | `TScriptVar` or `TStaticVar` |
 | `degtorad(deg)`, `radtodeg(rad)` | angle conversion |
 | `addarraymember(...)`, `addnamedstring(...)`, `getarraymember(...)` (case-insensitive), `subarray2(...)` | helper members for objects holding array data; unverified details beyond the names |
 | `addarray(array)`, `insertarray(index, array)` | append or insert all elements of another array; a variable that was never set, or is empty, becomes an array first (see [arrays](runtime-values.md#9-arrays)) |

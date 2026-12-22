@@ -489,7 +489,7 @@
     "name": "join",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.join(str) - lets the object join a class and inherit all functions and event handlers of that class",
+    "description": "TScriptVar.join(str) - lets the object join a class and inherit all functions and event handlers of that class",
     "example": "join(\"DoorClass\");",
     "scope": "clientside",
     "type": ""
@@ -499,7 +499,7 @@
     "params": ["str"],
     "returns": "boolean",
     "scope": "clientside",
-    "description": "TGraalVar.isinclass(str) - returns boolean - checks if the object has joined the specified class",
+    "description": "TScriptVar.isinclass(str) - returns boolean - checks if the object has joined the specified class",
     "example": "if (isinclass(\"DoorClass\")) { }\n\nif (player.isinclass(\"health_functions\")) { }",
     "type": ""
   },
@@ -507,7 +507,7 @@
     "name": "leave",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.leave(str) - leaves a previously joined class",
+    "description": "TScriptVar.leave(str) - leaves a previously joined class",
     "example": "leave(\"DoorClass\");",
     "scope": "clientside",
     "type": ""
@@ -606,7 +606,7 @@
     "name": "trigger",
     "params": ["str", "params..."],
     "returns": "void",
-    "description": "TGraalVar.trigger(str, params...) - invokes an event on the object (onEventname) with the specified event name and parameters, doesn't interrupt the current script",
+    "description": "TScriptVar.trigger(str, params...) - invokes an event on the object (onEventname) with the specified event name and parameters, doesn't interrupt the current script",
     "example": "trigger(\"onPlayerEnter\");",
     "scope": "clientside",
     "type": ""
@@ -678,7 +678,7 @@
     "name": "setTimer",
     "params": ["float"],
     "returns": "void",
-    "description": "TGraalVar.settimer(float) - invokes an onTimeout event after the specified time, similar to 'timeout=value'",
+    "description": "TScriptVar.settimer(float) - invokes an onTimeout event after the specified time, similar to 'timeout=value'",
     "example": "setTimer(5);",
     "scope": "clientside",
     "type": ""
@@ -689,14 +689,14 @@
     "params": ["float", "str", "params..."],
     "returns": "void",
     "scope": "global",
-    "description": "TGraalVar.scheduleevent(float, str, params...) - returns object - invokes an event (onEventname) after the specified delay (in seconds), second parameter is the event name, followed by the optional parameters",
+    "description": "TScriptVar.scheduleevent(float, str, params...) - returns object - invokes an event (onEventname) after the specified delay (in seconds), second parameter is the event name, followed by the optional parameters",
     "example": "scheduleevent(10, \"customEvent\", \"param1\");"
   },
   "timeout": {
     "name": "timeout",
     "params": ["duration", "function"],
     "returns": "void",
-    "description": "TGraalVar.timeout - float",
+    "description": "TScriptVar.timeout - float",
     "example": "timeout(5, \"onTimeout\");",
     "scope": "clientside",
     "type": ""
@@ -894,7 +894,7 @@
     "name": "onTimeout",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.settimer(float)",
+    "description": "TScriptVar.settimer(float)",
     "example": "function onTimeout() {\n    temp.counter += 1;\n    setTimer(1);\n}",
     "scope": "clientside",
     "type": ""
@@ -1263,7 +1263,7 @@
     "name": "loadlines",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadlines(str) - loads a file and adds it line by line to the variable (as array)",
+    "description": "TScriptVar.loadlines(str) - loads a file and adds it line by line to the variable (as array)",
     "example": "loadlines(param1);",
     "scope": "clientside",
     "type": ""
@@ -1272,7 +1272,7 @@
     "name": "loadstring",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadstring(str) - loads the content of a file into the variable",
+    "description": "TScriptVar.loadstring(str) - loads the content of a file into the variable",
     "example": "loadstring(param1);",
     "scope": "clientside",
     "type": ""
@@ -1290,7 +1290,7 @@
     "name": "savelines",
     "params": ["str", "int"],
     "returns": "void",
-    "description": "TGraalVar.savelines(str, int) - saves the array line by line into a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
+    "description": "TScriptVar.savelines(str, int) - saves the array line by line into a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
     "example": "savelines(param1, param2);",
     "scope": "clientside",
     "type": ""
@@ -1319,7 +1319,7 @@
     "params": ["str", "int"],
     "returns": "void",
     "scope": "clientside",
-    "description": "TGraalVar.savestring(str, int) - saves the value as string into a file, the second parameter is the save mode (0 - overwrite, 1 - append).",
+    "description": "TScriptVar.savestring(str, int) - saves the value as string into a file, the second parameter is the save mode (0 - overwrite, 1 - append).",
     "example": "savestring(param1, param2);"
   },
   "showfile": {
@@ -1335,7 +1335,7 @@
     "name": "loadxml",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadxml(str) - loads an .xml file into the variable (array members with names and text attribute)",
+    "description": "TScriptVar.loadxml(str) - loads an .xml file into the variable (array members with names and text attribute)",
     "example": "loadxml(param1);",
     "scope": "clientside",
     "type": ""
@@ -1344,7 +1344,7 @@
     "name": "loadxmlfromstring",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadxmlfromstring(str) - loads an xml formated string into the variable (array members with names and text attribute)",
+    "description": "TScriptVar.loadxmlfromstring(str) - loads an xml formated string into the variable (array members with names and text attribute)",
     "example": "loadxmlfromstring(param1);",
     "scope": "clientside",
     "type": ""
@@ -1371,7 +1371,7 @@
     "name": "savejsontostring",
     "params": ["int"],
     "returns": "void",
-    "description": "TGraalVar.savejsontostring(int) - returns string - saves the variable to a json formated string,  parameter is the format flags (0 - normal, +1 - beautify: add newlines and indents, +2 - force strings with comma as array)",
+    "description": "TScriptVar.savejsontostring(int) - returns string - saves the variable to a json formated string,  parameter is the format flags (0 - normal, +1 - beautify: add newlines and indents, +2 - force strings with comma as array)",
     "example": "savejsontostring(param1);",
     "scope": "clientside",
     "type": ""
@@ -1380,7 +1380,7 @@
     "name": "savexml",
     "params": ["str", "int"],
     "returns": "void",
-    "description": "TGraalVar.savexml(str, int) - saves the variable (array members with names) in xml format to a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
+    "description": "TScriptVar.savexml(str, int) - saves the variable (array members with names) in xml format to a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
     "example": "savexml(param1, param2);",
     "scope": "clientside",
     "type": ""
@@ -1389,7 +1389,7 @@
     "name": "savexmltostring",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.savexmltostring() - returns string - saves the variable (array members with names) to an xml formated string",
+    "description": "TScriptVar.savexmltostring() - returns string - saves the variable (array members with names) to an xml formated string",
     "example": "savexmltostring();",
     "scope": "clientside",
     "type": ""
@@ -1491,7 +1491,7 @@
     "returns": "float",
     "scope": "clientside",
     "description": "Math.ceil(float) - Rounds a number up to the nearest integer.",
-    "example": "temp.w = ceil(GraalControl.width / 1024) + 3;"
+    "example": "temp.w = ceil(GameControl.width / 1024) + 3;"
   },
   "checksum": {
     "name": "checksum",
@@ -2307,7 +2307,7 @@
     "name": "addarray",
     "params": ["obj"],
     "returns": "void",
-    "description": "TGraalVar.addarray(obj) - adds another array to this variable",
+    "description": "TScriptVar.addarray(obj) - adds another array to this variable",
     "example": "addarray(param1);",
     "scope": "clientside",
     "type": ""
@@ -2316,7 +2316,7 @@
     "name": "addarraymember",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.addarraymember(str) - returns object - adds an array member with a name and returns the new array member",
+    "description": "TScriptVar.addarraymember(str) - returns object - adds an array member with a name and returns the new array member",
     "example": "addarraymember(param1);",
     "scope": "clientside",
     "type": ""
@@ -2334,7 +2334,7 @@
     "name": "clearemptyvars",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.clearemptyvars() - removes empty subvariables from memory",
+    "description": "TScriptVar.clearemptyvars() - removes empty subvariables from memory",
     "example": "clearemptyvars();",
     "scope": "clientside",
     "type": ""
@@ -2343,7 +2343,7 @@
     "name": "copyfrom",
     "params": ["obj"],
     "returns": "void",
-    "description": "TGraalVar.copyfrom(obj) - copies all variables and array values from another object, doesn't work for protected variables like players though",
+    "description": "TScriptVar.copyfrom(obj) - copies all variables and array values from another object, doesn't work for protected variables like players though",
     "example": "copyfrom(param1);",
     "scope": "clientside",
     "type": ""
@@ -2361,7 +2361,7 @@
     "name": "loadvarsfromarray",
     "params": ["obj"],
     "returns": "void",
-    "description": "TGraalVar.loadvarsfromarray(obj) - loads the variables from a string list of the format varname=value",
+    "description": "TScriptVar.loadvarsfromarray(obj) - loads the variables from a string list of the format varname=value",
     "example": "loadvarsfromarray(param1);",
     "scope": "clientside",
     "type": ""
@@ -2370,7 +2370,7 @@
     "name": "savevarstoarray",
     "params": ["bool"],
     "returns": "void",
-    "description": "TGraalVar.savevarstoarray(bool) - returns object - saves the subvars in the format varname=value into an array, you must specify if it should be sorted",
+    "description": "TScriptVar.savevarstoarray(bool) - returns object - saves the subvars in the format varname=value into an array, you must specify if it should be sorted",
     "example": "savevarstoarray(param1);",
     "scope": "clientside",
     "type": ""
@@ -2379,7 +2379,7 @@
     "name": "sortascending",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.sortascending() - sorts the array in ascending order (smallest value first)",
+    "description": "TScriptVar.sortascending() - sorts the array in ascending order (smallest value first)",
     "example": "sortascending();",
     "scope": "clientside",
     "type": ""
@@ -2388,7 +2388,7 @@
     "name": "sortdescending",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.sortdescending() - sorts the array in descending order (highest value first)",
+    "description": "TScriptVar.sortdescending() - sorts the array in descending order (highest value first)",
     "example": "sortdescending();",
     "scope": "clientside",
     "type": ""
@@ -2622,7 +2622,7 @@
     "name": "cancelevents",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.cancelevents(str) - removes all previously scheduled events (scheduleevent) of the specified event name",
+    "description": "TScriptVar.cancelevents(str) - removes all previously scheduled events (scheduleevent) of the specified event name",
     "example": "cancelevents(param1);",
     "scope": "clientside",
     "type": ""
@@ -3000,7 +3000,7 @@
     "name": "getarraymember",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.getarraymember(str) - returns object - searches for an array member by name",
+    "description": "TScriptVar.getarraymember(str) - returns object - searches for an array member by name",
     "example": "getarraymember(param1);",
     "scope": "clientside",
     "type": ""
@@ -3153,7 +3153,7 @@
     "name": "getfunctions",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.getfunctions() - returns object - gets the names of all functions of the object as array, also each entry has subvariables which give more information about the function (\"parameters\", \"description\", \"scope\")",
+    "description": "TScriptVar.getfunctions() - returns object - gets the names of all functions of the object as array, also each entry has subvariables which give more information about the function (\"parameters\", \"description\", \"scope\")",
     "example": "getfunctions();",
     "scope": "clientside",
     "type": ""
@@ -3612,7 +3612,7 @@
     "name": "insertarray",
     "params": ["int", "obj"],
     "returns": "void",
-    "description": "TGraalVar.insertarray(int, obj) - inserts an array at the specified index",
+    "description": "TScriptVar.insertarray(int, obj) - inserts an array at the specified index",
     "example": "insertarray(param1, param2);",
     "scope": "clientside",
     "type": ""
@@ -3813,7 +3813,7 @@
     "returns": "void",
     "scope": "clientside",
     "description": "Makes the control the first responder for key input.",
-    "example": "GraalControl.makefirstresponder(bool);\n//bring focus to main game window\n\nGuiControl.makefirstresponder(bool);\n//give focus to a specific GUI control"
+    "example": "GameControl.makefirstresponder(bool);\n//bring focus to main game window\n\nGuiControl.makefirstresponder(bool);\n//give focus to a specific GUI control"
   },
   "makescreenshot2": {
     "name": "makescreenshot2",
@@ -3846,7 +3846,7 @@
     "name": "objecttype",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.objecttype() - returns string - returns the object type, which can be TGraalVar, TProjectile etc.",
+    "description": "TScriptVar.objecttype() - returns string - returns the object type, which can be TScriptVar, TProjectile etc.",
     "example": "objecttype();",
     "scope": "clientside",
     "type": ""
@@ -5079,7 +5079,7 @@
     "name": "settimer",
     "params": ["float"],
     "returns": "void",
-    "description": "TGraalVar.settimer(float) - invokes an onTimeout event after the specified time, similar to 'timeout=value'",
+    "description": "TScriptVar.settimer(float) - invokes an onTimeout event after the specified time, similar to 'timeout=value'",
     "example": "settimer(param1);",
     "scope": "clientside",
     "type": ""
@@ -5133,7 +5133,7 @@
     "name": "sortbyvalue",
     "params": ["str", "str", "bool"],
     "returns": "void",
-    "description": "TGraalVar.sortbyvalue(str, str, bool) - sorts an array, specify the variable of the array members which is compared, also the variable type and if it should be sorted ascending; variable type can be \"string\", otherwise it is sorted by floating point value",
+    "description": "TScriptVar.sortbyvalue(str, str, bool) - sorts an array, specify the variable of the array members which is compared, also the variable type and if it should be sorted ascending; variable type can be \"string\", otherwise it is sorted by floating point value",
     "example": "sortbyvalue(param1, param2, param3);",
     "scope": "clientside",
     "type": ""
@@ -5142,7 +5142,7 @@
     "name": "split",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.split(str) - returns object - for ActionScript compatibility only: use tokenize() instead",
+    "description": "TScriptVar.split(str) - returns object - for ActionScript compatibility only: use tokenize() instead",
     "example": "split(param1);",
     "scope": "clientside",
     "type": ""
@@ -5223,7 +5223,7 @@
     "name": "subarray2",
     "params": ["int", "int", "int", "int"],
     "returns": "void",
-    "description": "TGraalVar.subarray2(int, int, int, int) - returns object - extracts a two-dimensional array, specify startpos1, length1, startpos2, length2",
+    "description": "TScriptVar.subarray2(int, int, int, int) - returns object - extracts a two-dimensional array, specify startpos1, length1, startpos2, length2",
     "example": "subarray2(param1, param2, param3, param4);",
     "scope": "clientside",
     "type": ""
@@ -5444,23 +5444,14 @@
     "description": "Adventure_setFileContent(str, str, int) - Writes content to file (path, content, mode). The third parameter is the save mode (0 - overwrite, 1 - append).",
     "example": "Adventure_setFileContent(\"scriptfiles/foo.txt\", \"bar\", 0);"
   },
-  "Adventure_setCheatWindows": {
-    "name": "Adventure_setCheatWindows",
-    "type": "function",
-    "params": ["array"],
-    "returns": "void",
-    "scope": "clientside",
-    "description": "Adventure_setCheatWindows(array) – Adds one or more window or tab names to the banned cheat-window list. Any window listed in this array will be recognized as a cheat tool by the client. You can also define banned cheat windows directly in the server options using cheatwindows.",
-    "example": "Adventure_setCheatWindows({\n    \"CheatEngine\",\n    \"Cheat Engine\",\n    \"CheatTool\",\n    \"Hack Trainer 1.2\"\n});"
-  },
-  "Adventure_setGraalControlRecreate": {
-    "name": "Adventure_setGraalControlRecreate",
+  "Adventure_setGameControlRecreate": {
+    "name": "Adventure_setGameControlRecreate",
     "type": "function",
     "params": ["bool"],
     "returns": "void",
     "scope": "clientside",
-    "description": "Adventure_setGraalControlRecreate(bool) - Forces recreation of Alpaxis Control.",
-    "example": "Adventure_setGraalControlRecreate(true);"
+    "description": "Adventure_setGameControlRecreate(bool) - Forces recreation of Alpaxis Control.",
+    "example": "Adventure_setGameControlRecreate(true);"
   },
   "Adventure_setFullscreen": {
     "name": "Adventure_setFullscreen",
@@ -5561,15 +5552,6 @@
     "description": "Adventure_getFileModTimeGlobal(str) - Retrieves the file modification time. Parameters are: Path.",
     "example": "temp.modtime = Adventure_getFileModTimeGlobal(\"data.txt\");"
   },
-  "Adventure_getWindowList": {
-    "name": "Adventure_getWindowList",
-    "type": "function",
-    "params": [],
-    "returns": "array",
-    "scope": "clientside",
-    "description": "Adventure_getWindowList() - Returns a list of open window tabs. Note: Non-functional on Worlds Client.",
-    "example": "temp.windows = Adventure_getWindowList();"
-  },
   "Adventure_getApplicationFolder": {
     "name": "Adventure_getApplicationFolder",
     "type": "function",
@@ -5642,14 +5624,14 @@
     "description": "Adventure_invokeKeyEvent(int, int, str, int) - Invokes key event (event type, key code, key name, modifier).",
     "example": "Adventure_invokeKeyEvent(2, VK_D, \"\", 0);"
   },
-  "Adventure_installGraal": {
-    "name": "Adventure_installGraal",
+  "Adventure_installGame": {
+    "name": "Adventure_installGame",
     "type": "function",
     "params": ["path", "install", "update"],
     "returns": "void",
     "scope": "clientside",
-    "description": "Adventure_installGraal(str, bool, bool) - Installs Alpaxis, used by the login-server to update the client.",
-    "example": "Adventure_installGraal(\"/game\", true, false);"
+    "description": "Adventure_installGame(str, bool, bool) - Installs Alpaxis, used by the login-server to update the client.",
+    "example": "Adventure_installGame(\"/game\", true, false);"
   },
   "Adventure_openExternalPM": {
     "name": "Adventure_openExternalPM",
@@ -5714,14 +5696,14 @@
     "description": "Adventure_hasSignerKey() - Checks whether the client currently has a valid signer key loaded. Specific to mobile versions.",
     "example": "if (Adventure_hasSignerKey()) { }"
   },
-  "Adventure_saveGraalOptions": {
-    "name": "Adventure_saveGraalOptions",
+  "Adventure_saveGameOptions": {
+    "name": "Adventure_saveGameOptions",
     "type": "function",
     "params": [],
     "returns": "void",
     "scope": "clientside",
-    "description": "Adventure_saveGraalOptions()  - Saves Alpaxis client options (F3) to disk.",
-    "example": "Adventure_saveGraalOptions();"
+    "description": "Adventure_saveGameOptions()  - Saves Alpaxis client options (F3) to disk.",
+    "example": "Adventure_saveGameOptions();"
   },
   "Adventure_startOnlineMode": {
     "name": "Adventure_startOnlineMode",
@@ -6008,7 +5990,7 @@
     "params": ["object", "eventName", "functionName"],
     "returns": "void",
     "scope": "global",
-    "description": "TGraalVar.catchevent(str, str, str) - adds an event handler for the specified object and event, third parameter is the function which receives the event (first parameter of the event will be the object for which the event occured)",
+    "description": "TScriptVar.catchevent(str, str, str) - adds an event handler for the specified object and event, third parameter is the function which receives the event (first parameter of the event will be the object for which the event occured)",
     "example": "this.catchevent(temp.button, \"onAction\", \"onButtonClick\");"
   },
   "clearrows": {
@@ -6249,7 +6231,7 @@
     "name": "getdynamicvarnames",
     "params": [],
     "returns": "array",
-    "description": "TGraalVar.getdynamicvarnames() - returns object - gets the names of all dynamic (not built-in) subvariables of this object",
+    "description": "TScriptVar.getdynamicvarnames() - returns object - gets the names of all dynamic (not built-in) subvariables of this object",
     "example": "temp.vars = getdynamicvarnames();",
     "scope": "clientside",
     "type": ""
@@ -6258,7 +6240,7 @@
     "name": "geteditvarnames",
     "params": [],
     "returns": "array",
-    "description": "TGraalVar.geteditvarnames() - returns object - gets the names of all dynamic variables which can be modified",
+    "description": "TScriptVar.geteditvarnames() - returns object - gets the names of all dynamic variables which can be modified",
     "example": "temp.vars = geteditvarnames();",
     "scope": "clientside",
     "type": ""
@@ -6429,7 +6411,7 @@
     "name": "getstaticvarnames",
     "params": [],
     "returns": "array",
-    "description": "TGraalVar.getstaticvarnames() - returns object - gets the names of all static (built-in) subvariables of this object",
+    "description": "TScriptVar.getstaticvarnames() - returns object - gets the names of all static (built-in) subvariables of this object",
     "example": "temp.vars = getstaticvarnames();",
     "scope": "clientside",
     "type": ""
@@ -6438,17 +6420,17 @@
     "name": "getvarnames",
     "params": [],
     "returns": "array",
-    "description": "TGraalVar.getvarnames() - returns object - gets the names of all subvariables of this object",
+    "description": "TScriptVar.getvarnames() - returns object - gets the names of all subvariables of this object",
     "example": "temp.vars = getvarnames();",
     "scope": "clientside",
     "type": ""
   },
-  "graalcontrolhasfocus": {
-    "name": "graalcontrolhasfocus",
+  "gamecontrolhasfocus": {
+    "name": "gamecontrolhasfocus",
     "params": ["bool"],
     "returns": "boolean",
-    "description": "graalcontrolhasfocus(bool) - returns boolean - parameter says if it should also check if the chat bar has the focus",
-    "example": "if (graalcontrolhasfocus()) { }",
+    "description": "gamecontrolhasfocus(bool) - returns boolean - parameter says if it should also check if the chat bar has the focus",
+    "example": "if (gamecontrolhasfocus()) { }",
     "scope": "clientside",
     "type": ""
   },
@@ -6492,7 +6474,7 @@
     "name": "ignoreevent",
     "params": ["str", "str"],
     "returns": "void",
-    "description": "TGraalVar.ignoreevent(str, str) - lets the object ignore an event (second parameter) of the specified object name",
+    "description": "TScriptVar.ignoreevent(str, str) - lets the object ignore an event (second parameter) of the specified object name",
     "example": "ignoreevent(\"playerchats\");",
     "scope": "clientside",
     "type": ""
@@ -6501,7 +6483,7 @@
     "name": "ignoreevents",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.ignoreevents(str) - lets the object ignore all previously catched events of the specified object name",
+    "description": "TScriptVar.ignoreevents(str) - lets the object ignore all previously catched events of the specified object name",
     "example": "ignoreevents();",
     "scope": "clientside",
     "type": ""
@@ -6861,7 +6843,7 @@
     "name": "loadfolder",
     "params": ["str", "int"],
     "returns": "void",
-    "description": "TGraalVar.loadfolder(str, int) - loads the content of a folder into the variable, you must specify the folder name and pattern (e.g. \"levels/bodies/*.png\") and if it should be recursive | TServerPlayer.getpersonaluploadfolder() - returns string - returns the folder where uploads are stored (requestt...",
+    "description": "TScriptVar.loadfolder(str, int) - loads the content of a folder into the variable, you must specify the folder name and pattern (e.g. \"levels/bodies/*.png\") and if it should be recursive | TServerPlayer.getpersonaluploadfolder() - returns string - returns the folder where uploads are stored (requestt...",
     "example": "loadfolder(\"weapons\");",
     "scope": "clientside",
     "type": ""
@@ -6888,7 +6870,7 @@
     "name": "loadvars",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadvars(str) - loads the variables from a file where each line has the format varname=value",
+    "description": "TScriptVar.loadvars(str) - loads the variables from a file where each line has the format varname=value",
     "example": "loadvars(\"playerdata.txt\");",
     "scope": "clientside",
     "type": ""
@@ -7478,14 +7460,14 @@
     "scope": "clientside",
     "type": ""
   },
-  "opengraalurl": {
-    "name": "opengraalurl",
+  "opengameurl": {
+    "name": "opengameurl",
     "type": "function",
     "params": ["str"],
     "returns": "void",
     "scope": "clientside",
-    "description": "opengraalurl(str) - opens a website of example.com and automatically lets the player login to it (e.g. for the upgrade page or screenshot section)",
-    "example": "opengraalurl(\"example.com\");"
+    "description": "opengameurl(str) - opens a website of example.com and automatically lets the player login to it (e.g. for the upgrade page or screenshot section)",
+    "example": "opengameurl(\"example.com\");"
   },
   "openurl": {
     "name": "openurl",
@@ -7743,7 +7725,7 @@
     "name": "savevars",
     "params": ["str", "int"],
     "returns": "void",
-    "description": "TGraalVar.savevars(str, int) - saves the subvars in the format varname=value into a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
+    "description": "TScriptVar.savevars(str, int) - saves the subvars in the format varname=value into a file, the second parameter is the save mode (0 - overwrite, 1 - append)",
     "example": "savevars(\"playerdata.txt\");",
     "scope": "clientside",
     "type": ""
@@ -7905,7 +7887,7 @@
     "name": "show",
     "params": [],
     "returns": "void",
-    "description": "TServerNPC.show() | TGraalVar.timershow() - lets an npc show the current timeout variable, deprecated",
+    "description": "TServerNPC.show() | TScriptVar.timershow() - lets an npc show the current timeout variable, deprecated",
     "example": "show();",
     "scope": "clientside",
     "type": ""
@@ -7977,7 +7959,7 @@
     "name": "timershow",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.timershow() - lets an npc show the current timeout variable, deprecated",
+    "description": "TScriptVar.timershow() - lets an npc show the current timeout variable, deprecated",
     "example": "timershow();",
     "scope": "clientside",
     "type": ""
@@ -8200,14 +8182,6 @@
     "scope": "clientside",
     "type": ""
   },
-  "onReceiveGraalData": {
-    "name": "onReceiveGraalData",
-    "params": ["index", "param1"],
-    "returns": "void",
-    "description": "received a data package: parameters are type and data",
-    "scope": "clientside",
-    "type": ""
-  },
   "senddata": {
     "name": "senddata",
     "params": ["index", "param1"],
@@ -8372,7 +8346,7 @@
     "name": "savejson",
     "params": ["str", "int", "int"],
     "returns": "void",
-    "description": "TGraalVar.savejson(str, int, int) - saves the variable in json format to a file, the second parameter is the save mode (0 - overwrite, 1 - append),  third parameter is the format flags (0 - normal, 1 - beautify: add newlines and indents)",
+    "description": "TScriptVar.savejson(str, int, int) - saves the variable in json format to a file, the second parameter is the save mode (0 - overwrite, 1 - append),  third parameter is the format flags (0 - normal, 1 - beautify: add newlines and indents)",
     "scope": "clientside",
     "type": ""
   },
@@ -8380,7 +8354,7 @@
     "name": "loadini",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadini(str) - loads an .ini file into the variable, you can access variables by obj.inisection.varname",
+    "description": "TScriptVar.loadini(str) - loads an .ini file into the variable, you can access variables by obj.inisection.varname",
     "scope": "clientside",
     "type": ""
   },
@@ -8388,7 +8362,7 @@
     "name": "loadjson",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadjson(str) - loads an file with json formated data into the variable",
+    "description": "TScriptVar.loadjson(str) - loads an file with json formated data into the variable",
     "scope": "clientside",
     "type": ""
   },
@@ -8396,7 +8370,7 @@
     "name": "hasfunction",
     "params": ["str"],
     "returns": "object",
-    "description": "TGraalVar.hasfunction(str) - returns boolean - checks if the object has a function of the specified name (also checks if it can be called by the current script object)",
+    "description": "TScriptVar.hasfunction(str) - returns boolean - checks if the object has a function of the specified name (also checks if it can be called by the current script object)",
     "scope": "clientside",
     "type": ""
   },
@@ -8404,7 +8378,7 @@
     "name": "loadjsonfromstring",
     "params": ["str"],
     "returns": "void",
-    "description": "TGraalVar.loadjsonfromstring(str) - loads a json formated string into the variable",
+    "description": "TScriptVar.loadjsonfromstring(str) - loads a json formated string into the variable",
     "scope": "clientside",
     "type": ""
   },
@@ -8412,7 +8386,7 @@
     "name": "addnamedstring",
     "params": ["str", "str"],
     "returns": "object",
-    "description": "TGraalVar.addnamedstring(str, str) - returns object",
+    "description": "TScriptVar.addnamedstring(str, str) - returns object",
     "scope": "clientside",
     "type": ""
   },
@@ -8420,7 +8394,7 @@
     "name": "clearvars",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.clearvars() - clears all dynamic variables",
+    "description": "TScriptVar.clearvars() - clears all dynamic variables",
     "scope": "clientside",
     "type": ""
   },
@@ -10589,7 +10563,7 @@
     "name": "control",
     "params": [],
     "returns": "void",
-    "description": "GuiControlProfile - object type, parent type is TGraalVar",
+    "description": "GuiControlProfile - object type, parent type is TScriptVar",
     "example": "control()",
     "scope": "clientside",
     "type": ""
@@ -10697,7 +10671,7 @@
     "name": "delay",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.scheduleevent(float, str, params...)",
+    "description": "TScriptVar.scheduleevent(float, str, params...)",
     "example": "delay()",
     "scope": "clientside",
     "type": ""
@@ -10742,7 +10716,7 @@
     "name": "description",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.getfunctions()",
+    "description": "TScriptVar.getfunctions()",
     "example": "description()",
     "scope": "clientside",
     "type": ""
@@ -11881,12 +11855,20 @@
     "scope": "clientside",
     "type": ""
   },
-  "graalplugincookie": {
-    "name": "graalplugincookie",
+  "gameversion": {
+    "name": "gameversion",
+    "scope": "clientside",
+    "returns": "float",
+    "description": "Build of the client, for example 7.022 (read only). On the server: player.gameversion",
+    "example": "if (gameversion >= 7.022) { }",
+    "type": "variable"
+  },
+  "gameplugincookie": {
+    "name": "gameplugincookie",
     "params": [],
     "returns": "void",
     "description": "Clientside:",
-    "example": "graalplugincookie()",
+    "example": "gameplugincookie()",
     "scope": "clientside",
     "type": ""
   },
@@ -12263,7 +12245,7 @@
     "name": "initialized",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.initialized - boolean (read only)",
+    "description": "TScriptVar.initialized - boolean (read only)",
     "example": "initialized()",
     "scope": "clientside",
     "type": ""
@@ -12493,12 +12475,12 @@
     "scope": "clientside",
     "type": ""
   },
-  "isgraalplugin": {
-    "name": "isgraalplugin",
+  "isgameplugin": {
+    "name": "isgameplugin",
     "params": [],
     "returns": "void",
     "description": "Clientside:",
-    "example": "isgraalplugin()",
+    "example": "isgameplugin()",
     "scope": "clientside",
     "type": ""
   },
@@ -12650,7 +12632,7 @@
     "name": "ispaused",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.ispaused - boolean - suspends the script if set to paused",
+    "description": "TScriptVar.ispaused - boolean - suspends the script if set to paused",
     "example": "ispaused()",
     "scope": "clientside",
     "type": ""
@@ -12749,7 +12731,7 @@
     "name": "joinedclasses",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.joinedclasses - object",
+    "description": "TScriptVar.joinedclasses - object",
     "example": "joinedclasses()",
     "scope": "clientside",
     "type": ""
@@ -13046,7 +13028,7 @@
     "name": "loop",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.maxlooplimit",
+    "description": "TScriptVar.maxlooplimit",
     "example": "loop()",
     "scope": "clientside",
     "type": ""
@@ -13127,7 +13109,7 @@
     "name": "maxlooplimit",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.maxlooplimit",
+    "description": "TScriptVar.maxlooplimit",
     "example": "maxlooplimit()",
     "scope": "clientside",
     "type": ""
@@ -13919,7 +13901,7 @@
     "name": "profile",
     "params": [],
     "returns": "void",
-    "description": "GuiControlProfile - object type, parent type is TGraalVar",
+    "description": "GuiControlProfile - object type, parent type is TScriptVar",
     "example": "profile()",
     "scope": "clientside",
     "type": ""
@@ -14225,7 +14207,7 @@
     "name": "scripterrors",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.scripterrors",
+    "description": "TScriptVar.scripterrors",
     "example": "scripterrors()",
     "scope": "clientside",
     "type": ""
@@ -14234,7 +14216,7 @@
     "name": "scriptlogmissingfunctions",
     "params": [],
     "returns": "void",
-    "description": "TGraalVar.scriptlogmissingfunctions - boolean",
+    "description": "TScriptVar.scriptlogmissingfunctions - boolean",
     "example": "scriptlogmissingfunctions()",
     "scope": "clientside",
     "type": ""
@@ -15089,7 +15071,7 @@
     "name": "tile",
     "params": [],
     "returns": "void",
-    "description": "TProjectile - object type, parent type is TGraalVar, cannot be created by script",
+    "description": "TProjectile - object type, parent type is TScriptVar, cannot be created by script",
     "example": "tile()",
     "scope": "clientside",
     "type": ""
@@ -15332,7 +15314,7 @@
     "name": "value",
     "params": ["str", "str", "bool"],
     "returns": "void",
-    "description": "TGraalVar.sortbyvalue(str, str, bool) - sorts an array, specify the variable of the array members which is compared, also the variable type and if it should be sorted ascending; variable type can be \"string\", otherwise it is sorted by floating point value",
+    "description": "TScriptVar.sortbyvalue(str, str, bool) - sorts an array, specify the variable of the array members which is compared, also the variable type and if it should be sorted ascending; variable type can be \"string\", otherwise it is sorted by floating point value",
     "example": "value()",
     "scope": "clientside",
     "type": ""
@@ -17314,157 +17296,157 @@
     "example": "$pref::audio::voicevolume = 100;",
     "type": ""
   },
-  "$pref::graal::allowglobalpms": {
-    "name": "$pref::graal::allowglobalpms",
+  "$pref::game::allowglobalpms": {
+    "name": "$pref::game::allowglobalpms",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Allow receiving private messages from non-buddies",
-    "example": "$pref::graal::allowglobalpms = true;",
+    "example": "$pref::game::allowglobalpms = true;",
     "type": ""
   },
-  "$pref::graal::automapping": {
-    "name": "$pref::graal::automapping",
+  "$pref::game::automapping": {
+    "name": "$pref::game::automapping",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Enable automatic minimap generation",
-    "example": "$pref::graal::automapping = true;",
+    "example": "$pref::game::automapping = true;",
     "type": ""
   },
-  "$pref::graal::defaultfontsize": {
-    "name": "$pref::graal::defaultfontsize",
+  "$pref::game::defaultfontsize": {
+    "name": "$pref::game::defaultfontsize",
     "params": [],
     "returns": "integer",
     "scope": "clientside",
     "description": "Default font size for showtext (affects zoom: size/24)",
-    "example": "$pref::graal::defaultfontsize = 100;",
+    "example": "$pref::game::defaultfontsize = 100;",
     "type": ""
   },
-  "$pref::graal::dontconnectlevels": {
-    "name": "$pref::graal::dontconnectlevels",
+  "$pref::game::dontconnectlevels": {
+    "name": "$pref::game::dontconnectlevels",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Disable automatic level connection/loading",
-    "example": "$pref::graal::dontconnectlevels = true;",
+    "example": "$pref::game::dontconnectlevels = true;",
     "type": ""
   },
-  "$pref::graal::dontloadlistheads": {
-    "name": "$pref::graal::dontloadlistheads",
+  "$pref::game::dontloadlistheads": {
+    "name": "$pref::game::dontloadlistheads",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Don't load player head images in lists",
-    "example": "$pref::graal::dontloadlistheads = true;",
+    "example": "$pref::game::dontloadlistheads = true;",
     "type": ""
   },
-  "$pref::graal::dontsavepasswords": {
-    "name": "$pref::graal::dontsavepasswords",
+  "$pref::game::dontsavepasswords": {
+    "name": "$pref::game::dontsavepasswords",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Don't save login passwords",
-    "example": "$pref::graal::dontsavepasswords = true;",
+    "example": "$pref::game::dontsavepasswords = true;",
     "type": ""
   },
-  "$pref::graal::dontsavepms": {
-    "name": "$pref::graal::dontsavepms",
+  "$pref::game::dontsavepms": {
+    "name": "$pref::game::dontsavepms",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Don't save private message history",
-    "example": "$pref::graal::dontsavepms = true;",
+    "example": "$pref::game::dontsavepms = true;",
     "type": ""
   },
-  "$pref::graal::fixedport": {
-    "name": "$pref::graal::fixedport",
+  "$pref::game::fixedport": {
+    "name": "$pref::game::fixedport",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Use fixed UDP port for connections",
-    "example": "$pref::graal::fixedport = true;",
+    "example": "$pref::game::fixedport = true;",
     "type": ""
   },
-  "$pref::graal::fixedudpport": {
-    "name": "$pref::graal::fixedudpport",
+  "$pref::game::fixedudpport": {
+    "name": "$pref::game::fixedudpport",
     "params": [],
     "returns": "integer",
     "scope": "clientside",
     "description": "Fixed UDP port number when fixedport is enabled",
-    "example": "$pref::graal::fixedudpport = 100;",
+    "example": "$pref::game::fixedudpport = 100;",
     "type": ""
   },
-  "$pref::graal::language": {
-    "name": "$pref::graal::language",
+  "$pref::game::language": {
+    "name": "$pref::game::language",
     "params": [],
     "returns": "string",
     "scope": "clientside",
     "description": "Selected language/locale code",
-    "example": "$pref::graal::language = \"value\";",
+    "example": "$pref::game::language = \"value\";",
     "type": ""
   },
-  "$pref::graal::limitnicknames": {
-    "name": "$pref::graal::limitnicknames",
+  "$pref::game::limitnicknames": {
+    "name": "$pref::game::limitnicknames",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Enable nickname length limiting",
-    "example": "$pref::graal::limitnicknames = true;",
+    "example": "$pref::game::limitnicknames = true;",
     "type": ""
   },
-  "$pref::graal::loadbuddylistfromserver": {
-    "name": "$pref::graal::loadbuddylistfromserver",
+  "$pref::game::loadbuddylistfromserver": {
+    "name": "$pref::game::loadbuddylistfromserver",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Load buddy list from server instead of local storage",
-    "example": "$pref::graal::loadbuddylistfromserver = true;",
+    "example": "$pref::game::loadbuddylistfromserver = true;",
     "type": ""
   },
-  "$pref::graal::nicknamelimit": {
-    "name": "$pref::graal::nicknamelimit",
+  "$pref::game::nicknamelimit": {
+    "name": "$pref::game::nicknamelimit",
     "params": [],
     "returns": "integer",
     "scope": "clientside",
     "description": "Maximum nickname length when limitnicknames is enabled",
-    "example": "$pref::graal::nicknamelimit = 100;",
+    "example": "$pref::game::nicknamelimit = 100;",
     "type": ""
   },
-  "$pref::graal::nomassmessages": {
-    "name": "$pref::graal::nomassmessages",
+  "$pref::game::nomassmessages": {
+    "name": "$pref::game::nomassmessages",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Block mass messages from other players",
-    "example": "$pref::graal::nomassmessages = true;",
+    "example": "$pref::game::nomassmessages = true;",
     "type": ""
   },
-  "$pref::graal::notoalls": {
-    "name": "$pref::graal::notoalls",
+  "$pref::game::notoalls": {
+    "name": "$pref::game::notoalls",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Block 'toall' broadcast messages",
-    "example": "$pref::graal::notoalls = true;",
+    "example": "$pref::game::notoalls = true;",
     "type": ""
   },
-  "$pref::graal::noudp": {
-    "name": "$pref::graal::noudp",
+  "$pref::game::noudp": {
+    "name": "$pref::game::noudp",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Disable UDP connections, use TCP only",
-    "example": "$pref::graal::noudp = true;",
+    "example": "$pref::game::noudp = true;",
     "type": ""
   },
-  "$pref::graal::showyourselfonbuddylists": {
-    "name": "$pref::graal::showyourselfonbuddylists",
+  "$pref::game::showyourselfonbuddylists": {
+    "name": "$pref::game::showyourselfonbuddylists",
     "params": [],
     "returns": "boolean",
     "scope": "clientside",
     "description": "Show yourself on other players' buddy lists",
-    "example": "$pref::graal::showyourselfonbuddylists = true;",
+    "example": "$pref::game::showyourselfonbuddylists = true;",
     "type": ""
   },
   "$pref::input::mousesensitivity": {

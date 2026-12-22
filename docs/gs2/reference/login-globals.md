@@ -24,6 +24,7 @@ The Login server's weapons stay with the player on every server, and each one ha
 | `GlobalRC` | Remote Control (staff) | F6 | `-Desktop/RC` |
 | `GlobalPlayerlist` | Player list | F7 | `-Desktop/Playerlist` |
 | `GlobalServerlist` | F8 menu | F8 | `-Desktop/Serverlist` |
+| `GlobalChatBar` | Chat bar | Tab | `-Desktop/ChatBar` |
 | `GlobalPM` | Private messages | | `-Desktop/PM` |
 | `GlobalProfile` | Player profile | | `-Desktop/Profile` |
 | `GlobalChat` | Global chat (accounts only) | | `-Desktop/Chat` |
@@ -86,6 +87,18 @@ function onCreated() {
 }
 ```
 
+The chat bar works the same way. With its key off, Tab no longer opens it, but `GlobalChatBar.toggleChatBar()` still does:
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  if (GlobalChatBar != null)
+    GlobalChatBar.setKeyEnabled(false);
+}
+```
+
+For a chat bar of your own, use [`GlobalChatBar.replaceWith(this.name)`](#replacewithweapon) and `onOpenGlobalChatBar()`.
+
 ## Opening windows
 
 | Call | Does |
@@ -96,6 +109,7 @@ function onCreated() {
 | `GlobalRC.onOpenRC(true)` | Opens the RC; `false` opens or closes it |
 | `GlobalPlayerlist.onOpenPlayerlist(true)` | Opens the player list; `false` opens or closes it, like the key |
 | `GlobalServerlist.toggleMenu()` | Opens or closes the F8 menu |
+| `GlobalChatBar.toggleChatBar()` | Opens or closes the chat bar |
 | `GlobalPM.openPMWindow({pl}, false)` | A message to the players in the array; `openPMWindow(null, true)` writes to all |
 | `GlobalPM.openHistoryWindow(pl)` | The messages exchanged with a player |
 | `pl.showProfile()` | A player's profile |

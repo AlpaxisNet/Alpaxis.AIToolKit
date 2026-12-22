@@ -6,7 +6,7 @@ How an Alpaxis 3D server describes its world, and how a client joins it. Everyth
 
 | Name | Kind | Meaning |
 | --- | --- | --- |
-| `isgraal3d` | boolean, read only | Whether the client is on a 3D server. A server whose host starts with `"3 "` is joined as one. |
+| `isgame3d` | boolean, read only | Whether the client is on a 3D server. A server whose host starts with `"3 "` is joined as one. |
 
 - The 3D connection is **UDP on the port after the 2D one** (the 2D game port + 1).
 - A new login of an account disconnects the account's earlier session.
