@@ -1,0 +1,5 @@
+{"title": "demo_smoke", "seconds": 4, "size": [12, 16], "at": [5, 13], "showimg": {"layer": 2},
+ "emitter": {"delaymin": 0.1, "delaymax": 0.2, "nrofparticles": 1},
+ "particles": [{"image": "demo_smoke.png", "mode": 1, "alpha": 0.8, "lifetime": 3, "angle": "pi/2", "speed": 4}],
+ "local": [["once", 0, 0, "angle", "add", -0.2, 0.2], ["once", 0, 0, "rotation", "replace", 0, "2*pi"],
+           ["range", 1, 3, "alpha", "replace", 0.8, 0], ["range", 0, 3, "zoom", "replace", 0.5, 1.8]]}

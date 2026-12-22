@@ -1,0 +1,85 @@
+# Tile layers
+
+> The members `z2` of a layer and of a player are Alpaxis additions (client 7.0.1.8 and 7.0.1.9).
+
+A level can have several layers of tiles, drawn one over the other. Scripts reach them as `level.tilelayers[n]`; `level.tilelayercount` is how many there are. Layer 0 is the ground.
+
+- On a gmap, the gmap's own layers come first in the list.
+- In a script with a level, a bare `tilelayers` or `tilelayercount` is the level's.
+- An empty cell of an upper layer is really empty: what is under it shows through and it blocks nothing.
+
+## Members of a layer (client side)
+
+| Member | Kind | Meaning |
+| --- | --- | --- |
+| `x`, `y` | read, write | Moves the drawn layer, in tiles. |
+| `z` | read, write | Moves the drawn layer up by this many tiles. A layer above `0` no longer blocks movement or light, and neither do the layers after it. It does **not** change the draw order. |
+| `z2` | read, write | Above `0` the layer is drawn **over the players and NPCs**, but under names, chat and images shown over the player. Its tiles stay where they are and stop neither movement nor light, except for a player with the same `z2` (below). |
+| `red`, `green`, `blue`, `alpha` | read, write | Colour and opacity, `0` to `1`. |
+| `offset` | read, write | `x`, `y` and `z` as one text. |
+| `layerindex` | read | The layer's number. |
+| `tiles[x, y]` | read, write | The tile number at a position (**x first**). |
+| `updateboard(x, y, width, height)` | function | Applies and sends the changed tiles of a rectangle. |
+
+Layers over the players are drawn from the lowest `z2` to the highest; layers with the same `z2` in the order of their numbers.
+
+These settings belong to the client that sets them: other players do not get them, and they are gone when a level is loaded. Set them again in `onPlayerEnters`.
+
+```gs2
+//#CLIENTSIDE
+// Draw layer 2 over the player on every level.
+function onPlayerEnters() {
+  if (tilelayers[2] != null)
+    tilelayers[2].z2 = 1;
+}
+```
+
+A roof that fades while the player stands under it:
+
+```gs2
+//#CLIENTSIDE
+function onPlayerEnters() {
+  tilelayers[1].z2 = 1;
+  setTimer(0.05);
+}
+
+function onTimeOut() {
+  temp.inside = player.x in |20, 30| && player.y in |10, 18|;
+  tilelayers[1].alpha = temp.inside ? 0.3 : 1;
+  setTimer(0.05);
+}
+```
+
+## Putting a player among the layers: `player.z2`
+
+`player.z2` is the height level of a player, a whole number from `0` to `200` (other values are rounded and kept in that range).
+
+| `player.z2` | Drawing | Walls |
+| --- | --- | --- |
+| `0` (default) | under every layer whose `z2` is above 0 | the ground layers block as usual |
+| above `0` | over every layer whose `z2` is **not above** it | only the tiles of the layers whose `z2` **equals** it block |
+
+Set it on your own player. The other players receive it, so they see you over or under the layers too (they need the layer's `z2` set on their own client, as every client running the same script has).
+
+Raise it when the player climbs onto a layer, lower it when they come down. In an NPC placed on the stairs:
+
+```gs2
+//#CLIENTSIDE
+function onPlayerEnters() {
+  tilelayers[1].z2 = 1;          // the bridge
+}
+
+function onPlayerTouchsMe() {
+  player.z2 = 1 - player.z2;     // up on the bridge, or back down
+}
+```
+
+## Server side
+
+A server script reads and changes the tiles of a layer and sends them with `updateboard`; the drawing members (`x`, `y`, `z`, `offset`, the colours) are only kept for the script there. See [Server objects: level](server-objects-level.md#tile-layers).
+
+## See also
+
+- [Client objects: the level](client-objects.md#the-level-tserverlevel-level)
+- [Shaders and lights](client-shaders.md)
+- [Level files](../formats/nw-levels.md)

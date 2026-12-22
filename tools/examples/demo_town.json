@@ -1,0 +1,12 @@
+{"title": "demo_town", "names": "demo_tiles.json", "size": [2, 1], "seed": 7,
+ "draw": [
+  {"fill": "grass"},
+  {"fill": "dirt", "shapes": [{"path": [[0, 34], [40, 30], [80, 38], [128, 32]], "width": 5}, {"path": [[30, 32], [30, 21]], "width": 3}]},
+  {"fill": "pond", "ellipse": [84, 8, 22, 14]},
+  {"stamp": "house", "at": [27, 16]},
+  {"scatter": "tree", "count": 24, "on": "grass", "space": 1},
+  {"scatter": ["rock", "flower"], "count": 60, "on": "grass"},
+  {"scatter": "grass 2", "count": 900, "on": "grass"}],
+ "signs": [{"at": [36, 27], "text": "Welcome to the demo town!"}],
+ "chests": [{"at": [110, 12], "item": "bluerupee"}],
+ "npcs": [{"at": [60, 28], "image": "demo_smoke.png", "script": "function onPlayerTouchsMe() {\n  say(\"Hello!\");\n}"}]}

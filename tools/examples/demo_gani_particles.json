@@ -1,0 +1,3 @@
+{"title": "demo_gani_particles", "warmup": 8, "seconds": 3, "emitter": {"nrofparticles": 1, "delaymin": 0.5, "delaymax": 0.5, "maxparticles": 20},
+ "particles": [{"ani": "demo_flash", "lifetime": 3, "speed": 2, "angle": 0, "mode": 1}],
+ "local": [["range", 1, 3, "alpha", "replace", 1, 0], ["range", 0, 3, "zoom", "replace", 0.5, 2]], "showimg": {"layer": 2}}

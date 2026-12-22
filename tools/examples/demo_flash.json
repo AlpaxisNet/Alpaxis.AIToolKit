@@ -1,0 +1,3 @@
+{"title": "demo_flash", "single": true, "loop": true,
+ "sprites": {"flash": {"image": "demo_spark.png", "grid": [32, 32, 4, 1], "mode": 1}},
+ "frames": [{"all": [["flash 0 0", 8, 8]]}, {"all": [["flash 1 0", 8, 8]], "wait": 1}, {"all": [["flash 2 0", 8, 8]]}, {"all": [["flash 3 0", 8, 8]]}]}

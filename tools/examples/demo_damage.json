@@ -1,0 +1,5 @@
+{"title": "demo_damage", "seconds": 3, "size": [12, 10],
+ "emitter": {"nrofparticles": 1, "delaymin": 0.4, "delaymax": 0.4},
+ "particles": [{"text": "-125", "font": "Arial", "style": "bc", "textshadow": true, "lifetime": 1.5, "speed": 3, "angle": "pi/2",
+                "red": 1, "green": 0.2, "blue": 0.1}],
+ "local": [["once", 0, 0, "x", "add", -2, 2], ["range", 0, 1.5, "zoom", "replace", 0.6, 1.4], ["range", 0.5, 1.5, "alpha", "replace", 1, 0]]}

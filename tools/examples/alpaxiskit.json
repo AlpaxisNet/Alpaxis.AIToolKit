@@ -1,0 +1,5 @@
+{
+  "roots": ["demo", "build"],
+  "tilenames": "build",
+  "tiledefs": [["demo_tiles.png", "demo_", 1]]
+}

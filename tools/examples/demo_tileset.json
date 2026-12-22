@@ -1,0 +1,10 @@
+{"title": "demo_tiles", "type": 1, "guide": true, "tiles": [
+  {"name": "grass", "image": "demo_art.png", "rect": [0, 0, 1, 1], "as": "walkable"},
+  {"name": "grass 2", "image": "demo_art.png", "rect": [1, 0, 1, 1], "as": "walkable"},
+  {"name": "dirt", "image": "demo_art.png", "rect": [3, 0, 1, 1], "as": "walkable"},
+  {"name": "pond", "image": "demo_art.png", "rect": [4, 0, 1, 1], "as": "water"},
+  {"name": "flower", "image": "demo_art.png", "rect": [8, 0, 4, 1], "under": "grass", "animated": true},
+  {"name": "tree", "image": "demo_art.png", "rect": [0, 1, 3, 4], "under": "grass", "as": ["###", "###", "###", ".#."]},
+  {"name": "rock", "image": "demo_art.png", "rect": [3, 1, 1, 1], "under": "grass", "as": "throw-through"},
+  {"name": "house", "image": "demo_art.png", "rect": [4, 1, 6, 5], "under": "grass", "as": ["######", "######", "######", "##..##", "##..##"]}
+]}
