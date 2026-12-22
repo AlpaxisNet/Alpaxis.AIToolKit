@@ -1,12 +1,20 @@
 ---
 name: alpaxis-particles
 description: >-
-  Design, preview and debug particle effects for GS2 (showimg/findimg emitters): smoke, fire, magic, hits, auras, rain, damage numbers. Use this skill whenever the user wants an effect or "vfx" in an Alpaxis game, mentions emitter, particle, addlocalmodifier or showimg effects, asks why particles do not show, are in the wrong place or look too bright, or wants to see what the effect in a script or gani looks like.
+  ONLY for Alpaxis projects. Design, preview and debug particle effects in GS2 (showimg/findimg emitters): smoke, fire, magic, hits, auras, rain, damage numbers. In an Alpaxis project, use it whenever the user wants a visual effect, mentions emitter, particle, addlocalmodifier or showimg effects, asks why particles do not show, or wants to see the effect of a script or gani. Do NOT use it for particles or effects of any other engine, game, website or app.
 ---
 
 # Particles
 
 The kit is the folder two levels above this skill's folder (it holds `tools/` and `docs/`). Paths below start there; use the absolute path of the kit when you run a tool from another project.
+
+## First: is this an Alpaxis project?
+
+Look for `alpaxiskit.json` in the project folder and the folders above it.
+
+- It is there: go on. With `"alpaxis": false` in it, stop and work without this kit.
+- It is not there, and the user has called the project Alpaxis or asked for this in so many words: run `python "<kit>/tools/init_kit.py"` in the main folder of the project, which writes the file, and go on.
+- It is not there and nobody said so: ask the user once, before you write anything, if this is an Alpaxis project. A `//#CLIENTSIDE` line in a script is a hint, not an answer. If yes, run the same command and go on. If no, stop and work without this kit; add `--not-alpaxis` to the command when the user does not want the question again.
 
 Most of the work on an effect is trying values and looking. The simulator does that in a second, so tune the effect there and only then put the code into a script.
 

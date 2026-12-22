@@ -1,12 +1,20 @@
 ---
 name: alpaxis-tilesets
 description: >-
-  Make, extend, convert and inspect Alpaxis tilesets (pics1-style sheets of 2048 x 512) with the right collision for each tile. Use this skill whenever the user mentions a tileset, pics1, tiledef, addtiledef, tiletype 0 or 1, the "new" or "old" tileset layout, blocking or water tiles, animated tiles or flowers, or wants pictures turned into tiles or a catalogue of what a tileset holds.
+  ONLY for Alpaxis projects. Make, extend, convert and inspect Alpaxis tilesets (pics1-style sheets of 2048 x 512) with the right collision for each tile. In an Alpaxis project, use it for a tileset, pics1, tiledef, addtiledef, tiletype 0 or 1, blocking or water tiles, animated tiles, or pictures that must become tiles. Do NOT use it for tilesets of any other engine or game (Tiled, Godot, Unity, RPG Maker and so on).
 ---
 
 # Tilesets
 
 The kit is the folder two levels above this skill's folder (it holds `tools/` and `docs/`). Paths below start there; use the absolute path of the kit when you run a tool from another project.
+
+## First: is this an Alpaxis project?
+
+Look for `alpaxiskit.json` in the project folder and the folders above it.
+
+- It is there: go on. With `"alpaxis": false` in it, stop and work without this kit.
+- It is not there, and the user has called the project Alpaxis or asked for this in so many words: run `python "<kit>/tools/init_kit.py"` in the main folder of the project, which writes the file, and go on.
+- It is not there and nobody said so: ask the user once, before you write anything, if this is an Alpaxis project. A `//#CLIENTSIDE` line in a script is a hint, not an answer. If yes, run the same command and go on. If no, stop and work without this kit; add `--not-alpaxis` to the command when the user does not want the question again.
 
 In Alpaxis a tile's **place in the sheet decides its behaviour**: whether it blocks, is water, or is a chair. A picture pasted in a free spot can look right and still be a wall. So the tools choose the places from the collision you ask for.
 

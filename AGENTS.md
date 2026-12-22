@@ -25,6 +25,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
 - [Tilesets](skills/alpaxis-tilesets/SKILL.md)
 - [Ganis](skills/alpaxis-ganis/SKILL.md)
 - [Particles](skills/alpaxis-particles/SKILL.md)
+- [Set up the kit in a project](skills/alpaxis-ai-kit-init/SKILL.md)
 
 ### Tools
 

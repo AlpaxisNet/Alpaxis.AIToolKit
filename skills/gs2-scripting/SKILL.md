@@ -1,12 +1,20 @@
 ---
 name: gs2-scripting
 description: >-
-  Write, review and debug GS2 for Alpaxis servers: weapons, classes, NPCs, level scripts, GUIs, client/server triggers, databases, timers. Use this skill whenever the user works on .gs2 code, mentions onCreated, triggerserver, triggerclient, clientr, findplayer, GuiControl, //#CLIENTSIDE, RC or NC script errors, or asks for a gameplay system on such a server. GS2 looks like JavaScript but behaves differently, so use it even for small scripts.
+  ONLY for Alpaxis projects. Load this skill BEFORE you write or answer anything in GS2, also for a few lines: GS2 from memory is usually wrong. If a request (weapon, NPC, timer) does not name its language, look at the project first; never assume GS2. Write, review and debug GS2, the scripting language of Alpaxis servers: weapons, classes, NPCs, level scripts, GUIs, client/server triggers, databases, timers. In an Alpaxis project, use it for every script task, also small ones, and for onCreated, triggerserver, triggerclient, clientr, findplayer, GuiControl, //#CLIENTSIDE and RC or NC script errors. Do NOT use it for any other language, engine or game (JavaScript, Godot, Unity, Roblox, web and so on), even when the words are similar (weapon, NPC, timer, trigger).
 ---
 
 # GS2 scripting
 
 The kit is the folder two levels above this skill's folder (it holds `tools/` and `docs/`). Paths below start there; use the absolute path of the kit when you run a tool from another project.
+
+## First: is this an Alpaxis project?
+
+Look for `alpaxiskit.json` in the project folder and the folders above it.
+
+- It is there: go on. With `"alpaxis": false` in it, stop and work without this kit.
+- It is not there, and the user has called the project Alpaxis or asked for this in so many words: run `python "<kit>/tools/init_kit.py"` in the main folder of the project, which writes the file, and go on.
+- It is not there and nobody said so: ask the user once, before you write anything, if this is an Alpaxis project. A `//#CLIENTSIDE` line in a script is a hint, not an answer. If yes, run the same command and go on. If no, stop and work without this kit; add `--not-alpaxis` to the command when the user does not want the question again.
 
 GS2 looks like JavaScript or C, and that is the trap: names that seem obvious may not exist, and a wrong call often fails without a message. Look functions up instead of trusting memory.
 

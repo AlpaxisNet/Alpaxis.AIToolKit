@@ -45,10 +45,13 @@ The checker gives two warnings here: the demo uses tileset type 1, whose walls t
 
 ## Settings: alpaxiskit.json
 
-Put an `alpaxiskit.json` in the folder of your project. The tools use the first one they find in the current folder and the folders above it, or the file named in the environment variable `ALPAXISKIT_CONFIG`. Paths count from the file.
+This file in the folder of a project says that the project is Alpaxis, which turns the skills on, and where the game files are. `python tools/init_kit.py`, run in that folder, writes it. When the file exists, only missing words are added.
+
+The tools use the first one they find in the current folder and the folders above it, or the file named in the environment variable `ALPAXISKIT_CONFIG`. Paths count from the file.
 
 ```json
 {
+  "alpaxis": true,
   "roots": ["world", {"path": "../old-server/levels", "tiledefs_file": "../old-server/tiledefs.txt"}],
   "tiledefs": [["my_tiles.png", "", 0], ["my_new_tiles.png", "new_", 1]],
   "tilenames": "tilenames"
@@ -57,6 +60,7 @@ Put an `alpaxiskit.json` in the folder of your project. The tools use the first 
 
 | Word | Meaning |
 | --- | --- |
+| `alpaxis` | `true`: an Alpaxis project. `false`: the assistant leaves the kit alone here and does not ask (`init_kit.py --not-alpaxis`). Without the word it counts as `true` |
 | `roots` | Folders with game files, searched with everything below them, in this order. A folder can be an object with its own `tiledefs`, `tiledefs_script` or `tiledefs_file` |
 | `client_roots` | `false` leaves out the files that the clients keep in `~/Alpaxis/levels`. They are searched last |
 | `tiledefs` | The tilesets, with the same three values as `addtiledef`: image, start of the level names, type |
@@ -65,6 +69,8 @@ Put an `alpaxiskit.json` in the folder of your project. The tools use the first 
 | `tilenames` | The folder with the [names files](levels.md#names-files). Default: `tilenames` |
 
 Without the file the tools search `world` and `levels` in the current folder, then the client folders, and use `pics1.png`, type 0. See [demo settings](../../tools/examples/alpaxiskit.json).
+
+Every word is optional; `{}` is enough. Use paths inside the project and the file can go into its repository. `init_kit.py --agents` also adds a rule to `AGENTS.md`, for assistants without a start hook.
 
 ## How far this was checked
 

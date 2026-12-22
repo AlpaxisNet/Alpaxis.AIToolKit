@@ -1,12 +1,20 @@
 ---
 name: alpaxis-ganis
 description: >-
-  Create, edit, preview and export Alpaxis animations (.gani). Use this skill whenever the user mentions a gani, a character, weapon, hat, mount or effect animation, wants to see a head, body, sword, shield or attribute on a character, wants frames exported as PNG, GIF or a sprite sheet, or wants a sprite sheet or a folder of frames turned into a gani, even if they only say "animation" in an Alpaxis project.
+  ONLY for Alpaxis projects. Create, edit, preview and export Alpaxis animations (.gani). In an Alpaxis project, use it for a gani, a character, weapon, hat, mount or effect animation, a look at a head, body, sword, shield or attribute on a character, frames exported as PNG, GIF or sprite sheet, or a sheet or folder of frames that must become a gani. Do NOT use it for animations or sprite sheets of any other engine, game, website or app.
 ---
 
 # Ganis
 
 The kit is the folder two levels above this skill's folder (it holds `tools/` and `docs/`). Paths below start there; use the absolute path of the kit when you run a tool from another project.
+
+## First: is this an Alpaxis project?
+
+Look for `alpaxiskit.json` in the project folder and the folders above it.
+
+- It is there: go on. With `"alpaxis": false` in it, stop and work without this kit.
+- It is not there, and the user has called the project Alpaxis or asked for this in so many words: run `python "<kit>/tools/init_kit.py"` in the main folder of the project, which writes the file, and go on.
+- It is not there and nobody said so: ask the user once, before you write anything, if this is an Alpaxis project. A `//#CLIENTSIDE` line in a script is a hint, not an answer. If yes, run the same command and go on. If no, stop and work without this kit; add `--not-alpaxis` to the command when the user does not want the question again.
 
 A gani is a text file with sprites cut from images and frames that place them. Never judge one from the text: draw it and look at the frames, because an offset of a few pixels is invisible in the file and obvious on screen.
 

@@ -1,12 +1,20 @@
 ---
 name: alpaxis-levels
 description: >-
-  Build, edit, draw and check Alpaxis levels (.nw) and gmaps (.gmap) with local Python tools, without opening the game. Use this skill whenever the user wants a level, map, town, cave, house, room, path or world made or changed, wants to see what a level looks like, asks why a player is stuck or walks through a wall, or mentions .nw, .gmap, tiles, collision, warps, links, signs, chests or level NPCs, even if they do not name a tool.
+  ONLY for Alpaxis projects. Build, edit, draw and check Alpaxis levels (.nw) and gmaps (.gmap) with local Python tools, without opening the game. In an Alpaxis project, use it whenever the user wants a level, map, town, cave, house or path made, changed or shown, asks why a player is stuck or walks through a wall, or mentions tiles, collision, warps, links, signs, chests or level NPCs. Do NOT use it for maps or levels of any other engine or game (Tiled, Godot, Unity, Roblox and so on).
 ---
 
 # Levels and gmaps
 
 The kit is the folder two levels above this skill's folder (it holds `tools/` and `docs/`). Paths below start there; use the absolute path of the kit when you run a tool from another project.
+
+## First: is this an Alpaxis project?
+
+Look for `alpaxiskit.json` in the project folder and the folders above it.
+
+- It is there: go on. With `"alpaxis": false` in it, stop and work without this kit.
+- It is not there, and the user has called the project Alpaxis or asked for this in so many words: run `python "<kit>/tools/init_kit.py"` in the main folder of the project, which writes the file, and go on.
+- It is not there and nobody said so: ask the user once, before you write anything, if this is an Alpaxis project. A `//#CLIENTSIDE` line in a script is a hint, not an answer. If yes, run the same command and go on. If no, stop and work without this kit; add `--not-alpaxis` to the command when the user does not want the question again.
 
 Do not write the tile rows of a `BOARD` by hand. They are base64 numbers that nobody can check by reading, and one slip moves a whole row. Describe the level in a recipe with names, let the builder write the file, then look at the picture.
 

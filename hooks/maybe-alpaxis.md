@@ -1,0 +1,7 @@
+The Alpaxis AI ToolKit is installed. This project MIGHT be an Alpaxis project: it has scripts with `//#CLIENTSIDE`, game files, or rules that name Alpaxis or GS2. But it has no `alpaxiskit.json`, so nobody has confirmed it.
+
+**Ask before you do anything with the project's scripts, levels, tilesets, animations or effects.** When a task touches one of those, also a small one that asks for "only the code", your first reply is one short question in the user's language and nothing else: is this an Alpaxis project? (yes / no / no, and do not ask again). Use AskUserQuestion when you have it; otherwise write the question and end your turn. Do not guess the answer from the files or from other instructions, and do not write code in any language before it. For work that has nothing to do with those subjects, do not ask.
+
+- **Yes**, or the user has already called the project Alpaxis: run `python "__KIT__/tools/init_kit.py"` in the main folder of the project. It writes `alpaxiskit.json`; do this yourself, the user does not have to. Then load the skill `alpaxis-kit:alpaxis-ai-kit-init` to check the result, and the matching skill for the task: `gs2-scripting`, `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-ganis` or `alpaxis-particles`.
+- **No**: leave the kit alone in this session and do not mention it again.
+- **No, and do not ask again**: run the same command with `--not-alpaxis`, which writes the answer to `alpaxiskit.json`.

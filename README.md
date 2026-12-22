@@ -16,6 +16,7 @@ Where a behaviour has not been confirmed, the page says so.
 | [`docs/gs2/formats`](docs/gs2/formats) | File formats: `.nw` levels, `.gmap` files and `.gani` animations, with recipes to write them by hand or with a tool. |
 | [`tools`](tools) and [`docs/tools`](docs/tools/README.md) | Python tools and their manual: draw, check and build levels, gmaps, tilesets, ganis and particles. |
 | [`skills`](skills) | Skills for AI assistants, one for each kind of work. |
+| [`hooks`](hooks) | What makes Claude Code use the skills in Alpaxis projects, and only there. |
 | [`docs/gs2/good-practice.md`](docs/gs2/good-practice.md) | Habits that keep GS2 predictable. |
 | [`reference/definitions.json`](docs/gs2/reference/definitions.json) | The machine-readable list of functions (name, parameters, return type, scope, description, example), for editors and tools. |
 
@@ -23,12 +24,49 @@ Start at the [overview](docs/gs2/README.md), or at [`AGENTS.md`](AGENTS.md) for 
 
 ## Use it with an AI assistant
 
-In Claude Code, install the kit as a plugin. The skills then start by themselves when a task fits:
+Install it once, for all your projects. No project needs a copy of this repository. The skills and tools need Python 3.10 or newer.
+
+### Claude Code
 
 ```text
 /plugin marketplace add AlpaxisNet/Alpaxis.AIToolKit
 /plugin install alpaxis-kit@alpaxis
 ```
+
+For a newer version: `/plugin marketplace update alpaxis`, then `/plugin update alpaxis-kit@alpaxis`.
+
+### Codex
+
+Clone this repository to a folder that stays, and install the skills. They go to `~/.agents/skills`, where Codex looks for them:
+
+```text
+git clone https://github.com/AlpaxisNet/Alpaxis.AIToolKit
+python Alpaxis.AIToolKit/tools/install_skills.py
+```
+
+Start Codex again. For a newer version, run `git pull` and the script once more; `--remove` takes the skills away.
+
+The repository is also a Codex plugin (`codex plugin marketplace add AlpaxisNet/Alpaxis.AIToolKit`, then install it from the plugin list of the app). Use one of the two ways, not both. Codex asks you to trust the start hook of a plugin before it runs. The Codex files follow its documentation; they have not been tried in Codex yet.
+
+### Other assistants
+
+- It reads skill folders (`SKILL.md`): `python tools/install_skills.py --folder <its skills folder>`.
+- It only reads `AGENTS.md` or a rules file: point it at the [`AGENTS.md`](AGENTS.md) of this kit, or at the `SKILL.md` that fits the task.
+
+## Only in Alpaxis projects
+
+The kit is only for GS2 and Alpaxis content. A project is Alpaxis when it has an [`alpaxiskit.json`](docs/tools/README.md#settings-alpaxiskitjson):
+
+| The project has | What the assistant does |
+| --- | --- |
+| `alpaxiskit.json` | Uses the skills for all GS2 and Alpaxis work |
+| No such file, but a script with `//#CLIENTSIDE`, `.gs2`, `.gmap`, `.gani` or level files, or rules that name Alpaxis or GS2 | Asks you once if it is an Alpaxis project. On a yes it writes the file by itself |
+| `alpaxiskit.json` with `"alpaxis": false` | Leaves the kit alone and does not ask |
+| None of these | Leaves the kit alone, unless you name Alpaxis or GS2 |
+
+To write the file yourself, run `/alpaxis-ai-kit-init` in Claude Code or `$alpaxis-ai-kit-init` in Codex. It finds the folders with game files and the `addtiledef` calls. It can also add a short rule to the project's `AGENTS.md`; do that for Codex and other assistants, because it makes them load the skills without a start hook.
+
+## Skills
 
 | Skill | For |
 | --- | --- |
@@ -37,8 +75,7 @@ In Claude Code, install the kit as a plugin. The skills then start by themselves
 | [`alpaxis-tilesets`](skills/alpaxis-tilesets/SKILL.md) | Tilesets of type 0 and 1, with collision |
 | [`alpaxis-ganis`](skills/alpaxis-ganis/SKILL.md) | Animations |
 | [`alpaxis-particles`](skills/alpaxis-particles/SKILL.md) | Particle effects |
-
-With another assistant, clone the repository and point it at [`AGENTS.md`](AGENTS.md), or at the `SKILL.md` that fits the task.
+| [`alpaxis-ai-kit-init`](skills/alpaxis-ai-kit-init/SKILL.md) | Marking a project as Alpaxis |
 
 The tools need Python 3.10 and two packages: `python -m pip install -r tools/requirements.txt`. The [tools page](docs/tools/README.md) has a demo that runs without any game files.
 
