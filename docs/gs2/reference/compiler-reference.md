@@ -94,7 +94,10 @@ What this means when you write GS2:
   it makes GS1 the first language. Always give a GS2 script at least one `function on...`, or put the `#` inside a string.
 - Code outside functions (`join("class");`, `this.x = 1;`) is **not** a sign of GS1 by itself.
 - Which language a part was read as decides what it means: the same text can mean different things in GS1 and GS2 (about 5 % of
-  real scripts compile both ways with different results), so the marker is the only certain way to pick one.
+  real scripts compile both ways with different results).
+- The old tags `//#GS1` and `//#GS2` still pick the language, but they are to be removed. When a weapon, class or database NPC with one is
+  saved or its file changes, every RC with NPC-Control reads `warning: line 3: remove the //#GS2 tag, the script language is detected
+  automatically`. The script is still compiled and saved.
 
 ### 1.3 What a compilation returns
 

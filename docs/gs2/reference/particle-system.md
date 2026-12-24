@@ -39,7 +39,7 @@ function onCreated() {
 }
 ```
 
-`new ParticleSystem()` puts the system in the scene. It stays until the variable goes away, so keep it in a `this.` variable.
+`new ParticleSystem()` puts the system in the scene. It stays until the variable goes away, so keep it in a `this.` variable; when the NPC goes, or the variable gets another system, the old one is gone in the same frame. On the `world` layer it belongs to the level (or gmap) of the NPC that makes it, sets its `x` or `y` or calls `emitat` (for a weapon, the level the player is in) and is not drawn in any other level, unless `area` is `view`. With `follow` it is in the level of what it follows.
 
 ## Properties
 
@@ -222,7 +222,7 @@ with (this.leaves) {
 
 ## Layers and units
 
-On the `world` layer, `x`, `y`, `width`, `height`, `speed`, `gravity` and `wind` are in level tiles, like `player.x`, and a size of 1 is the picture's size at the game's scale; the particles scroll and zoom with the view and are drawn over the world. On the `overlay` layer they are screen pixels and the particles stay in place on the screen. A system on the world layer follows a player or NPC with `follow`, moved every frame.
+On the `world` layer, `x`, `y`, `width`, `height`, `speed`, `gravity` and `wind` are in level tiles, like `player.x` (on a gmap counted over the whole map), and a size of 1 is the picture's size at the game's scale; the particles scroll and zoom with the view and are drawn over the world. On the `overlay` layer they are screen pixels and the particles stay in place on the screen. A system on the world layer follows a player or NPC with `follow`, moved every frame.
 
 ## Weather over the whole view
 

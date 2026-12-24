@@ -93,6 +93,11 @@ Read the relevant documentation before changing GS2. Keep generic language and e
     - [Other objects](docs/gs2/reference/server-objects-other.md)
     - [Discord bots](docs/gs2/reference/discord-bots.md)
     - [Kingdoms](docs/gs2/reference/kingdoms.md)
+  - Running a server:
+    - [Server options](docs/gs2/reference/server-options.md)
+    - [Server files, folders and rights](docs/gs2/reference/server-files.md)
+    - [RC commands, chat commands and staff tools](docs/gs2/reference/rc-commands.md)
+    - [Update packages (.gupd)](docs/gs2/reference/update-packages.md)
   - Client-side (after `//#CLIENTSIDE`):
     - [Client globals (index)](docs/gs2/reference/client-globals.md)
     - [Player and world](docs/gs2/reference/client-globals-player-world.md)
@@ -101,6 +106,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
     - [Client variables](docs/gs2/reference/client-globals-variables.md)
     - [Client events](docs/gs2/reference/client-globals-events.md)
     - [Client objects](docs/gs2/reference/client-objects.md)
+  - [Translations: a game in several languages](docs/gs2/reference/translations.md)
   - [Voice chat and voice recognition (client and server)](docs/gs2/reference/voice-chat.md)
   - Alpaxis client additions:
     - [Shaders and lights](docs/gs2/reference/client-shaders.md)

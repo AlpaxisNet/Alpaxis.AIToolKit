@@ -103,7 +103,7 @@ Rules every file function follows (the same rules apply to `savestring`, `saveli
 | `isdownloadingfiles()` | Any server request pending or any web request unfinished. |
 | `getLastFileRequestTime()`, `getLastFileDownloadTime()` | Times (seconds) of the last file request to the game server and of the last data received. In the code the two names read the opposite internal counters: treat the pair as unverified and measure it before relying on it. |
 | `getLastWebRequestTime()`, `getLastWebDownloadTime()` | Same for web servers. |
-| `getpackagesdownloaded()`, `getpackagesdownloadcomplete()` | Update packages (`.gupd`): some / all downloaded. |
+| `getpackagesdownloaded()`, `getpackagesdownloadcomplete()` | [Update packages](update-packages.md) (`.gupd`): some / all downloaded. |
 | `getbasepackage()`, `getupdatepackage(name)`, `getdownloadingpackage()` | Package objects (see events `onUpdatePackageDownloaded`). |
 | `getdownloadedupdatepackagesize()`, `gettotalupdatepackagesize()`, `getdownloadingpackagescount()` | Byte counts and count. |
 
@@ -185,4 +185,4 @@ Same functions and results as the server's; see [server math, strings, crypto](s
 | `getmemoryusage()` | Working set in bytes. |
 | `getutctime()`, `timevar`, `timevar2` | See Time. |
 | `rungarbagecollector()` | Makes the script universe collect the script objects nobody refers to. Ordinary function, no arguments. |
-| `loadtranslation(domain)` | See [GUI](client-globals-screen-input-gui.md#gui-canvas). |
+| `loadtranslation(domain)` | See [translations](translations.md). |

@@ -139,7 +139,7 @@ The event source is `player:` plus the account of the raising player, or empty. 
 | `sendtorc(text)` | Sends `text` as a line of RC chat to the server. Nothing while disconnected. |
 | `getloginaccountname()` | The login account while connected, otherwise the stored account name. |
 | `isofflinemode()` | `true` when there is no connection. |
-| `getplatform()` | Platform name (`win` unless the program sets another). |
+| `getplatform()` | Platform name (`win`, `linux`, `mac` or `android`; the web client says `win`). |
 | `isclassloaded(name)` | Is the class known and not still downloading. |
 | `loadclass(name)` | Preloads the client-side part of a class; ignored when the universe already holds 10000 classes. |
 | `isdemoversion()`, `ispremiumversion()` | Both return `false` always in this client. |

@@ -220,6 +220,31 @@ function onCreated() {
 }
 ```
 
+## A second name for a function
+
+Client side from 7.024; server side from the server release that follows it. `name() = function();` gives a built-in function a second name, which every script of that side can call afterwards with all the parameters of the function. Both sides of the line are written without parameters:
+
+```gs2
+function onCreated() {
+  oldname() = getascii();
+  echo(oldname("A"));  // 65
+}
+```
+
+The name can be computed. A computed name stands in parentheses, and one held in a variable needs `@` in front, since `(temp.name)()` calls a function called `name`:
+
+```gs2
+(base64decode("b2xkbmFtZQ=="))() = getascii();
+temp.name = "oldname";
+(@ temp.name)() = getascii();
+```
+
+- The client and the server each have their own second names: a name made on one side is not known on the other. On the server a name lasts until the server stops, on the client until the game is closed.
+- A name that is a built-in function already is not replaced. A second name can be given to another function later.
+- `sleep`, `waitfor`, `format`, `makevar` and the maths functions such as `abs` and `sin` are part of the language and cannot be given a second name.
+- A function that a script defines itself comes before a second name.
+- A second name gives no extra access: on the client, one of an `adventure_` function works only for the scripts that may call the function itself, and other scripts cannot give it to another function. On the server, calls are logged under the function's own name.
+
 ## Best Practices for Functions
 
 ### 1. Use Descriptive Names

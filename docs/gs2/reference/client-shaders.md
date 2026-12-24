@@ -13,6 +13,7 @@ Shaders let client scripts decide how things are drawn, pixel by pixel. A shader
 - [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [particle systems](#particle-systems), [scene passes](#scene-passes)
 - [Writing a shader function](#writing-a-shader-function): [parameters](#parameters), [vectors](#vectors), [what a shader can use](#what-a-shader-can-use), [texel](#texel), [imagetexel](#imagetexel), [world position](#world-position), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [particle values](#particle-values)
 - [Light object](#light-object)
+- [Shadows on the ground](#shadows-on-the-ground): [castshadow](#castshadow), [a sun](#a-sun), [things painted in the tiles](#things-painted-in-the-tiles)
 - [Lights and shadows in a shader](#lights-and-shadows-in-a-shader)
 - [Examples](#examples): [lighting with shadows](#lighting-with-shadows), [day and night](#day-and-night), [aurora](#aurora), [rain](#rain), [vignette and grade](#vignette-and-grade), [heat haze](#heat-haze), [grayscale](#grayscale), [hit flash](#hit-flash), [outline](#outline)
 
@@ -173,14 +174,14 @@ function dissolve(color, uv, screen) {
 
 | Function | What it gives |
 |---|---|
-| `worldpos(screen)` | The place in the level, in tiles like `player.x`, that a screen pixel shows; follows the camera and the zoom |
+| `worldpos(screen)` | The place in the level, in tiles like `player.x` (on a gmap counted over the whole map), that a screen pixel shows; follows the camera and the zoom |
 | `screenpos(place)` | The screen pixel (from the bottom left) where a place in the level is drawn |
 
 With these, a scene pass draws things fixed to the world: light pools around lamps, fog in a valley, rain that scrolls with the map.
 
 ### scene
 
-`scene(screen)` reads the picture drawn so far at a screen pixel. Only a scene pass can use it. The client copies the window once before each pass that calls `scene`, so the pass sees everything drawn before it, earlier passes included. Return it changed, with an alpha of 1, to replace the picture (distortion, grading, blur, pixelation).
+`scene(screen)` reads the picture drawn so far at a screen pixel. Only a scene pass can use it. The client copies the window once before each pass that calls `scene`, so the pass sees everything drawn before it, earlier passes included. Return it changed, with an alpha of 1, to replace the picture (distortion, grading, blur, pixelation). Before client 7.029, `scene`, `previous` and `bloom` gave black on the web client and possibly on Android.
 
 ### previous
 
@@ -222,11 +223,13 @@ On a [particle system](particle-system.md#particle-values-in-a-shader), `particl
 
 ## Light object
 
-A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. Up to 24 lights reach the shaders, the first made first.
+A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. When the NPC goes, or the variable gets another light, the old one is gone in the same frame. Up to 24 lights reach the shaders, the first made first.
+
+A light belongs to the level (or gmap) of the NPC that makes it or sets its `x` or `y`; for a weapon that is the level the player is in. It does not shine in any other level. A light with `follow` is in the level of what it follows.
 
 | Property | Default | Meaning |
 |---|---|---|
-| `x`, `y` | 0 | Its middle, in level tiles |
+| `x`, `y` | 0 | Its middle, in tiles like `player.x` (on a gmap counted over the whole map) |
 | `radius` | 5 | How far it reaches, in tiles |
 | `red`, `green`, `blue` | 1 | Its colour, 0 to 1 |
 | `intensity` | 1 | Its brightness |
@@ -237,6 +240,13 @@ A `Light` is a point in the level that shaders can read; it draws nothing by its
 | `on` | true | Whether it is in the scene |
 | `follow` | none | A player or NPC the light moves with every frame (`this.lantern.follow = player;`); while it follows, `x` and `y` are set for you |
 | `offsetx`, `offsety` | 1.5, 2 | Where the light sits on what it follows, in tiles from its position (the middle of a player by default) |
+| `castshadows` | false | Whether the client draws the [shadows](#shadows-on-the-ground) things throw in this light |
+| `darkness` | 0.5 | How dark a shadow is next to the light, 0 (none) to 1 (black) |
+| `height` | 4 | How high a lamp hangs above the ground, in tiles: the lower, the longer its shadows |
+| `size` | 0.5 | How wide the light itself is, in tiles: the wider, the softer the edges of its shadows |
+| `sun` | false | A sun or moon: it shines everywhere toward its `direction`, whatever its place and `radius` |
+| `elevation` | 0.7854 | How high a sun stands, in radians: 0 at the horizon, 1.5708 straight above |
+| `wallheight` | -1 | How high the walls are, in tiles; -1 is higher than any lamp, and no wall shadows in the light of a sun. 0 gives none |
 
 ```gs2
 this.torch = new Light();
@@ -249,6 +259,69 @@ with (this.torch) {
 
 Use `follow` for a light that moves with someone (a lantern, a glowing weapon): it moves every frame. Setting `x` and `y` from a timer makes the light trail behind a walking player.
 
+## Shadows on the ground
+
+Since client 7.030. With `castshadows` on, the client itself works out the shadows of a light and draws them on the ground. No shader is needed, and the shader functions below stay as they are.
+
+- Every player, NPC and image on the players' layer throws the shadow of its own picture, in the frame it shows, away from the light. Walls (tiles that block walking) stop the light of a lamp.
+- A shadow gets longer and softer the farther it falls from what throws it, and it fades where the light ends. Where several lights shine, each only takes away its own light.
+- Shadows only darken the ground: the tiles and what is drawn under the players. They never cover a player, an NPC, an image that stands, tiles over the players or anything on a higher layer.
+- What a light follows, and the NPC that made it and stands within 3 tiles of it, throw no shadow in it.
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  this.lamp = new Light();
+  with (this.lamp) {
+    this.x = 30; this.y = 25; this.radius = 14;
+    this.castshadows = true;
+    this.darkness = 0.6;
+  }
+}
+```
+
+The light still draws nothing by itself; a [lighting pass](#lighting-with-shadows) gives it a colour. In such a pass `shadow(place, i)` is 1 for a light with `castshadows`, so nothing is darkened twice.
+
+Up to six lights that reach each other throw shadows at the same time, and any number that do not. Levels on a 3D server have none.
+
+### castshadow
+
+`object.castshadow` on a player, an NPC or an image (`findimg(index).castshadow`), client side:
+
+| Value | Meaning |
+|---|---|
+| -1 | The default: what is on the players' layer throws a shadow, except pictures larger than 24 tiles |
+| 0 | None, and none falls on it: a picture under the players (water, a sky, a glow) is drawn over the shadows |
+| 1 | Always, whatever its layer and size |
+| 2 | Only the shadow: the object itself is not drawn |
+
+An NPC with `drawunderplayer()` lies on the ground: it throws no shadow, and shadows fall on it. Give it `castshadow = 1` when it stands, such as a gate: then it throws one, and none falls on it. While it is -1, reading it gives what applies: 1 or 0.
+
+### A sun
+
+One light for a whole level outdoors, with shadows to the lower right that are half as long as things are high:
+
+```gs2
+this.sun = new Light();
+with (this.sun) {
+  this.sun = true;
+  this.direction = 0.64;
+  this.elevation = 1.1;
+  this.castshadows = true;
+}
+```
+
+Turn `direction` and lower `elevation` over the day: the shadows turn and grow without a jump, and they fade out as the sun reaches the horizon.
+
+### Things painted in the tiles
+
+A tree that is part of the tiles has no shape the client knows. Put its picture on the same place with `castshadow = 2`: it throws the shadow of the picture, the picture is not drawn a second time, and no shadow falls on the painted tree.
+
+```gs2
+showimg(230, "big_tree.png", 36, 38);
+findimg(230).castshadow = 2;
+```
+
 ## Lights and shadows in a shader
 
 | Function | What it gives |
@@ -258,10 +331,10 @@ Use `follow` for a light that moves with someone (a lantern, a glowing weapon): 
 | `lightradius(i)`, `lightintensity(i)`, `lightvalue(i)` | Light `i`'s `radius`, `intensity` and `value` |
 | `lightcolor(i)` | Light `i`'s colour, `{red, green, blue}` |
 | `castercount()` | The number of shadow casters: the player and the players nearest the view, up to 12 |
-| `casterpos(i)`, `casterradius(i)` | Caster `i`'s place (at the feet) and radius, in tiles |
+| `casterpos(i)`, `casterradius(i)` | Caster `i`'s place (at the feet) and radius, in tiles; the place is on the whole pixel the character is drawn at, so a shadow stays still under its feet while it walks |
 | `lightcone(i)` | Light `i`'s spot, `{direction, half angle}` |
 | `spot(place, i)` | How much of light `i`'s cone a place is in: 1 inside, falling to 0 at the edge; 1 everywhere for a light without a `cone` |
-| `shadow(place, i)` | How lit a place is by light `i` behind the casters and the walls: 1 in the open, down to about 0.15 in a shadow; soft at the edges and fading with distance. A caster standing at the light (someone carrying it) casts no shadow from it |
+| `shadow(place, i)` | How lit a place is by light `i` behind the casters and the walls: 1 in the open, down to about 0.15 in a shadow; soft at the edges and fading with distance. A caster standing at the light (someone carrying it) casts no shadow from it. 1 everywhere for a light with [castshadows](#shadows-on-the-ground), whose shadows the client draws |
 | `shadowfrom(place, from)` | As `shadow`, for light coming from a point `{x, y}` instead of a light: an effect of its own (rays, a beam) gets the same shadows |
 | `blocked(tile)` | 1 when the level tile holding the point is a wall, else 0; only for the 96 by 56 tiles around the view |
 

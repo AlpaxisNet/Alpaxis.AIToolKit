@@ -15,8 +15,10 @@ It should stay separate from server-specific documentation. Do not document the 
 - [GUI skin image formats](reference/gui-skin-formats.md) - Cell layout of the images used by skinned profiles.
 - [Compiler reference](reference/compiler-reference.md) - What the GS2 compiler accepts and rejects: operators and precedence, statements, builtins, errors, limits.
 - [Runtime semantics](reference/runtime-semantics.md) - How the server engine really behaves: conversions, scopes and persistence, call lookup, events, timers, errors.
+- [Translations](reference/translations.md) - The game in several languages: `.po` files, `_()`, `loadtranslation`, language codes.
 - [Server-side globals](reference/server-globals.md) - Every server global function, variable and event with exact parameters and traps.
 - [Server-side objects](reference/server-objects.md) - Members of `player`, `this` (NPC), levels, `TScriptVar`, strings and arrays.
+- Running a server: [server options](reference/server-options.md), [files, folders and rights](reference/server-files.md), [RC commands, chat commands and staff tools](reference/rc-commands.md), [update packages](reference/update-packages.md).
 - [Client-side globals](reference/client-globals.md) - Every client function, variable, event and object member (after `//#CLIENTSIDE`) with exact parameters.
 - [Voice chat](reference/voice-chat.md) - Microphone preferences and functions on the client, voice recognition, `player.voicerange`, `savevoice()`, talking events and server options.
 - [Discord bots](reference/discord-bots.md) - `TDiscordBot` on the server: slash commands, messages, buttons, forms, polls, roles and moderation, with examples.

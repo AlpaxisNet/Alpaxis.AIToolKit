@@ -50,7 +50,7 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `servername` | text | read only | Name of the connected server. |
 | `serverstartconnect`, `serverstartparams` | text | read and write | Texts the program was started with for connecting to a server. |
 | `allowloginreconnect` | boolean | read and write | Lets the client log in again by itself after the connection broke. Writing it resets the reconnect state. |
-| `gameversion` | number | read only | Build of the client, for example `7.022`. The server reads it as `player.gameversion`. |
+| `gameversion` | number | read only | Build of the client, for example `7.030`. The server reads it as `player.gameversion`. |
 | `isgame3d` | boolean | read only | The server is an Alpaxis 3D server. |
 | `downloadfile`, `lastdownloadfile`, `downloadpos`, `downloadsize` | text, text, integer, integer | read only | See [download state](client-globals-files-sound-net.md#download-state). |
 | `minfilecachesize` | integer | read and write | Files below this size in bytes are kept in memory instead of on disk; `0` or less saves everything (default `0`). |
@@ -72,7 +72,7 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `isapplicationactive`, `isopengl` | boolean | read only | Window active / OpenGL window. |
 | `scriptedcontrols` | boolean | read only | `true` (nothing in the program changes it). |
 | `scriptedplayerlist` | boolean | read only | Always `true`. |
-| `installedlanguages` | text | read only | Comma-separated language codes. |
+| `installedlanguages` | text | read only | Names of the languages to choose from, separated by commas (`Deutsch,English,...`), not codes. See [translations](translations.md#changing-the-language). |
 | `bodycacheperplayer` | integer | read and write | Coloured body sprites cached per player; clamped to 1..16. Higher means fewer texture updates and more texture memory. |
 | `jpegquality` | unsigned | read and write | Quality of saved JPEG screenshots. |
 | `loadingscreenenabled` | boolean | read and write | The loading screen; a script must switch it off itself. |
@@ -89,7 +89,7 @@ These variables are the player's saved options. Read or assign them by their ful
 
 | Name | Type | Meaning |
 | --- | --- | --- |
-| `$pref::game::language` | text | Language code; assigning loads that language. |
+| `$pref::game::language` | text | Name of the language in use, such as `English` (not its code). Assigning another one saves it, loads its [translations](translations.md) and raises `onPlayerLanguageChanges`. |
 | `$pref::game::defaultfontsize` | integer | Font size of player chat and nicknames. |
 | `$pref::game::defaultfontname` | text | Font of player chat and nicknames. |
 | `$pref::game::utf8fontfile` | text | Font file for UTF-8 text (all code pages from 1). Assigning clears the ranges set by `addUTF8FontRange`. |
@@ -104,6 +104,7 @@ These variables are the player's saved options. Read or assign them by their ful
 | `$pref::game::nicknamelimit` | integer | The length they are shortened to. |
 | `$pref::game::filescan` | boolean | Scan the whole Alpaxis folder for files at start (default off). |
 | `$pref::game::discordpresence` | boolean | Windows and Linux: the player's Discord profile shows the server and level they are in (default on; a change shows within 15 seconds). Readable everywhere; assignment works **only on the Login server**. |
+| `$pref::game::gamepads` | boolean | Whether [gamepads](gamepads.md) are read (default on), for a player who uses the controller in another game. Off, every pad counts as not connected. Readable everywhere; assignment works **only on the Login server**. |
 
 ### Audio
 

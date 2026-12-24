@@ -332,6 +332,13 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `random` | function | [Compiled math built-ins](server-globals-math-strings.md#compiled-math-built-ins) |
 | `randomstring` | function | [Text](server-globals-math-strings.md#text) |
 | `rc4_cipher` | function | [Encoding, hashes and crypto](server-globals-math-strings.md#encoding-hashes-and-crypto) |
+| `regexescape` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regexmatch` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regexmatchall` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regexpos` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regexreplace` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regexsplit` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
+| `regextest` | function | [Regular expressions](../basics/strings.md#regular-expressions) |
 | `removeescapesfromfilename` | function | [Escaping and file-name helpers](server-globals-math-strings.md#escaping-and-file-name-helpers) |
 | `removeguild` | function | [Guilds](server-globals-game.md#guilds) |
 | `removeguildmember` | function | [Guilds](server-globals-game.md#guilds) |

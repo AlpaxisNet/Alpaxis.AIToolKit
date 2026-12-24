@@ -17,7 +17,7 @@ How an Alpaxis 3D server describes its world, and how a client joins it. Everyth
 `g3dscene` in `config/serveroptions.txt` (group "content and files", administrative) names the scene manifest the server applies to **every new 3D connection**. Empty means no scene: the client joins with no preloaded world.
 
 ```
-g3dscene = world/g3d/kokiri/scene.json
+g3dscene = levels/g3d/kokiri/scene.json
 ```
 
 - It must be a **relative** content path. A path that is rooted, starts with `\`, contains `:`, or has a `.` or `..` part is refused.

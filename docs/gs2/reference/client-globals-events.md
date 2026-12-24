@@ -46,8 +46,8 @@ Every event the GS2 client raises to client-side scripts (code after `//#CLIENTS
 | `onLogMessage` | `text, red, green, blue, type` | A console/log line was written. Colour parts are 0..1. |
 | `onMusicDataReceived` | `name, value` | Stream metadata (title, artist) arrived. |
 | `onClassLoaded` | `name` | A class script was updated. |
-| `onPlayerLanguageChanges` | `player, language` | The language of a player changed. |
-| `onTranslationUpdated` | `domain` | A translation (`.po`) file was updated. |
+| `onPlayerLanguageChanges` | `player, language` | The player chose another language; `language` is its name. |
+| `onTranslationUpdated` | `domain` | A [translation](translations.md) (`.po`) file of the language in use arrived or was updated. |
 | `onFirstResponderChanges` | `control` | The control that has the keyboard focus changed. |
 | `onDefaultStyleChanges`, `onExternalStyleChanges` | `style` | `$pref::video::defaultguistyle` / `externalguistyle` changed. |
 | `onMouseYawPitch` | `yaw, pitch` | The mouse moved in 3D mode. |

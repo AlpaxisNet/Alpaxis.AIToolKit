@@ -10,12 +10,22 @@ Client 7.022 (2026-12-22) gave the engine names that said Graal new ones. Some o
 
 ## If you need time
 
-From client 7.023 a client script can give the game view its old name again. Scripts loaded after it keep their `GraalControl` handlers:
+From client 7.023 a client script can give the game view its old name again. Other scripts, whether they load before or after it, keep their `GraalControl` handlers:
 
 ```gs2
 //#CLIENTSIDE
 function onCreated() {
   with (GameControl) { makevar("GraalControl") = this; }
+}
+```
+
+From client 7.024 functions can get their old names back too (see [a second name for a function](../basics/functions.md#a-second-name-for-a-function)):
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  graalcontrolhasfocus() = gamecontrolhasfocus();
+  opengraalurl() = opengameurl();
 }
 ```
 

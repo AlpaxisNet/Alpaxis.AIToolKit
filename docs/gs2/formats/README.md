@@ -12,6 +12,7 @@ is in the [GS2 overview](../README.md).
 | Binary levels | `.graal` (`GR-V1.05`), `.zelda` (`Z3-V1.04`) | [NW levels](nw-levels.md#binary-graal-and-zelda) | The classic binary level formats: layout of header, packed tiles, links, baddies, NPCs, chests and signs. |
 | Tiled levels | `.tmx` | [NW levels](nw-levels.md#tiled-tmx-levels) | Tiled editor XML maps, read by the server for tooling and levels beyond 64 x 64. |
 | Gmap | `.gmap` (header `GRMAP001`) | [Gmaps](gmap.md) | A grid of levels joined into one seamless world: keys, `LEVELNAMES`, generated names, coordinates, server options. |
+| Translations | `.po` | [Translations](../reference/translations.md) | The texts of the game in another language, gettext format. |
 | Animations | `.gani` | [Gani animations](gani.md) | Animation files: frames, sprites, sounds and script hooks. |
 
 ## Rules that hold for all of them
@@ -36,10 +37,11 @@ is in the [GS2 overview](../README.md).
 <server>/
   config/serveroptions.txt      options, including  gmaps = world,town
   config/foldersconfig.txt      which folders the server finds files in
-  <the world folder>/           levels, .gmap files, images, ganis ...
+  levels/                       the main folder: levels, .gmap files, images, ganis ...
     onlinestartlocal.nw
     levels/                     levels (*.nw, *.graal) and maps (*.gmap)
     images/ ganis/ sounds/ ...
+    translations/               translations (*.po); needs its own line in foldersconfig.txt
 ```
 
 See each page for its folder lines. For the script side of a loaded level or gmap see

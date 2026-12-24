@@ -19,9 +19,9 @@ These go to **every database NPC** (the Control-NPC among them) first, then to t
 | --- | --- | --- |
 | `onPlayerKilled(victim, killer)` | The victim's client claims a kill and the claim names another connected client. Also raised in a sparring zone (where the claim changes ratings). | Two players. `player` is the victim. |
 | `onPlayerNickChanges(player)` | A client changes its nickname (property or `setnick` chat), after the player's own `onNickChanges`. | The player. |
-| `onPlayerLanguageChanges(player, language)` | A client changes its language. Also raised once right after login when the language is not `English`. | The player and the new language text. |
+| `onPlayerLanguageChanges(player, language)` | A client changes its language. Also raised once right after login when the language is not `English`. | The player and the new language text. See [translations](translations.md). |
 | `onServerListerConnect()` | The server's connection to the list server is made (every time, the first as well). The Control-NPC also gets `onServerListConnect`. | None. No player. |
-| `onLevelFileUpdated(filename)` | A file of the game files folder (`world/` or `levels/`) is created, changed or deleted: by the server itself, an upload, a change on disk, or `fileupdate(file)`. Changes are collected in 150 ms batches. | The path **inside** that folder with forward slashes (`images/heads/head1.png`). No player. |
+| `onLevelFileUpdated(filename)` | A file of the game files folder (`levels/`) is created, changed or deleted: by the server itself, an upload, a change on disk, or `fileupdate(file)`. Changes are collected in 150 ms batches. | The path **inside** that folder with forward slashes (`images/heads/head1.png`). No player. |
 | `onLoadedLevelNPCs(levelname)` | The NPCs that scripts put into a level (`putnpc`, `putnpc2`) were made again from their file: at the level's load, and with the option `newnpcstorage` when the first player enters a level whose NPCs that set `savelocally` were out of memory. Raised after those NPCs' `onInitialized`, once per load that brought at least one NPC. | The level's name. No player. |
 | `onLoadedAccount()` | The account of a scripted `new TServerPlayer(account)` was loaded (`loadaccount()`). Raised on that player object. | None. |
 | `onAllRCChat(text)` | A line of RC chat. Every database NPC, then weapons. **Not raised for lines sent while a script is running**, so a handler cannot loop. | The line. |
@@ -88,7 +88,7 @@ These are raised on the NPC, weapon or level NPC concerned. The member side of e
 | `onMovementFinished()` | The NPC after a `move` ended. |
 | `onUpdateGani()` | An NPC after its animation data was updated (exact trigger not verified). |
 | `onClassLoaded()` | A class when it is loaded or changed by an RC. |
-| `onReceiveText(type, option, lines...)` | A script that asked for a text (`requesttext`) when the answer comes. |
+| `onReceiveText(type, option, lines...)` | A script that asked for a text (`requesttext`) when the answer comes, such as the [rights of an account](server-objects-player.md#rights-of-an-account). |
 | `onBodyChanges(new, old)`, `onHeadChanges(new, old)`, `onNickChanges(new, old)`, `onSwordChanges(new, old)` | A player object (`TServerPlayer`) when that property changes. |
 
 ### Network events

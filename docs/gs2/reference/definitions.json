@@ -17961,5 +17961,104 @@
     "scope": "clientside",
     "description": "new TActionScriptVar() - Creates a new ActionScript variable object. These variables can be accessed via ActionScript. (DEPRECATED)",
     "example": ""
+  },
+  "regextest": {
+    "name": "regextest",
+    "type": "function",
+    "params": ["text", "pattern", "flags"],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Returns 1 when the pattern matches anywhere in the text, else 0. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexpos": {
+    "name": "regexpos",
+    "type": "function",
+    "params": ["text", "pattern", "flags"],
+    "returns": "int",
+    "scope": "global",
+    "description": "Returns the position of the first match, or -1. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexmatch": {
+    "name": "regexmatch",
+    "type": "function",
+    "params": ["text", "pattern", "flags"],
+    "returns": "array",
+    "scope": "global",
+    "description": "Returns the first match as an array: [0] the whole match, then the groups; empty without a match. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexmatchall": {
+    "name": "regexmatchall",
+    "type": "function",
+    "params": ["text", "pattern", "flags"],
+    "returns": "array",
+    "scope": "global",
+    "description": "Returns an array of every match, each an array as regexmatch gives. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexreplace": {
+    "name": "regexreplace",
+    "type": "function",
+    "params": ["text", "pattern", "replacement", "flags"],
+    "returns": "string",
+    "scope": "global",
+    "description": "Returns the text with every match replaced. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexsplit": {
+    "name": "regexsplit",
+    "type": "function",
+    "params": ["text", "pattern", "flags"],
+    "returns": "array",
+    "scope": "global",
+    "description": "Returns an array of the pieces between the matches. Client 7.026 and later.",
+    "example": ""
+  },
+  "regexescape": {
+    "name": "regexescape",
+    "type": "function",
+    "params": ["text"],
+    "returns": "string",
+    "scope": "global",
+    "description": "Returns the text with its special characters escaped, to search for it literally. Client 7.026 and later.",
+    "example": ""
+  },
+  "ispopup": {
+    "name": "ispopup",
+    "type": "variable",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "GuiWindowCtrl.ispopup - an external window without a title bar that hides on Escape or a click elsewhere. Client 7.026 and later.",
+    "example": ""
+  },
+  "castshadow": {
+    "name": "castshadow",
+    "type": "variable",
+    "params": [],
+    "returns": "int",
+    "scope": "clientside",
+    "description": "Of a player, NPC or image: the shadow it throws in a Light with castshadows. -1 by its layer, 0 none, 1 always, 2 only the shadow. Client 7.030 and later.",
+    "example": "findimg(230).castshadow = 2;"
+  },
+  "$pref::game::gamepads": {
+    "name": "$pref::game::gamepads",
+    "type": "variable",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "Whether gamepads are read. Writable only on the Login server.",
+    "example": ""
+  },
+  "_": {
+    "name": "_",
+    "type": "function",
+    "params": ["text"],
+    "returns": "string",
+    "scope": "clientside",
+    "description": "Translates the text with the loaded .po files of the language in use; the text itself without a translation. On the server it returns the text.",
+    "example": "player.chat = _(\"Shop\");"
   }
 }

@@ -46,6 +46,8 @@ The **Server Options** panel configures core aspects of the server:
 - Defining server-wide gameplay rules
 - Miscellaneous global configurations
 
+See [server options](../reference/server-options.md) for every option.
+
 ### Folder Configs
 
 Determines how the server organizes its asset folders:
@@ -54,7 +56,7 @@ Determines how the server organizes its asset folders:
 - `shields/` - Shields
 - `levels/` - Maps
 
-Proper folder configuration ensures that assets are loaded and referenced correctly.
+A folder without a line in the configuration is not found: see [server files, folders and rights](../reference/server-files.md).
 
 ### Server Flags
 
@@ -73,6 +75,10 @@ serverr.globalTime = 120;
 ### Player List
 
 A live list of all players currently connected to the server. Admins can use this for monitoring activity, testing, or quick player management.
+
+### Commands
+
+The RC chat takes commands such as `/updatelevel` and `/scriptscan`: see [RC commands, chat commands and staff tools](../reference/rc-commands.md).
 
 ## RC Options
 

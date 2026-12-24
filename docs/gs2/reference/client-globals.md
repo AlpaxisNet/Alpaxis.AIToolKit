@@ -76,7 +76,7 @@ No script can read the player's personal files or see which programs they run. T
 | Class | Names |
 | --- | --- |
 | **Client only** (no server version; the NPC-Server ignores or lacks them) | everything about input, window and sound: `keydown`, `keydown2`, `keydownglobal`, `keyname`, `getkeycode`, `mousex`, `mousey`, `mousescreenx`, `screenwidth`, `play`, `play2`, `playlooped`, `stopmusic`, `setmusicvolume`, `setfocus`, `resetfocus`, `seteffect`, `worldx`, `worldy`, `screenx`, `screeny`, `gettextwidth`, `gettextheight`, `wraptext`, `wraptext2`, `pushdialog`, `popdialog`, `addcontrol`, `setcontentcontrol`, `makescreenshot*`, `openurl`, `getimgpixel`, `isimgpixeltransparent`, `preloadimage`, `preloadanimation`, `onwall`, `onwall2`, `testplayer`, `enablefeatures`, `enablemap`, `disablemap`, `enablepause`, `disablepause`, `showstats`, `setsword`, `setshield`, `triggerserver`, `sendtext`, `requesttext`, `setminimap`, `loadmap`, every `$pref::*` variable, and the events `onKeyPressed`, `onMouseDown`, `onControlKeyDown`, `onOpenProfileWindow` (see [client events](client-globals-events.md)) |
-| **Both** (same name, may differ in details) | `findplayer`, `findplayerbyid`, `findplayer2`, `findnpcbyid`, `findlevel`, `findweapon`, `findnearestplayer(s)`, `getnearestplayer(s)`, `callnpc`, `callweapon`, `setani`, `setgender`, `sethead`, `setskincolor` and the other colour setters, `setplayerdir`, `freezeplayer`, `say`, `say2`, `triggeraction`, `onwater`, `onwater2`, `hitobjects`, `updateboard`, `serverwarp`, `getservername`, `fileexists`, `filesize`, `getfilemodtime`, `deletefile`, `decompressfile`, `findfiles`, `extractfile*`, `escapefilename`, `echo`, `trace`, `savelog`, `timevar`, `timevar2`, `getutctime`, `formattimestring`, `converttimetostring`, `lowercase`, `uppercase`, `strcmp`, `strequals`, `contains`, `randomstring`, `format2`, `escapestring`, `aindexof`, `arccos`, `arcsin`, `degtorad`, `radtodeg`, `getascii`, `getstringkeys`, `getcallstack`, `findobject`, `isobject`, all `vector*`, `rotation*`, `matrix*`, `box*`, `md5`, `sha256`, `checksum`, `base64*`, `des_*`, `aes_*`, `rc4_cipher`, `rsa_*`, `requesturl`, `requesthttp`, `urlencode`, `urldecode`, `resolvehost`, `parsejson`, `gravity`, `waterheight`, `allplayerscount`, `loadclass`, `noplayerkilling`, `attachplayertoobj`, `detachplayer`, `getz`, `getmapx`, `getmapy`, and the NPC members `showimg`, `showani`, `showtext`, `showpoly`, `findimg`, `hideimg`, `hideimgs`, `changeimg*`, `putbomb`, `puthorse`, `shoot`, `testnpc`, `tiletype`, `findareanpcs`. Server pages: [players, levels, NPCs](server-globals-game.md), [math and strings](server-globals-math-strings.md), [time and files](server-globals-time-files.md), [events](server-globals-events.md) |
+| **Both** (same name, may differ in details) | `findplayer`, `findplayerbyid`, `findplayer2`, `findnpcbyid`, `findlevel`, `findweapon`, `findnearestplayer(s)`, `getnearestplayer(s)`, `callnpc`, `callweapon`, `setani`, `setgender`, `sethead`, `setskincolor` and the other colour setters, `setplayerdir`, `freezeplayer`, `say`, `say2`, `triggeraction`, `onwater`, `onwater2`, `hitobjects`, `updateboard`, `serverwarp`, `getservername`, `fileexists`, `filesize`, `getfilemodtime`, `deletefile`, `decompressfile`, `findfiles`, `extractfile*`, `escapefilename`, `echo`, `trace`, `savelog`, `timevar`, `timevar2`, `getutctime`, `formattimestring`, `converttimetostring`, `lowercase`, `uppercase`, `strcmp`, `strequals`, `contains`, `regex*`, `randomstring`, `format2`, `escapestring`, `aindexof`, `arccos`, `arcsin`, `degtorad`, `radtodeg`, `getascii`, `getstringkeys`, `getcallstack`, `findobject`, `isobject`, all `vector*`, `rotation*`, `matrix*`, `box*`, `md5`, `sha256`, `checksum`, `base64*`, `des_*`, `aes_*`, `rc4_cipher`, `rsa_*`, `requesturl`, `requesthttp`, `urlencode`, `urldecode`, `resolvehost`, `parsejson`, `gravity`, `waterheight`, `allplayerscount`, `loadclass`, `noplayerkilling`, `attachplayertoobj`, `detachplayer`, `getz`, `getmapx`, `getmapy`, and the NPC members `showimg`, `showani`, `showtext`, `showpoly`, `findimg`, `hideimg`, `hideimgs`, `changeimg*`, `putbomb`, `puthorse`, `shoot`, `testnpc`, `tiletype`, `findareanpcs`. Server pages: [players, levels, NPCs](server-globals-game.md), [math and strings](server-globals-math-strings.md), [time and files](server-globals-time-files.md), [events](server-globals-events.md) |
 | **Server only** (not registered on the client: found no client function of that name; a call returns `0`) | `addweapon`, `removeweapon`, `hasweapon`, `setplayerprop`, `setlevel`, `setlevel2`, `seturllevel`, `warpto`, `savelog2`, `sendtonc`, `triggerclient`, `toweapons`, `putnpc`, `requestsql`, `requestcurl`, `kingdom*`, `freezeplayer2`, `unfreezeplayer` (the client only has the internal `tclient_unfreezeplayer`), and the server events such as `onActionServerside`. Names such as `sleep`, `random`, `int`, `sin`, `printf`, `waitfor` are compiled by the compiler on both sides, see [compiler builtins](compiler-builtins.md) |
 
 ## Traps
@@ -169,6 +169,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::game::dontsavepasswords` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::dontsavepms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::filescan` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::gamepads` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::language` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::limitnicknames` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::loadbuddylistfromserver` | variable ($pref) | [globals-variables](client-globals-variables.md) |
@@ -439,7 +440,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `loadclass` | function | [globals-player-world](client-globals-player-world.md) |
 | `loadingscreenenabled` | variable | [globals-variables](client-globals-variables.md) |
 | `loadmap` | function | [globals-player-world](client-globals-player-world.md) |
-| `loadtranslation` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
+| `loadtranslation` | function | [translations](translations.md) |
 | `lowercase` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `makescreenshot2` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `makescreenshotfull` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
@@ -569,6 +570,13 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `radtodeg` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `randomstring` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `rc4_cipher` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
+| `regexescape` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regexmatch` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regexmatchall` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regexpos` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regexreplace` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regexsplit` | function | [strings](../basics/strings.md#regular-expressions) |
+| `regextest` | function | [strings](../basics/strings.md#regular-expressions) |
 | `removeescapesfromfilename` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `removetiledefs` | function | [globals-player-world](client-globals-player-world.md) |
 | `replaceani` | function | [globals-player-world](client-globals-player-world.md) |

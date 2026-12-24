@@ -112,12 +112,16 @@ All of them take and return **text**, not arrays.
 | `convertutf8tolatin(text)` | text | Converts UTF-8 to Latin-1. Typographic quotes are mapped to plain ones; a zero byte ends the text. |
 | `randomstring(list)` | text | **Picks one random entry** from a comma-separated list or an array. Only the first argument is read; the split respects quotes. It does **not** build a random string of a given length (older pages in this documentation say so; they are wrong for Alpaxis). |
 | `n_(text)` / `N_(text)` | text | Identity: returns the text unchanged (marker for translation tools). |
-| `_(text)` | text | Translation cast. There is no translation provider on the server, so it returns the text. |
+| `_(text)` | text | Translation cast. The server has no translations, so it returns the text. The client translates: [translations](translations.md). |
 | `format(fmt, ...)` | text | printf-style formatting, see below. |
 | `format2(fmt, array)` | text | Like `format`, but the values come from one array. A list-text (comma list, for example the value inside a trigger parameter) is accepted instead of a real array. |
 | `printf(fmt, ...)` | none | Same as `echo(format(fmt, ...))`. |
 
 `format` understands `%[n$][flags][width][.precision][h|l]type`. Flags: `#`, `-`, `+`, space. Types: `d i o x X u c s f e E g G p n` and `%%`. The default precision is 6 except for `s`, `c`, `x` and `o`. A missing parameter formats as null (empty).
+
+### Regular expressions
+
+`regextest`, `regexpos`, `regexmatch`, `regexmatchall`, `regexreplace`, `regexsplit` and `regexescape` work the same on the server and, from client 7.026, on the client. Table, flags and examples: [strings](../basics/strings.md#regular-expressions).
 
 ### Escaping and file-name helpers
 

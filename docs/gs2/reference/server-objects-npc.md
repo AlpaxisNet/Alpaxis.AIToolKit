@@ -146,6 +146,42 @@ Members of a shown-image object (`findimg(i)`, `showimg` return): `alpha`, `blue
 | `sendtext(type, option, params...)` | to the hub; the answer comes as `onReceiveText(type, option, lines)`. The hub answers `lister` (`getaccountisgold`, `getitems`, `list`, `checkguildexists`, `checkinguild`); an `irc` text creates a bot in the hub chat |
 | `requesttext(type, option)` | same, request form |
 
+### Questions to the list server
+
+`onReceiveText(type, option, lines)` gets the answer; `lines` is an array.
+
+| Call | Answer: option and lines |
+|------|--------------------------|
+| `requesttext("lister", "list")` | `serverlist`: a line `name,name,players` for each server in the list |
+| `sendtext("lister", "getaccountisgold", account)` | `accountisgold`: the account, `1` or `0` (`0` for guests and accounts that do not exist or are banned) |
+| `sendtext("lister", "checkguildexists", guild)` | `guildexists`: the name, `1` or `0` |
+| `sendtext("lister", "checkinguild", account, guild)` | `inguild`: both names and, for a member, the registered nickname and the rank (`10` leader, `2` officer, `1` recruiter, `0` member) |
+| `requesttext("getmyrights", account)` | `myrights`, see [rights of an account](server-objects-player.md#rights-of-an-account) |
+
+Other questions get no answer, and neither does any question while the server has no connection to the list server, so do not wait without a time limit. Limits: 64 lines and 4,096 characters a text; 300 texts at once and 20 more each second for the whole server.
+
+### A bot in the network's chat
+
+A script can put one bot into the chat that players see as "Global Chat":
+
+```gs2
+function onCreated() {
+  sendtext("irc", "login", "HelpBot");
+  sendtext("irc", "join", "#help");
+}
+
+function onReceiveText(texttype, textoption, textlines) {
+  // privmsg: who wrote, the channel (or the bot's name), the message
+  if (texttype == "irc" && textoption == "privmsg" && textlines[2] == "!players")
+    sendtext("irc", "privmsg", textlines[1], "Online:" SPC allplayers.size());
+}
+```
+
+- Sent: `login`, `join`, `part`, `privmsg`, `notice`, `topic`, `logout`. Received: `join`, `part`, `privmsg`, `notice`, `topic`, `addchanneluser`, `deletechanneluser`.
+- A bot's name has 1 to 32 letters, digits, spaces and a few signs, and cannot be the name of an account. A server has at most 8 bots, a bot 10 channels.
+- 10 lines at once and 2 more each second; a line has at most 2,048 characters.
+- Guests have no chat. `player.sendtoirc(command, params...)` writes only to the chat window or RC of that player.
+
 ## Weapons
 
 `this` in a weapon (`TServerWeapon`) has the NPC's table **minus** account, alpha, ani, aniparams, ap, bombs, chat, colors, dir, hearts, hp, id, the image-like members, level, levelname, x, y, width, height, save, sprite and a few others. It adds `isweapon` (true) and `objecttype()` returning `TServerWeapon`. A weapon has no position; use the event's `player`.

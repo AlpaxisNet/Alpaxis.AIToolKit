@@ -21,7 +21,7 @@ the old functions, commands and message codes it rewrites. Calls that are not li
 | --- | --- | --- |
 | `int(x)` | number conversion, then the integer part | See [`int`](#22-numeric-builtins). |
 | `float(x)` | number conversion only | The number value of `x` (`float("3.5")` is `3.5`). |
-| `_("text")` | text conversion, then translation | The translated text for the player's language (the text itself when there is no translation). |
+| `_("text")` | text conversion, then translation | The translated text for the player's language (the text itself when there is no translation). On the server always the text itself. See [translations](translations.md). |
 | `@x` (prefix) | text conversion | `x` as text. |
 
 ### 2.2 Numeric builtins

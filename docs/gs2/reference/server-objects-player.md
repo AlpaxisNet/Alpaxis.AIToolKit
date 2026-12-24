@@ -49,7 +49,7 @@ function onCreated() {
 | `upgradestatus` | R | text | `"trial"` for a guest account, otherwise `"gold"` |
 | `playersindex` | R | number | position in `level.players` |
 | `saysnumber` | R | number | |
-| `language`, `languagedomain` | RW | text | stored on the server, **not sent** to the client |
+| `language`, `languagedomain` | RW | text | name (`Deutsch`) and code (`de`) of the language the client chose; a write is stored on the server, **not sent** to the client. See [translations](translations.md) |
 | `hurtpower` | R | number | |
 | `level` | R | level object | the player's current level (a gmap is one level). Do not assign |
 | `levelname` | R | text | the level's name or `""`. **Writable only for script-made players** (`new TServerPlayer`) |
@@ -202,6 +202,23 @@ if (player.hasweapon("Bow")) { ... }
 
 - `setlevel2` with the wrong number of arguments, or non-finite numbers, does nothing.
 - `triggeraction` values in bytes: positions are `int(x * 2)`; do not pass large coordinates.
+
+## Rights of an account
+
+Server side only; a client script gets no answer. `requesttext("getmyrights", account)` in an NPC or the server side of a weapon gives that script `onReceiveText` with the type `myrights`, the account as asked and the rights as lines. It works for accounts that are offline too, and without a connection to the list server. An account the server does not have gives no lines.
+
+The lines are one `key=1` or `key=0` per right (`warptoxy`, `warptoplayer`, `warpplayers`, `updatelevel`, `disconnectplayers`, `viewattributes`, `setattributes`, `setownattributes`, `resetattributes`, `adminmessage`, `changerights`, `banplayers`, `changecomments`, `changestaffaccounts`, `setserverflags`, `changeoptions`, `changefolderconfig`, `changefolderrights`, `NPC-Control`), then the folder rights, such as `rw levels/*`. For one right of a connected player, `player.hasrightflag("banplayers")` is shorter.
+
+```gs2
+function onCreated() {
+  requesttext("getmyrights", "Account");
+}
+
+function onReceiveText(texttype, textoption, textlines) {
+  if (texttype == "myrights")
+    echo(textoption SPC "may ban:" SPC (textlines.index("banplayers=1") >= 0));
+}
+```
 
 ## Scripted players (`new TServerPlayer(account)`)
 

@@ -31,6 +31,13 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | Players, NPCs, levels as objects | `docs/gs2/reference/server-objects.md` |
 | Client functions, input, screen | `docs/gs2/reference/client-globals.md` |
 | Windows and controls | `docs/gs2/reference/gui-controls.md`, `gui-profiles.md`, `gui-html-ctrl.md` |
+| Texts in several languages, `.po` files | `docs/gs2/reference/translations.md` |
+| Lights, shadows on the ground, pixel shaders | `docs/gs2/reference/client-shaders.md` |
+| Particles | `docs/gs2/reference/particle-engine.md` (emitters), `particle-system.md` (`ParticleSystem`) |
+| Gamepads | `docs/gs2/reference/gamepads.md` |
+| `serveroptions.txt`, folder configuration, folder rights | `docs/gs2/reference/server-options.md`, `server-files.md` |
+| RC commands, chat commands of players | `docs/gs2/reference/rc-commands.md` |
+| Regular expressions | `docs/gs2/basics/strings.md` |
 | Odd behaviour at run time | `docs/gs2/reference/runtime-semantics.md` |
 | The compiler refuses it | `docs/gs2/reference/compiler-reference.md` |
 | 3D | `docs/gs2/3d/README.md` |
@@ -45,6 +52,8 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - `temp.` lives for one call, `this.` belongs to the object, `client.` can be changed by the player and `clientr.` only by the server. Never trust `client.` or the parameters of `onActionServerSide` without a check.
 - `join()` works for the side it is written on: a class with a client part needs a `join()` after `//#CLIENTSIDE` too.
 - **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: a gani that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
+- `_("text")` translates only on the client. On the server it returns the text, so send the original text and translate it in the client part.
+- The main folder of a server is `levels/`. A path that starts with `world/` finds nothing any more.
 - Values inside a `new Gui...Profile` block must be literals.
 - Client 7.022 renamed `graalversion` to `gameversion`, `GraalControl` to `GameControl`, `$pref::Graal::` to `$pref::game::` and more. The old names are being removed and then fail without a message. Never write them; list: `docs/gs2/reference/renamed-names.md`, whole server: skill `alpaxis-convert-names`.
 - The only header is `//#CLIENTSIDE`; there is no `//#GS2` line.

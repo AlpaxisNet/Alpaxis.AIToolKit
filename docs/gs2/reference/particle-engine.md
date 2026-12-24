@@ -2,6 +2,8 @@
 
 The particle engine in Alpaxis is an extension of the SHOWIMG feature. With the command `showimg`, scripts can display graphics, text, polygons, and animations on the screen. Each SHOWIMG can be used as an emitter for particles.
 
+The Alpaxis client also has a newer object for this, [ParticleSystem](particle-system.md), which draws many particles in one batch and can have its own pixel shader.
+
 ## Creating a Particle Emitter
 
 ### Step 1: Create SHOWIMG

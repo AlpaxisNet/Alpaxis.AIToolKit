@@ -322,6 +322,37 @@ function isValidName(text) {
 }
 ```
 
+## Regular expressions
+
+Server side from the server release after client 7.026; client side from client 7.026. `flags` can be left out.
+
+| Function | Returns |
+| --- | --- |
+| `regextest(text, pattern, flags)` | `1` when the pattern matches anywhere in the text, else `0` |
+| `regexpos(text, pattern, flags)` | the position of the first match, or `-1` |
+| `regexmatch(text, pattern, flags)` | the first match as an array: `[0]` the whole match, then the groups; empty without a match |
+| `regexmatchall(text, pattern, flags)` | an array of every match, each an array as `regexmatch` gives |
+| `regexreplace(text, pattern, replacement, flags)` | the text with every match replaced |
+| `regexsplit(text, pattern, flags)` | an array of the pieces between the matches |
+| `regexescape(text)` | the text with its special characters escaped, to search for it literally |
+
+```gs2
+function onCreated() {
+  if (regextest(player.chat, "^/give (\\w+) (\\d+)$", "i")) {
+    temp.m = regexmatch(player.chat, "^/give (\\w+) (\\d+)$", "i");
+    echo(temp.m[1] @ " gets " @ temp.m[2]);
+  }
+  echo(regexreplace("2024-01-15", "(\\d{4})-(\\d{2})-(\\d{2})", "$3/$2/$1"));  // 15/01/2024
+  for (temp.m : regexmatchall("a=1, b=22", "(\\w)=(\\d+)")) echo(temp.m[1] @ " is " @ temp.m[2]);
+}
+```
+
+- Flags are letters in one string: `i` ignores case, `m` lets `^` and `$` match at every line, `s` lets `.` match a newline.
+- Patterns are .NET regular expressions: groups, named groups `(?<name>...)`, backreferences `\1`, lookahead, lookbehind and lazy quantifiers. A backslash is written twice in a GS2 string.
+- In a replacement `$1` to `$9` are the groups, `${name}` a named group, `$0` the whole match and `$$` a dollar sign.
+- A bad pattern, or one that takes longer than 100 ms, is a script error and matches nothing; the script goes on.
+- A script's own function of the same name is called instead of the built-in one.
+
 ## String Comparison Best Practices
 
 ### Case-Insensitive Comparison

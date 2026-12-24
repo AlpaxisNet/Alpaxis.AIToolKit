@@ -28,7 +28,7 @@ A server-side script can run a Discord bot: answer slash commands, post to chann
    Kick Members ...), and open the link to invite the bot to your Discord server.
 2. **Keep the token out of scripts.** A token written in a script's source is seen by everyone who may read scripts. Put it in a
    file the server's scripts may read and players may not download, and read it when the bot connects. Scripts read only folders
-   the account `(npcserver)` has a read right for: on a new server that is `databases/*` (and `world/*`, which
+   the account `(npcserver)` has a read right for: on a new server that is `databases/*` (and `levels/*`, which
    players can download: never there). So: in the RC's file browser make the folder `databases` and upload `discord-token.txt`
    with the token alone in it (your RC account needs `rw databases/*`), then:
 

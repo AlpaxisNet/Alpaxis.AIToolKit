@@ -12,7 +12,9 @@ Gamepads drive the game and its GUIs with no script, and scripts read their butt
 
 ---
 
-Up to four gamepads are read every frame: through SDL on Windows (built in) and Linux (the system's SDL3), which knows most pads and reads their motion sensors, falling back to XInput controllers on Windows and the joystick devices (`/dev/input/js0` to `js3`) on Linux when SDL does not start; the browser's gamepads on the web (a pad shows up once one of its buttons is pressed on the page), any SDL gamepad in the SDL client, and the buttons of a gamepad on Android (its direction pad works as the arrow keys; sticks are not read there). Pads are numbered 0 to 3.
+Up to four gamepads are read every frame: through SDL on Windows (built in) and Linux (the system's SDL3), which knows most pads and reads their motion sensors, falling back to XInput controllers on Windows and the joystick devices (`/dev/input/js0` to `js3`) on Linux when SDL does not start; the browser's gamepads on the web (a pad shows up once one of its buttons is pressed on the page), any SDL gamepad in the SDL client, and the buttons and direction pad of a gamepad on Android (its left stick counts as the directions; the sticks' values are not read there; before client 7.029 its direction pad and left stick came as arrow keys, not as buttons). Pads are numbered 0 to 3.
+
+The player can turn gamepads off with "Use controllers" in the options (F3), on the page with the keys (`$pref::game::gamepads`, [preferences](client-globals-variables.md#alpaxis-and-chat)): every pad then counts as not connected on every platform. What was held is let go, `onGamepadConnected(pad, 0)` is raised and `gamepadcount()` is 0 until it is on again.
 
 ## Buttons
 

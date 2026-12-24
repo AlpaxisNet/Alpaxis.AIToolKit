@@ -52,7 +52,7 @@ Optionally it carries a **script** (code that runs on the client while the anima
   description.
 - Where the file lives: any folder the server's `config/foldersconfig.txt` lists for `file` entries. The default server lists
   `file ganis/*.gani` and `file *.gani`, so `levels/ganis/<name>.gani` works there; the Alpaxis login server keeps its ganis in
-  `world/ganis/`. The server finds a gani **by file name only** (a folder in the requested name is dropped).
+  `levels/ganis/` too. The server finds a gani **by file name only** (a folder in the requested name is dropped).
   A file in a folder that `foldersconfig.txt` does not allow is not served.
 
 ## 2. Lexical rules
@@ -958,8 +958,7 @@ goes in the `if (timeout)` part. (The script is deliberately trivial; the point 
 6. **Time it.** Default is 50 ms per frame. Add `WAIT n` (n extra ticks of 50 ms) under the frame. Put `PLAYSOUND file` right
    after the frame's lines (plays at its start), or after the `WAIT` to play later.
 7. **Close with `ANIEND` and a final newline.**
-8. **Put the file in the server's gani folder** (`ganis/<name>.gani` for the default server; `world/ganis/` for the Alpaxis login
-   server) and make sure the images and sounds it names are also game files.
+8. **Put the file in the server's gani folder** (`levels/ganis/<name>.gani`) and make sure the images and sounds it names are also game files.
 9. **Test** by calling `setani("name")` on a player or NPC and read the RC chat for compile errors if the file has a script.
    After you change a placement and save the file, restart the client (11.3): a client that already loaded the gani keeps its old
    frames; only the script is pushed.

@@ -48,4 +48,6 @@ It accepts a gani name too (`--params`), and `--call "onHit(2)"` when a function
 
 All words: `docs/tools/particles.md`. All properties: `docs/gs2/reference/particle-engine.md`.
 
+The tools cover `showimg` emitters only. For `new ParticleSystem()`, the client's newer particle object, read `docs/gs2/reference/particle-system.md`; for lights and shadows on the ground, `docs/gs2/reference/client-shaders.md`. The simulator shows neither.
+
 Random values differ from the game: the picture shows the look, not the same particles.

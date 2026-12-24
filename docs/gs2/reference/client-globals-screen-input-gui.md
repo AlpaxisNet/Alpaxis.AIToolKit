@@ -37,7 +37,7 @@ function onCreated() {
 }
 ```
 
-In a script that is loaded after it:
+In any other client script:
 
 ```gs2
 //#CLIENTSIDE
@@ -47,7 +47,7 @@ function MyView.onKeyDown(keycode) {
 ```
 
 - This works for every global object with a name, not only for the game view, and for `catchevent` too.
-- The name must be set before the script with the handlers is loaded, so do not put both into one script.
+- The script with the handlers may load before or after the name is set, and its handlers still work after the control is made anew.
 - When one script has a handler for both names, only the one for the real name (`GameControl`) runs.
 
 ### On-screen keyboard (Android)
@@ -113,7 +113,7 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
-| `supportsopenglshader()` | Can OpenGL shaders be used. |
+| `supportsopenglshader()` | Can OpenGL shaders be used. `1` on the web and Android too since client 7.029 (before that `0`, although shaders ran). |
 | `isapplicationactive`, `isopengl`, `isgame3d`, `isgameplugin` (variables) | Window active / OpenGL window / connected to a 3D server / running inside a parent window. |
 | `getmemoryusage()` | Working set of the process in bytes. |
 | `getplayerlisticons()` | Array of the names of the status icons of the player list. |
@@ -122,7 +122,7 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `openurl(url)` | Opens the web address in the system browser. |
 | `openurl2(url, a, b)` | Same as `openurl`; the two extra numbers are ignored. |
 | `opengameurl(url)` | Opens an Alpaxis link (`alpaxis://...`) in the game. |
-| `toggledebugger()` | Opens or hides the debug window: frame and tick rates, slow frames, script times, network, sockets, level and error pages, and a GUI page that lists the controls and the `showimg`/`showtext` images with their properties. No key opens it by itself; see [below](#a-key-for-the-debug-window). |
+| `toggledebugger()` | Opens or hides the debug window: frame and tick rates, slow frames, script times, network, sockets, level and error pages, and a GUI page that lists the controls, those in external windows too, and the `showimg`/`showtext` images with their properties. No key opens it by itself; see [below](#a-key-for-the-debug-window). |
 
 ### A key for the debug window
 
@@ -154,7 +154,7 @@ A text may start with `font@style@` fields: `"Arial@b@Hello"`. The font is the f
 | `pushdialog(ctrl)` | Shows the control as a dialog on its canvas (the main canvas if it has none). Raises `onDialogPush` on it. |
 | `popdialog()` | Removes the top dialog of **every** canvas. Raises `onDialogPop`. |
 | `setcontentcontrol(ctrl)` | Replaces the main GUI control of the control's canvas (the main canvas if it has none). |
-| `loadtranslation(domain)` | Loads the translation (`.po`) domain for the active language once per domain name. |
+| `loadtranslation(domain)` | Loads the `.po` file of a domain for the language in use, once per domain name, and asks the server for it when the client does not have it. See [translations](translations.md). |
 
 Variables for GUI styles: `$pref::video::defaultguistyle` and `$pref::video::externalguistyle`; assigning a new value raises `onDefaultStyleChanges(style)` / `onExternalStyleChanges(style)`. See [preferences](client-globals-variables.md).
 

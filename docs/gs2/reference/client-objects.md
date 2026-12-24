@@ -117,7 +117,7 @@ function onCreated() {
 
 | Member | Type | Access | Notes |
 | --- | --- | --- | --- |
-| `ani` | object | read | Current gani. `aniparams` (text) and `anistep` (integer) are read only. |
+| `ani` | object | read, write | Current gani. Takes a name or, from client 7.025, the `ani` of another object (`this.ani = player.ani;`), without its parameters. `aniparams` (text) and `anistep` (integer) are read only. |
 | `dir` | integer | read, write | 0 up, 1 left, 2 down, 3 right. |
 | `body`, `bodyimg`, `head`, `headimg`, `shield`, `sword` | text | read, write | Look images. |
 | `colors` | object | read | The colour slots (skin, coat, sleeves, shoes, belt). `attr` holds the attributes `attr[1]` to `attr[255]` (see [Animations](../formats/gani.md#82-attributes-attr1attr255)). |
@@ -147,7 +147,8 @@ function onCreated() {
 | `guild` | text | read | |
 | `isadmin`, `isfemale`, `ismale`, `isbuddy` (read, write), `isignored` (read, write), `isignoring`, `isloggedin`, `isexternal`, `ischannel`, `ischannelopen`, `ischanneluser`, `attached`, `paused` (read, write) | boolean | | |
 | `isblocking` | boolean | read, write | Blocking for **this client only**. |
-| `language`, `languagedomain`, `platform` | text | read | |
+| `language`, `languagedomain`, `platform` | text | read | Name and code of the language: [translations](translations.md). |
+| `castshadow` | integer | read, write | The shadow it throws in a `Light` with `castshadows`, also on NPCs and images: [shadows on the ground](client-shaders.md#castshadow). Client 7.030. |
 | `levelname` | text | read | Level the player is in, even if it is not loaded. |
 | `mapicon` | object | read | A `TDrawingPanel` on the mini-map. |
 | `messagebubble`, `playerlisticon` | integer | read | |
@@ -227,6 +228,7 @@ The object `showimg(...)` returns. Properties:
 | `position` | text | Position as text. |
 | `imageindex` | integer, read | The index given to `showimg`. |
 | `attachtoowner` (boolean), `attachoffset` (text) | | Keep the image attached to its owner at an offset. |
+| `castshadow` | integer | The [shadow](client-shaders.md#castshadow) it throws: `-1` by its layer, `0` none, `1` always, `2` only the shadow. |
 | `emitter` | object, read | The particle emitter (see [particle engine](particle-engine.md)); `uniqueparticle`, `angle`, `lifetime`, `movementvector`, `speed`, `zangle` and `sound` configure its particles. |
 
 ## Notes on units
@@ -240,7 +242,7 @@ Objects and controls added by the Alpaxis client. Each has its own page.
 
 | Page | What it covers |
 | --- | --- |
-| [Shaders and lights](client-shaders.md) | `new Shader("function")` (pixel shaders on images, GUI controls, particles and whole-view scene passes), `Light`, shadows, `setshadowcaster` |
+| [Shaders and lights](client-shaders.md) | `new Shader("function")` (pixel shaders on images, GUI controls, particles and whole-view scene passes), `Light`, shadows on the ground (`castshadows`, `castshadow`), `setshadowcaster` |
 | [ParticleSystem](particle-system.md) | `new ParticleSystem()`: emission shapes, sprite sheets, walls, trails, falling particles, weather over the whole view |
 | [GuiHtmlCtrl](gui-html-ctrl.md) | A control that draws HTML and CSS pages, with templates, events, popups, animation, web pages and videos |
 | [Tile layers](tile-layers.md) | `level.tilelayers[n]`, layers drawn over the players, `player.z2` |

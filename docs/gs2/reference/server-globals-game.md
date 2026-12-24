@@ -23,7 +23,7 @@ These forward to the `player` member of the same name. Parameters are those of t
 | `addweapon(name)` | Gives the player the weapon. A default weapon name (`bomb`, `bow`, ...) gives that default weapon. A number is read as the text it spells. |
 | `removeweapon(name)` | Takes the weapon from the player. |
 | `findweapon(name)` | The server-side object of a weapon the player has, or null. |
-| `hasright(rights, file)` | Whether the player's folder rights allow `rights` (such as `"rw"`) for the file. `levels/` and `world/` are the same folder for this check. Parameter order: rights first, then file. |
+| `hasright(rights, file)` | Whether the player's folder rights allow `rights` (such as `"rw"`) for the file. No right reaches a folder `world/`, the old name of `levels/`. Parameter order: rights first, then file. |
 | `say(textOrSignIndex)` | Shows a text, or the text of the sign with that index in the player's level (a whole non-negative number). New lines become `#b`. |
 | `say2(text)` | Shows a text as a sign. |
 | `sendpm(text)` | Private message from the NPC-Server to the player. |
@@ -57,7 +57,7 @@ These forward to the `level` member. Parameters are those of the member, see [se
 
 | Signature | Returns | Behaviour |
 | --- | --- | --- |
-| `findareanpcs(x, y, w, h)` | array | The NPC objects whose position is in the rectangle. |
+| `findareanpcs(x, y, w, h)` | array | The NPC objects whose position is in the rectangle, without the NPC whose script asks. |
 | `getareanpcs(x, y, w, h)` | array | The **indexes** in `level.npcs` of those NPCs. |
 | `testnpc(x, y)` | number | Index in `npcs` of the NPC at the position, or `-1`. |
 | `onwater(x, y)` | bool | Whether the tile is water. |

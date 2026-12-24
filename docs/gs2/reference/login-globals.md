@@ -40,7 +40,7 @@ if (GlobalOptions != null)
 
 ## Your own window
 
-Everything here lasts until the player joins another server; then the standard windows and keys are back.
+Everything here lasts until the player joins another server; then the standard windows and keys are back. Setting it in `onCreated` of a weapon is safe from client 7.027: before, the reset of the server change could undo it.
 
 ### replaceWith(weapon)
 

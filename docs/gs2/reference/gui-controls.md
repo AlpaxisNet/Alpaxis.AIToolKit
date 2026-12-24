@@ -270,12 +270,14 @@ function MyWindow.onCloseQuery() {
 | `dockable` | boolean | Whether the window can be docked |
 | `isexternal` | boolean | Shows the window as its own window outside the game |
 | `istoolwindow` | boolean | The outside window has a small title bar |
+| `ispopup` | boolean | The outside window is a [popup](#popup-windows) without a title bar (default false) |
 | `showontaskbar` | boolean | The outside window has a taskbar button (Windows) |
 | `externalwindow` | object (read only) | The outside window: `x`, `y`, `width`, `height`, `position`, `extent`, `bounds`, and read only `screenwidth`, `screenheight`, `screenbounds` |
 
 | Function | Description |
 |----------|-------------|
 | `isactivewindow()` | Whether it is the top window |
+| `openatmouse()` | Shows an external window at the mouse pointer; see [popup windows](#popup-windows) |
 
 | Event | Description |
 |-------|-------------|
@@ -283,6 +285,40 @@ function MyWindow.onCloseQuery() {
 | `onTextChanged(text)` | The title changed |
 
 Without `closequery` the close button hides the window, which calls `onHide`.
+
+### Popup windows
+
+From client 7.026. A window with `isexternal` and `ispopup` set to `true` is a window of its own without a title bar, for menus that may reach past the window they belong to. It stays on top, has no taskbar button, and hides on Escape or when another window is clicked. Set `ispopup` before the window is shown.
+
+`openatmouse()` shows an external window at the mouse pointer. Where it would stick out of the screen the pointer is on, it opens to the left of the pointer or above it. It returns `false` and shows nothing where windows stay inside the game (full screen, browser, phone); open the menu inside the game there, for example with [popup](gui-html-ctrl.md#popupx-y).
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  new GuiWindowCtrl("Menu_Window") {
+    profile = "GuiBlueWindowProfile";
+    isexternal = true;
+    ispopup = true;
+    width = 160;
+    height = 60;
+    visible = false;
+    new GuiHtmlCtrl("Menu_Page") {
+      width = 160;
+      height = 60;
+      html = "<div id='pm'>Open PM</div><div id='profile'>View Profile</div>";
+    }
+  }
+}
+
+function List_Page.onHtmlRightClick(id, x, y) {
+  if (!Menu_Window.openatmouse()) echo("windows stay inside the game");
+}
+
+function Menu_Page.onHtmlClick(id) {
+  Menu_Window.hide();
+  echo(id);
+}
+```
 
 ---
 

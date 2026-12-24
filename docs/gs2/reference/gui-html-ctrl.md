@@ -17,6 +17,7 @@ The control has no look of its own: only the page's elements are drawn, so a pag
 - [Files from the server](#files-from-the-server)
 - [Templates](#templates)
 - [Animation](#animation)
+- [3D transforms](#3d-transforms)
 - [Moving and resizing the control](#moving-and-resizing-the-control)
 - [Shaders](#shaders)
 - [Web pages and videos](#web-pages-and-videos)
@@ -142,7 +143,7 @@ Sends `mute`, `unmute`, `play` or `pause` to the `iframe` (a YouTube player) or 
 
 ### popup(x, y)
 
-Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. A click outside it or Escape closes it.
+Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. A click outside it or Escape closes it. For a menu that may reach past its window, put the control in a [popup window](gui-controls.md#popup-windows).
 
 An element of a popup with `data-submenu="Name"` opens the GuiHtmlCtrl called `Name` as a submenu beside it when the mouse or the arrow keys reach it (on the left when there is no room on the right), and closes it when they move to another element. A click outside every menu closes them all; a click on the menu that opened a submenu closes only the submenu. `closepopup()` on a menu also closes its submenus. Any control's `onRightMouseDown` can open one, which makes HTML context menus:
 
@@ -243,7 +244,7 @@ In a layer of the level, how much the pages and videos the game draws (`data-ing
 
 ### layer, levelx, levely
 
-`layer = "world"` draws the control in the level instead of the GUI, with its top left corner at the level tile `levelx`, `levely`. It moves with the view and lies over the world, under the images of the screen layers; `"overlay"` lies over those, under the GUI. The control keeps its size in pixels whatever the zoom, takes the mouse and raises `onHtmlClick` like any other, and cannot be dragged. Add it to the canvas as usual; an empty `layer` puts it back in the GUI. It belongs to the level (or gmap) the player is in when `layer`, `levelx` or `levely` is set: in any other level it is not drawn, takes no clicks and its pages and videos are closed, and it shows again on return.
+`layer = "world"` draws the control in the level instead of the GUI, with its top left corner at the level tile `levelx`, `levely` (counted like `player.x`: on a gmap over the whole map). It moves with the view and lies over the world, under the images of the screen layers; `"overlay"` lies over those, under the GUI. The control keeps its size in pixels whatever the zoom, takes the mouse and raises `onHtmlClick` like any other, and cannot be dragged. Add it to the canvas as usual; an empty `layer` puts it back in the GUI. It belongs to the level (or gmap) the player is in when `layer`, `levelx` or `levely` is set: in any other level it is not drawn, takes no clicks and its pages and videos are closed, and it shows again on return.
 
 ```gs2
 new GuiHtmlCtrl("Sign") { x = 0; y = 0; width = 170; height = 64; }
@@ -319,6 +320,47 @@ Menu.css = ".card{padding:10px;background:#20242c;border-radius:8px;transition:t
 - Numbers, lengths, percentages, colours and the functions of `transform`, `filter` and `box-shadow` move smoothly. `none` moves to and from a list of functions. Values that cannot be mixed, such as `display` or `auto`, switch half way.
 - Moving `transform`, `opacity`, colours, `filter` or `box-shadow` only redraws the page. Moving sizes, margins or positions lays it out again on every frame.
 - A hidden control's page does not move. When the control is shown again, its transitions and animations are where they would have been.
+
+## 3D transforms
+
+From client 7.026. Elements can turn out of the page with the CSS of a browser: `rotateX()`, `rotateY()`, `rotate3d()`, `translateZ()`, `scaleZ()`, `matrix3d()` and `perspective()`. Everything in a turned element (pictures, text, borders, form fields) turns with it, stays sharp, and takes clicks where it is drawn.
+
+- **`perspective: 600px`** on the parent makes its children look nearer or farther. A smaller number is a stronger effect. Without it (or the function `perspective()` in the `transform` itself) a turned element only gets narrower. **`perspective-origin`** is the point the eye is in front of; its y moves the horizon.
+- **`transform-style: preserve-3d`** keeps the children in the space of their parent, so that a turned parent turns them as one object, such as a cube or a card with two sides. The children are drawn from the farthest to the nearest.
+- **`backface-visibility: hidden`** hides an element, for the mouse too, while its back faces the player.
+- `transform-origin` takes a third value, the distance in front of the page.
+- `transition` and `@keyframes` move all of them. Use the same functions in the same order on both ends (`rotateX(62deg) translateY(0px)` to `rotateX(75deg) translateY(-200px)`); different lists switch half way.
+
+A map that lies in front of the player, under a sky. Moving `top` or `transform` flies over it:
+
+```gs2
+new GuiHtmlCtrl("WorldMap") { x = 0; y = 0; width = screenwidth; height = screenheight; }
+WorldMap.css = ".sky{position:relative;height:100%;overflow:hidden;background:linear-gradient(to bottom,#4a90e2,#cfe8ff 40%);perspective:500px;perspective-origin:50% 20%}"
+  @ ".map{position:absolute;left:-10%;top:-20%;width:120%;height:140%;transform-origin:50% 100%;transform:rotateX(62deg) translateY(0px);animation:fly 8s ease-in-out both}"
+  @ "@keyframes fly{from{transform:rotateX(75deg) translateY(-200px)}}"
+  @ ".town{position:absolute;padding:4px 10px;background:#a5563b;color:#fff;border-radius:6px}";
+WorldMap.html = "<div class='sky'><div class='map' style='background:url(worldmap.png);background-size:100% 100%'>"
+  @ "<div class='town' id='town' style='left:45%;top:60%'>Town</div></div></div>";
+GameControl.addcontrol(WorldMap);
+```
+
+A card that turns over while the mouse is on it:
+
+```css
+.place{width:160px;height:220px;perspective:700px}
+.card{position:relative;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.place:hover .card{transform:rotateY(180deg)}
+.side{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+```
+
+```html
+<div class="place"><div class="card"><div class="side">Front</div><div class="side back">Back</div></div></div>
+```
+
+- `overflow: hidden`, `opacity` below 1, or a `filter` with `blur()` or `drop-shadow()` on a `preserve-3d` element makes its children flat.
+- Planes are ordered by their middle and do not cut through each other.
+- `overflow: hidden` cuts to the box around the turned element, and `blur()` is not turned. Put the sky, not the map, in charge of cutting.
 
 ## Moving and resizing the control
 
@@ -413,7 +455,7 @@ Player.html = "<div class='box' data-drag>Music</div>"
 | Border | `border` and its side, width, style and colour forms, `border-radius` (one radius per corner), `border-image` (a picture cut in nine, or a gradient; `fill`, `stretch`, `repeat`, `round`) |
 | Background | `background`, `background-color`, `background-image` (`url(...)` or a gradient: `linear-gradient()` at any angle or towards a corner, `radial-gradient()`, `conic-gradient()` and their `repeating-` forms), `background-repeat`, `background-size` (`cover`, `contain`, `100% 100%`), `image-rendering: pixelated` (hard pixels when a picture is enlarged) |
 | Text | `color`, `font`, `font-size`, `font-family`, `font-weight`, `font-style`, `line-height`, `text-align`, `white-space: nowrap`, `text-overflow: ellipsis` (with `overflow: hidden` and `white-space: nowrap`), `text-transform`, `text-shadow`, `text-decoration` (`underline`, `line-through`, `overline`; `u`, `s` and `del` have them) |
-| Transform | `transform` (`translate`, `translateX`, `translateY`, `scale`, `scaleX`, `scaleY`, `rotate`, `skew`, `skewX`, `skewY`, `matrix`), `transform-origin`, and the separate `translate`, `rotate` and `scale` |
+| Transform | `transform` (`translate`, `translateX`, `translateY`, `scale`, `scaleX`, `scaleY`, `rotate`, `skew`, `skewX`, `skewY`, `matrix`, and in 3D `translateZ`, `translate3d`, `scaleZ`, `scale3d`, `rotateX`, `rotateY`, `rotateZ`, `rotate3d`, `matrix3d`, `perspective`), `transform-origin`, the separate `translate`, `rotate` and `scale`, `perspective`, `perspective-origin`, `transform-style`, `backface-visibility` (see [3D transforms](#3d-transforms)) |
 | Effects | `box-shadow` (several, with blur, spread and `inset`), `filter` (`brightness()`, `contrast()`, `grayscale()`, `sepia()`, `invert()`, `saturate()`, `hue-rotate()`, `drop-shadow()`, `opacity()` and `blur()`), `backdrop-filter: blur()` (frosted glass: the game behind the box is blurred; animatable) |
 | Motion | `transition` and its `-property`, `-duration`, `-timing-function`, `-delay`; `animation` and its `-name`, `-duration`, `-timing-function`, `-delay`, `-iteration-count`, `-direction`, `-fill-mode`, `-play-state`. Easings: `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier()`, `steps()`, `step-start`, `step-end` |
 | Mouse | `pointer-events: none` lets clicks through an element to what is under it; `cursor` takes the CSS names, such as `pointer`, `text`, `move`, `not-allowed`, `wait`, `crosshair` and the `-resize` ones |
@@ -428,7 +470,6 @@ th{position:sticky;top:0;background:#1d1930}
 
 **How some things are drawn**
 - A line of 1px always covers one whole pixel, also when its element lies between two.
-- 3D transforms act as their 2D part (`translate3d`, `scale3d`).
 - A shadow's blur is drawn as a few layers that grow and fade, close to a browser's blur but not the same.
 - `overflow: hidden` on a rotated or skewed element cuts its children to the box around the turned element.
 - A transformed element takes clicks where it is drawn.
@@ -458,7 +499,7 @@ function Options.onHtmlInput(id, value) {
 
 - `<img src>` and `background-image: url(...)` take image names, like `showimg`, and are downloaded the same way. An `http://` or `https://` address is downloaded once per connection into the file cache and drawn when it arrives.
 - While the control has the keyboard (a popup, or after `makefirstresponder(true)`) and no field has the focus, the arrow keys move the hover to the nearest element in that direction among `data-each` entries, links, buttons and elements with `tabindex` or `cursor: pointer`, scrolling it into sight and raising the same events as the mouse (`onHtmlMouseOver`, `onHtmlItemOver` at the element's middle); Enter clicks it and opens its submenu. A gamepad's directions, A and B act as the arrows, Enter and Escape here (see [Gamepads](gamepads.md#keys)).
-- On Android a finger dragged on a scrollable element scrolls it, and a finger held still for half a second raises `onHtmlRightClick` and `onHtmlItemRightClick`, so context menus open with a long press.
+- On Android a finger dragged on a scrollable element scrolls it, and a finger held still for half a second raises `onHtmlRightClick` and `onHtmlItemRightClick`, so context menus open with a long press. Works from client 7.029; before that a finger did neither.
 - The mouse wheel smoothly scrolls the nearest element under the mouse with `overflow: auto` or `scroll` that has more to show; the scroll is kept when the page is filled again. With Shift held the wheel scrolls sideways. Such an element draws a scrollbar inside its right edge, and one at the bottom, while its children do not fit; the thumb can be dragged and a click on the track jumps there. `scrollbar-color: thumb track` sets its colours and `scrollbar-width` (`thin`, `auto`, `none` or pixels) its width; give the element `padding-right` so the bar does not cover the children.
 - An `img` without `width` and `height` attributes takes the picture's own size once it has loaded. Until the picture (or a font) arrives, the page is laid out again on every frame.
 - `font-family` takes the first family name of the list. Generic names (`sans-serif`, `serif`, `monospace`) use the control profile's font, which is also the font of the whole page when no family is set.
