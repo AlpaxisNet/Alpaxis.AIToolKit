@@ -157,9 +157,9 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 | Option | Default | What it does |
 | --- | --- | --- |
 | `allownetworkstaff` | `false` | Whether the network's super admins may log in with a Remote Control on this server, with every right. **(admin)** |
-| `disablescriptdebugger` | `false` | Whether the [script debugger](rc-commands.md#tools-of-an-editor) of the NPC-Control is off. Since GameServer 1.0.89. |
+| `disablescriptdebugger` | `false` | Whether the [script debugger](rc-commands.md#tools-of-an-editor) of the NPC-Control is off. It is on by default since GameServer 1.0.89. |
 | `disableshowadmins` | `false` | Whether the showadmins chat command is turned off. |
-| `disableteamediting` | `false` | Whether [editing together](rc-commands.md#tools-of-an-editor) is off. Since GameServer 1.0.89. |
+| `disableteamediting` | `false` | Whether [editing together](rc-commands.md#tools-of-an-editor) is off. It is on by default since GameServer 1.0.89. |
 | `ignorewarpto` | `false` | Whether the server leaves the warpto chat command alone, as ordinary chat, so that a script can do its own. |
 | `jaillevels` | `police2.apx,police4.apx` | Jail levels, separated by commas: players in them cannot leave by unstick me and can send private messages to RCs only. |
 | `normaladminscanchangerupees` | `true` | Whether staff without the right to change staff accounts may change players' rupees. |
