@@ -69,6 +69,7 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `mousescreenx`, `mousescreeny` | integer | read and write | Pixels in the game view. |
 | `mousebuttons`, `mousebuttonsglobal`, `leftmousebutton`, `leftmousebuttonglobal`, `middlemousebutton`, `middlemousebuttonglobal`, `rightmousebutton`, `rightmousebuttonglobal`, `mousewheeldelta` | integer / boolean | read only | See [mouse variables](client-globals-screen-input-gui.md#mouse-variables). |
 | `screenwidth`, `screenheight`, `screenpixelscale` | integer, integer, float | read only | Window size in pixels; the scale is always `1`. |
+| `screendpi`, `safeleft`, `safetop`, `saferight`, `safebottom` | integer | read only | Since client 7.035. Pixels per inch, and the pixels covered at each edge of the screen; see [screen](client-globals-screen-input-gui.md#screen-and-window). |
 | `isapplicationactive`, `isopengl` | boolean | read only | Window active / OpenGL window. |
 | `scriptedcontrols` | boolean | read only | `true` (nothing in the program changes it). |
 | `scriptedplayerlist` | boolean | read only | Always `true`. |
@@ -123,8 +124,8 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | Name | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `$pref::audio::microon` | boolean | `false` | The microphone records. **Writable only on the Login server.** |
-| `$pref::audio::microactivatebyvolume` | boolean | `true` | Send while the voice is loud enough (`false`: only while `setmicrokeypressed(true)` holds). |
-| `$pref::audio::microactivationlevel` | integer | `50` | Level 0..100 from which voice activation sends. |
+| `$pref::audio::microactivatebyvolume` | boolean | `true` | Writable only on the Login server since client 7.038. Send while the voice is loud enough (`false`: only while `setmicrokeypressed(true)` holds). |
+| `$pref::audio::microactivationlevel` | integer | `50` | Writable only on the Login server since client 7.038. Level 0..100 from which voice activation sends. |
 | `$pref::audio::microvolumefactor` | integer | `64` | Microphone gain 1..100; `64` leaves it as recorded. |
 | `$pref::audio::choosenvoicecodec` | integer | `-1` | Quality: `0` high, `1` medium, `2` low, `-1` by the players in the level. |
 | `$pref::audio::microinputdevice` | integer | `0` | The microphone's number in `getmicroinputdevices()`. |

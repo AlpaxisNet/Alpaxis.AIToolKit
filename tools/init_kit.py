@@ -21,7 +21,7 @@ GS2 written from memory is usually wrong: it looks like JavaScript, but names an
 {END}
 """
 SKIP = {"node_modules", "logs", "accounts", "script_bytecode", "docs", "build", "dist", "library", "__pycache__"}
-GAME = {".gani", ".gmap", ".nw", ".graal", ".zelda"}
+GAME = {".gani", ".gmap", ".nw", ".graal", ".zelda", ".apx", ".apm", ".apa", ".apt"}
 SCRIPTS = {".gs2", ".gs", ".txt", ""}
 CALL = re.compile(r'\baddtiledef\s*\(\s*"([^"\n]+\.\w+)"\s*,\s*"([^"\n]*)"\s*,\s*(-?\d+)\s*\)', re.I)
 

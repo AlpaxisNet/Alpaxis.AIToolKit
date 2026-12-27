@@ -33,6 +33,8 @@ The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). The
 | Put pictures into a new or existing sheet | `build_tileset.py recipe.json` |
 | Change a sheet and its levels to the other layout | `build_tileset.py --convert image.png,TYPE --to TYPE --levels "prefix_"` |
 
+`.apx` levels can use a tileset file (`.apt`) that names each tile's behaviour, so any place of the sheet can be a wall, water or a type of your own: read `docs/gs2/formats/apt-tilesets.md`. The tools below make the picture and the fixed layouts; the `.apt` is written by hand.
+
 ## Workflow for new tiles
 
 1. Cut the art so that both sides are multiples of 16 pixels.

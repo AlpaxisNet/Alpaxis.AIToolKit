@@ -136,7 +136,7 @@ function makeWindow() {
 
 function setTexts() {
   MyShop_Window.text = _("Shop");
-  MyShop_Info.text = format(_("You have %d coins."), player.gralats);
+  MyShop_Info.text = format(_("You have %d coins."), player.rupees);
 }
 
 // The player chose another language

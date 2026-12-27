@@ -12,8 +12,8 @@ Shaders let client scripts decide how things are drawn, pixel by pixel. A shader
 - [Shader object](#shader-object): [new Shader](#new-shadername), [this values](#this-values), [log](#log), [pass](#pass), [order](#order), [image](#image)
 - [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [particle systems](#particle-systems), [scene passes](#scene-passes)
 - [Writing a shader function](#writing-a-shader-function): [parameters](#parameters), [vectors](#vectors), [what a shader can use](#what-a-shader-can-use), [texel](#texel), [imagetexel](#imagetexel), [world position](#world-position), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [particle values](#particle-values)
-- [Light object](#light-object)
-- [Shadows on the ground](#shadows-on-the-ground): [castshadow](#castshadow), [a sun](#a-sun), [things painted in the tiles](#things-painted-in-the-tiles)
+- [Light object](#light-object): [the shape of a light](#the-shape-of-a-light)
+- [Shadows on the ground](#shadows-on-the-ground): [which things throw a shadow](#which-things-throw-a-shadow), [castshadow](#castshadow), [a sun](#a-sun), [things painted in the tiles](#things-painted-in-the-tiles)
 - [Lights and shadows in a shader](#lights-and-shadows-in-a-shader)
 - [Examples](#examples): [lighting with shadows](#lighting-with-shadows), [day and night](#day-and-night), [aurora](#aurora), [rain](#rain), [vignette and grade](#vignette-and-grade), [heat haze](#heat-haze), [grayscale](#grayscale), [hit flash](#hit-flash), [outline](#outline)
 
@@ -223,7 +223,7 @@ On a [particle system](particle-system.md#particle-values-in-a-shader), `particl
 
 ## Light object
 
-A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. When the NPC goes, or the variable gets another light, the old one is gone in the same frame. Up to 24 lights reach the shaders, the first made first.
+A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. When the NPC goes, or the variable gets another light, the old one is gone in the same frame. Up to 24 lights in view reach the shaders. When there are more, the 24 nearest to the middle of the view do (measured in their own radius), and the farthest of them fade out as the view moves away. Before client 7.037 it was the 24 made first, so that a script that made its lights again and again let them blink; set `x`, `intensity` and the other values of a light you have instead of making a new one.
 
 A light belongs to the level (or gmap) of the NPC that makes it or sets its `x` or `y`; for a weapon that is the level the player is in. It does not shine in any other level. A light with `follow` is in the level of what it follows.
 
@@ -237,16 +237,20 @@ A light belongs to the level (or gmap) of the NPC that makes it or sets its `x` 
 | `flicker` | 0 | How much the brightness varies, from 0 (steady) to 1 (a light that drops out) |
 | `flickerspeed` | 1 | How fast it varies |
 | `direction`, `cone` | 0, 0 | A spot: the direction it points in radians (0 to the right, 1.5708 is down) and its half angle; a `cone` of 0 shines all around |
+| `image` | none | A picture that gives the light its [shape](#the-shape-of-a-light) (client 7.038) |
 | `on` | true | Whether it is in the scene |
 | `follow` | none | A player or NPC the light moves with every frame (`this.lantern.follow = player;`); while it follows, `x` and `y` are set for you |
 | `offsetx`, `offsety` | 1.5, 2 | Where the light sits on what it follows, in tiles from its position (the middle of a player by default) |
-| `castshadows` | false | Whether the client draws the [shadows](#shadows-on-the-ground) things throw in this light |
-| `darkness` | 0.5 | How dark a shadow is next to the light, 0 (none) to 1 (black) |
+| `castshadows` | false | Whether things throw [shadows](#shadows-on-the-ground) in this light. While it is false the light has none at all, also in `shadow` and `lit` |
+| `darkness` | 0.5, or 0.8 | How dark a shadow is next to the light, 0 (none) to 1 (black). The default is 0.8 for a lamp while a scene pass reads the lights, otherwise 0.5 |
 | `height` | 4 | How high a lamp hangs above the ground, in tiles: the lower, the longer its shadows |
 | `size` | 0.5 | How wide the light itself is, in tiles: the wider, the softer the edges of its shadows |
 | `sun` | false | A sun or moon: it shines everywhere toward its `direction`, whatever its place and `radius` |
 | `elevation` | 0.7854 | How high a sun stands, in radians: 0 at the horizon, 1.5708 straight above |
 | `wallheight` | -1 | How high the walls are, in tiles; -1 is higher than any lamp, and no wall shadows in the light of a sun. 0 gives none |
+| `ignoreplayershadows`, `acceptplayershadows` | none | [Which players](#which-things-throw-a-shadow) throw a shadow in this light, by account |
+| `ignoreshadownids`, `acceptshadownids` | none | Which NPCs throw one, by id |
+| `ignoreshadowtiles`, `acceptshadowtiles` | none | Which tiles stop this light, by tile number |
 
 ```gs2
 this.torch = new Light();
@@ -257,11 +261,36 @@ with (this.torch) {
 }
 ```
 
+### The shape of a light
+
+Since client 7.038. `image` is a picture of the server that the light shines through: white lets the light through, black and see-through pixels stop it, grey lets a part through. The picture is laid over the square around the light, two `radius` wide, so a square picture keeps its proportions. `direction` turns it.
+
+```gs2
+this.star = new Light();
+with (this.star) {
+  this.x = 30; this.y = 25; this.radius = 9;
+  this.image = "light_star.png";
+}
+
+function onTimeout() {
+  this.star.direction += 0.02;
+  setTimer(0.05);
+}
+```
+
+- A lighting pass needs no change: `shadow(place, i)` and `lit(normal, place)` have the shape in them, whether the light has `castshadows` or not. A shader that calls neither multiplies the light by `lightimage(place, i)`; one that calls `shadow` must not, or the shape counts twice.
+- The light still fades from its middle to its `radius` as the shader says, so the corners of the picture stay dark.
+- The shadows the client draws keep to the shape.
+- Only the brightness and the alpha of the picture count; `red`, `green` and `blue` give the light its colour. An animated picture plays.
+- The light is round until the picture has arrived, and when the server has no such picture. A `sun` has no shape.
+- Pictures are kept at 204 by 204 pixels; a larger one shows no more detail.
+- With a `cone`, `direction` turns both the cone and the picture.
+
 Use `follow` for a light that moves with someone (a lantern, a glowing weapon): it moves every frame. Setting `x` and `y` from a timer makes the light trail behind a walking player.
 
 ## Shadows on the ground
 
-Since client 7.030. With `castshadows` on, the client itself works out the shadows of a light and draws them on the ground. No shader is needed, and the shader functions below stay as they are.
+Since client 7.030. Shadows are off until a script turns them on: with `castshadows = true` the client itself works out the shadows of a light and draws them on the ground. No shader is needed.
 
 - Every player, NPC and image on the players' layer throws the shadow of its own picture, in the frame it shows, away from the light. Walls (tiles that block walking) stop the light of a lamp.
 - A shadow gets longer and softer the farther it falls from what throws it, and it fades where the light ends. Where several lights shine, each only takes away its own light.
@@ -280,9 +309,34 @@ function onCreated() {
 }
 ```
 
-The light still draws nothing by itself; a [lighting pass](#lighting-with-shadows) gives it a colour. In such a pass `shadow(place, i)` is 1 for a light with `castshadows`, so nothing is darkened twice.
+The light still draws nothing by itself; a [lighting pass](#lighting-with-shadows) gives it a colour. In such a pass `shadow(place, i)` is 1 for a light whose shadows the client draws, so nothing is darkened twice.
 
-Up to six lights that reach each other throw shadows at the same time, and any number that do not. Levels on a 3D server have none.
+The shadows of a lamp look as if the pass had drawn them when `darkness` fits the pass's ambient light: `1 / (1 + ambient)`, so 0.8 (the default in such a scene) for an ambient light of 0.25, 0.9 for a night of 0.1 and 0.5 for a day of 1.
+
+The client draws the shadows of up to 24 lights in view, twelve of which may reach each other. For any light beyond that, and in levels on a 3D server, `shadow(place, i)` gives the simpler shadows of the shader functions below.
+
+Before client 7.031 `shadow` and `lit` gave shadows for a light with `castshadows` off. A script whose own lighting pass draws the shadows now needs `castshadows = true` on its lights.
+
+### Which things throw a shadow
+
+Since client 7.034. A light can have lists of what throws a shadow in it. They count for this light only; `castshadow` below is for every light.
+
+- What is in an `ignore` list throws no shadow.
+- As soon as an `accept` list has something in it, only that throws a shadow. What is in both lists throws none.
+- An empty list, or none, changes nothing. A script may change a list at any time.
+- Lists of players hold accounts, lists of NPCs their ids. Both also take the players and NPCs themselves, such as `{this}`.
+- Lists of tiles hold tile numbers as `tiles[x, y]` gives them; for a [turned tile](tile-layers.md#layers-of-apx-levels) the number without its turn (`% 4096`). A tile in `acceptshadowtiles` stops the light even when it does not block walking.
+- They are for the shadows the client draws. `shadow(place, i)` in a shader does not know them.
+
+```gs2
+with (this.lamp) {
+  this.ignoreplayershadows = {player.account};
+  this.ignoreshadownids = {this.fenceid, this.signid};
+  this.ignoreshadowtiles = {0x2A4, 0x2A5};
+}
+```
+
+Pictures that are partly see-through throw a lighter shadow there, and none where they are empty.
 
 ### castshadow
 
@@ -334,7 +388,8 @@ findimg(230).castshadow = 2;
 | `casterpos(i)`, `casterradius(i)` | Caster `i`'s place (at the feet) and radius, in tiles; the place is on the whole pixel the character is drawn at, so a shadow stays still under its feet while it walks |
 | `lightcone(i)` | Light `i`'s spot, `{direction, half angle}` |
 | `spot(place, i)` | How much of light `i`'s cone a place is in: 1 inside, falling to 0 at the edge; 1 everywhere for a light without a `cone` |
-| `shadow(place, i)` | How lit a place is by light `i` behind the casters and the walls: 1 in the open, down to about 0.15 in a shadow; soft at the edges and fading with distance. A caster standing at the light (someone carrying it) casts no shadow from it. 1 everywhere for a light with [castshadows](#shadows-on-the-ground), whose shadows the client draws |
+| `shadow(place, i)` | How lit a place is by light `i` behind the casters and the walls: 1 in the open, down to about 0.15 in a shadow; soft at the edges and fading with distance. A caster standing at the light (someone carrying it) casts no shadow from it. 1 everywhere for a light without [castshadows](#shadows-on-the-ground), and for one whose shadows the client draws on the ground itself. For a light with an [image](#the-shape-of-a-light) all of this is multiplied by `lightimage(place, i)` |
+| `lightimage(place, i)` | How much of light `i` the [picture](#the-shape-of-a-light) it shines through lets reach a place, 0 to 1; 1 everywhere for a light without one. `shadow` has it in it already (client 7.038) |
 | `shadowfrom(place, from)` | As `shadow`, for light coming from a point `{x, y}` instead of a light: an effect of its own (rays, a beam) gets the same shadows |
 | `blocked(tile)` | 1 when the level tile holding the point is a wall, else 0; only for the 96 by 56 tiles around the view |
 
@@ -344,7 +399,7 @@ The client only sends the lights, casters and walls to shaders that use these fu
 
 ### lit
 
-`lit(normal, place)` is the light that reaches a place of the level on a surface facing the way a normal map says, `{red, green, blue}`: every light's colour and intensity, fading out to its radius, brighter where the surface faces it, inside its spot and behind no shadow. `normal` is the colour of a normal map in the usual form (red to the right, green up, blue out of the picture). With the normal map as the shader's [image](#imagetexel), a flat picture gets bumps and edges that light up from the side the light is on:
+`lit(normal, place)` is the light that reaches a place of the level on a surface facing the way a normal map says, `{red, green, blue}`: every light's colour and intensity, fading out to its radius, brighter where the surface faces it, inside its spot and its [image](#the-shape-of-a-light) and behind no shadow. `normal` is the colour of a normal map in the usual form (red to the right, green up, blue out of the picture). With the normal map as the shader's [image](#imagetexel), a flat picture gets bumps and edges that light up from the side the light is on:
 
 ```gs2
 function bumpy(color, uv, screen) {

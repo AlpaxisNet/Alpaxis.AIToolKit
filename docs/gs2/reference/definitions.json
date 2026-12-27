@@ -383,7 +383,7 @@
     "returns": "void",
     "scope": "global",
     "description": "TServerNPC.take(str) - Takes/collects an item from the ground if it's available in front of the NPC's location.",
-    "example": "take(\"heart\");  // attempts to take a heart\ntake(\"gralat\"); // attempts to take a gralat",
+    "example": "take(\"heart\");  // attempts to take a heart\ntake(\"rupee\"); // attempts to take a rupee",
     "type": ""
   },
   "take2": {
@@ -11881,15 +11881,6 @@
     "scope": "clientside",
     "type": ""
   },
-  "gralats": {
-    "name": "gralats",
-    "params": [],
-    "returns": "void",
-    "description": "TServerNPC.gralats - integer",
-    "example": "gralats()",
-    "scope": "clientside",
-    "type": ""
-  },
   "gravity": {
     "name": "gravity",
     "params": [],
@@ -17708,7 +17699,7 @@
     "returns": "TStaticVar",
     "scope": "global",
     "description": "Creates an empty TStaticVar Object.",
-    "example": "temp.bankData = new TStaticVar();\ntemp.bankData.currency  = \"Gralats\";\ntemp.bankData.owner = findplayer(\"ruanf\");\ntemp.bankData.active = true;"
+    "example": "temp.bankData = new TStaticVar();\ntemp.bankData.currency  = \"Rupees\";\ntemp.bankData.owner = findplayer(\"ruanf\");\ntemp.bankData.active = true;"
   },
   "Adventure_setAllowedPortsBind": {
     "name": "Adventure_setAllowedPortsBind",
@@ -18060,5 +18051,177 @@
     "scope": "clientside",
     "description": "Translates the text with the loaded .po files of the language in use; the text itself without a translation. On the server it returns the text.",
     "example": "player.chat = _(\"Shop\");"
+  },
+  "findspot": {
+    "name": "findspot",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findspot(name) - The named spot of the level (name, x, y, dir, layer), or null. Only .apx levels, client 7.031 or newer.",
+    "example": "temp.door = level.findspot(\"front_door\");"
+  },
+  "findarea": {
+    "name": "findarea",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findarea(name) - The named area of the level (name, x, y, width, height, active), or null. Only .apx levels, client 7.031 or newer.",
+    "example": "temp.shop = level.findarea(\"shop\");"
+  },
+  "findzone": {
+    "name": "findzone",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findzone(name) - The zone of the .apm map (name, music, light, weather), or null.",
+    "example": "level.findzone(\"Dark Forest\").weather = \"fog\";"
+  },
+  "findtilelayer": {
+    "name": "findtilelayer",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findtilelayer(name) - The tile layer with this name, or null. Only .apx levels, client 7.031 or newer.",
+    "example": "temp.roofs = level.findtilelayer(\"roofs\");"
+  },
+  "findmark": {
+    "name": "findmark",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findmark(name) - The mark on the map screen with this name, or null.",
+    "example": "temp.mark = level.findmark(\"Bank\");"
+  },
+  "addmark": {
+    "name": "addmark",
+    "type": "function",
+    "params": [
+      "name",
+      "x",
+      "y",
+      "icon"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.addmark(name, x, y, icon) - Adds a mark to the map screen of an .apm map; icon can be left out.",
+    "example": "this.goal = level.addmark(\"Lost ring\", x, y, \"quest.png\");"
+  },
+  "removemark": {
+    "name": "removemark",
+    "type": "function",
+    "params": [
+      "mark"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "level.removemark(mark) - Takes a mark away; true when the map had it.",
+    "example": "level.removemark(this.goal);"
+  },
+  "loadtiledef": {
+    "name": "loadtiledef",
+    "type": "function",
+    "params": [
+      "file",
+      "levelstart"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "Gives all .apx levels whose names begin with levelstart a tileset file (.apt); on the server for everyone, on the client for this player.",
+    "example": "loadtiledef(\"valley_winter.apt\", \"valley_\");"
+  },
+  "tiletypename": {
+    "name": "tiletypename",
+    "type": "function",
+    "params": [
+      "x",
+      "y"
+    ],
+    "returns": "string",
+    "scope": "global",
+    "description": "level.tiletypename(x, y) - The name of the type of the tile there on the first layer, such as mud or water.",
+    "example": "temp.kind = player.level.tiletypename(player.x + 1.5, player.y + 2);"
+  },
+  "anipoint": {
+    "name": "anipoint",
+    "type": "function",
+    "params": [
+      "name"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "object.anipoint(name) - Where a named point of the .apa animation is now (x, y), or null.",
+    "example": "temp.hand = player.anipoint(\"hand\");"
+  },
+  "onAniEvent": {
+    "name": "onAniEvent",
+    "type": "function",
+    "params": [
+      "event"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: a frame of an .apa animation with an event begins.",
+    "example": "function onAniEvent(event) {\n  if (event == \"step\") play(\"steps.wav\");\n}"
+  },
+  "onZoneChanges": {
+    "name": "onZoneChanges",
+    "type": "function",
+    "params": [
+      "oldzone",
+      "newzone"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "Event: the player comes into another zone of an .apm map.",
+    "example": "function onZoneChanges(oldzone, newzone) {\n  player.chat = newzone;\n}"
+  },
+  "onPlayerEntersArea": {
+    "name": "onPlayerEntersArea",
+    "type": "function",
+    "params": [
+      "area"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "Event: the player comes into a named area of an .apx level.",
+    "example": "function onPlayerEntersArea(area) {\n  if (area.name == \"shop\") player.chat = \"Good morning!\";\n}"
+  },
+  "onPlayerLeavesArea": {
+    "name": "onPlayerLeavesArea",
+    "type": "function",
+    "params": [
+      "area"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "Event: the player leaves a named area of an .apx level.",
+    "example": ""
+  },
+  "lightimage": {
+    "name": "lightimage",
+    "type": "function",
+    "params": [
+      "place",
+      "i"
+    ],
+    "returns": "float",
+    "scope": "clientside",
+    "description": "Shader function: how much light i lets through its picture at a place. Since client 7.038.",
+    "example": "temp.f *= lightimage(temp.p, temp.i);"
   }
 }

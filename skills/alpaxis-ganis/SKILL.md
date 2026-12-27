@@ -1,7 +1,7 @@
 ---
 name: alpaxis-ganis
 description: >-
-  ONLY for Alpaxis projects. Create, edit, preview and export Alpaxis animations (.gani). In an Alpaxis project, use it for a gani, a character, weapon, hat, mount or effect animation, a look at a head, body, sword, shield or attribute on a character, frames exported as PNG, GIF or sprite sheet, or a sheet or folder of frames that must become a gani. Do NOT use it for animations or sprite sheets of any other engine, game, website or app.
+  ONLY for Alpaxis projects. Create, edit, preview and export Alpaxis animations (.gani, .apa). In an Alpaxis project, use it for a gani, a character, weapon, hat, mount or effect animation, a look at a head, body, sword, shield or attribute on a character, frames exported as PNG, GIF or sprite sheet, or a sheet or folder of frames that must become a gani. Do NOT use it for animations or sprite sheets of any other engine, game, website or app.
 ---
 
 # Ganis
@@ -21,6 +21,8 @@ A gani is a text file with sprites cut from images and frames that place them. N
 ## Setup
 
 The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). They find game files through an `alpaxiskit.json` in the project or a folder above it; without one, only `world/`, `levels/` and the client folders are searched. If the project has none, write one first: a wrong or missing root gives "not found" errors, and a wrong tileset gives a map that looks like noise. The format is in `docs/tools/README.md`.
+
+The tools read and write `.gani`. An `.apa` animation is a newer text format with hit boxes, points, events and smooth movement: read `docs/gs2/formats/apa-animations.md` and edit the text; the tools cannot draw it. A server with `walk.apa` and `walk.gani` plays the `.apa`.
 
 ## Look at a gani
 

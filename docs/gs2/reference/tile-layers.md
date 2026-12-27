@@ -74,12 +74,46 @@ function onPlayerTouchsMe() {
 }
 ```
 
+## Layers of .apx levels
+
+In an [`.apx` level](../formats/apx-levels.md#names-and-looks-of-layers) the file can give a layer a name, a colour, an opacity and a height, and the server can change them for everyone. From client 7.031 and the server release that belongs to it.
+
+| Name | Gives |
+|---|---|
+| `level.findtilelayer(name)` | The layer of that name in any case of its letters, or `null`; on both sides. |
+| `name` of a layer | Its name (read only), empty for none. |
+| `red`, `green`, `blue`, `alpha`, `z2` on the server | How the layer looks for everyone. Writing one changes it for the players in the level and for those who come later, until the level is loaded again. |
+
+The tiles of these levels can be [turned](../formats/apx-levels.md#turned-tiles). A turned tile has 4096 added to its number for each step of its turn (1 mirrored left to right, 2 mirrored top to bottom, 4 a quarter clockwise, and sums of them), in `tiles[x, y]` of the level and of its layers, on both sides:
+
+```gs2
+temp.place = level.tiles[12, 7] % 4096;
+temp.turn = int(level.tiles[12, 7] / 4096);
+level.tiles[13, 7] = temp.place + 1 * 4096;  // the same tile, mirrored
+```
+
+A roof that everyone sees glow in the evening, on the server:
+
+```gs2
+function onSunset() {
+  temp.roofs = level.findtilelayer("roofs");
+  if (temp.roofs == null) return;
+  temp.roofs.green = 0.7;
+  temp.roofs.blue = 0.5;
+}
+```
+
+- The later change counts. When the server changes `green`, a client keeps the `alpha` its own script has set.
+- On a map `level` is the whole map. `level.tilelayers[1]` then changes layer 1 on all its levels at once, on the server only on an `.apm` map. Colour and opacity of the map and of the level are multiplied.
+- `findtilelayer` of a map looks in the levels that are loaded and gives the layer of one level: on the client first of the level the player is in, on the server of the first one on the map. `findlevel("town_b.apx").findtilelayer("roofs")` asks one level.
+- On older levels `findtilelayer` finds nothing, and `name` of a layer is a variable of the script, as before. What a server script writes to a layer there stays with the script as before, and the server log says once: `town.nw: "tilelayers.red" needs an .apx level`.
+
 ## Server side
 
-A server script reads and changes the tiles of a layer and sends them with `updateboard`; the drawing members (`x`, `y`, `z`, `offset`, the colours) are only kept for the script there. See [Server objects: level](server-objects-level.md#tile-layers).
+On levels other than `.apx`, a server script reads and changes the tiles of a layer and sends them with `updateboard`; the drawing members (`x`, `y`, `z`, `offset`, the colours) are only kept for the script there. See [Server objects: level](server-objects-level.md#tile-layers).
 
 ## See also
 
 - [Client objects: the level](client-objects.md#the-level-tserverlevel-level)
 - [Shaders and lights](client-shaders.md)
-- [Level files](../formats/nw-levels.md)
+- Level files: [.apx](../formats/apx-levels.md), [.nw](../formats/nw-levels.md)

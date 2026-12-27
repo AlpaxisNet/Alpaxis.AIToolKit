@@ -139,7 +139,7 @@ function onCreated() {
 | `x`, `y` | number | read, write | |
 | `head`, `headimg`, `horseimg`, `shieldimg`, `swordimg` | text | read, write | `shieldimg` / `swordimg` only for GS1; use `shield` / `sword`. |
 | `headset` | integer | read, write | |
-| `ap`, `mp`, `bombs`, `darts`, `glovepower`, `gralats`, `rupees` | integer | read, write | `rupees` is old; use `gralats`. |
+| `ap`, `mp`, `bombs`, `darts`, `glovepower`, `rupees`, `pax` | integer | read, write | `pax` is the same money as `rupees`, on clients after 7.035. |
 | `hearts`, `hp` (number), `fullhearts`, `maxhp` (integer) | | read | |
 | `swordpower`, `shieldpower` | integer | read | |
 | `chat` | text | read, write | |

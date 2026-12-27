@@ -682,7 +682,7 @@ function onPlayerEnters() {
 | `player.shieldimg` | string | Shield image |
 | `player.ap` | int | AP (alignment points) |
 | `player.mp` | float | MP (magic points) |
-| `player.gralats` | int | Currency |
+| `player.rupees` | int | Currency |
 | `player.id` | int | Player ID |
 
 ### Level Variables

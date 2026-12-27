@@ -68,7 +68,7 @@ Rules every file function follows (the same rules apply to `savestring`, `saveli
 ### Where script files live
 
 - A name **without a folder** in `fileexists`, `filesize` and `getfilemodtime` refers to the game's resource files (including downloaded ones and the files of packages). A name **with a folder** is a script-accessible file.
-- A path needs an extension. Paths with no extension, or with the extensions `.exe .dll .sh .so .bat .cmd .com .inf .lnk .mdb .msi .ocx .pif .reg .scr .sys .app` are refused (the function returns empty / `false` / does nothing).
+- A path needs an extension. Paths with no extension, or with the extensions `.exe .dll .sh .so .bat .cmd .com .inf .lnk .mdb .msi .ocx .pif .reg .scr .sys .app` are refused (the function returns empty / `false` / does nothing). Client 7.038 refuses more; see [restrictions](client-restrictions.md#files).
 - **Reading**: `.plist` files and files whose first folder is one of `levels/ levels3d/ translations/ offline/ tileobjects/ updatepackages/ profiles/ maps/ abuse/ cocotofish/ cocotokartdata/ dinosmashdata/ minigolf/ scorched3ddata/` come from the user folder (or the data folder when the resource list knows the file there). Everything else is read from the script area.
 - **Writing**: only the script area, or the folder `tileobjects/` (or the whole user folder for a script with full access).
 - The **script area** is `<user folder>/scriptfiles/<escaped account name>/<folder>/<file>`. The folder part is kept only when its name is made of letters, digits and `_-/:%` (and a package extension followed by `/`); an unsafe folder name is dropped. A path whose folder is exactly `scriptfiles/` skips the account folder.
@@ -103,13 +103,13 @@ Rules every file function follows (the same rules apply to `savestring`, `saveli
 | `isdownloadingfiles()` | Any server request pending or any web request unfinished. |
 | `getLastFileRequestTime()`, `getLastFileDownloadTime()` | Times (seconds) of the last file request to the game server and of the last data received. In the code the two names read the opposite internal counters: treat the pair as unverified and measure it before relying on it. |
 | `getLastWebRequestTime()`, `getLastWebDownloadTime()` | Same for web servers. |
-| `getpackagesdownloaded()`, `getpackagesdownloadcomplete()` | [Update packages](update-packages.md) (`.gupd`): some / all downloaded. |
+| `getpackagesdownloaded()`, `getpackagesdownloadcomplete()` | [Update packages](update-packages.md): some / all downloaded. |
 | `getbasepackage()`, `getupdatepackage(name)`, `getdownloadingpackage()` | Package objects (see events `onUpdatePackageDownloaded`). |
 | `getdownloadedupdatepackagesize()`, `gettotalupdatepackagesize()`, `getdownloadingpackagescount()` | Byte counts and count. |
 
 ## Web requests
 
-All need a connection to the network; `requesturl` accepts only addresses starting with `http://` or `https://` (anything else returns `0`).
+All need a connection to the network; `requesturl` accepts only addresses starting with `http://` or `https://` (anything else returns `0`). Since client 7.038 addresses of the player's own computer and home network fail; see [restrictions](client-restrictions.md#web-requests).
 
 | Function | Parameters and behaviour | Returns |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ All need a connection to the network; `requesturl` accepts only addresses starti
 | `getHTTPRequests()` | The list of running requests. | array |
 | `urlencode(text)`, `urldecode(text)` | Encode / decode a `?param` value. | text |
 | `resolvehost(host)` | Dotted IPv4 of a host name. | text |
-| `adddnsentry(name, ip)` | Fixes the address of a host name for the session. | none |
+| `adddnsentry(name, ip)` | Fixes the address of a host name for the session. Since client 7.038 only in scripts of the Login server. | none |
 
 ## Time
 

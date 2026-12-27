@@ -1,6 +1,6 @@
 # Tools
 
-Local Python tools that draw, check and build levels, gmaps, tilesets, ganis and particles without opening the game. They follow the code of the Alpaxis client. They only read and write files on this computer and never change a server.
+Local Python tools that draw, check and build levels, gmaps, tilesets, ganis and particles without opening the game. They follow the code of the Alpaxis client. They only read and write files on this computer and never change a server. They work with `.nw`, `.gmap` and `.gani`; they do not read the newer [`.apx`, `.apm`, `.apa` and `.apt`](../gs2/formats/alpaxis-formats.md) files yet.
 
 | Tool | What it does | Manual |
 | --- | --- | --- |

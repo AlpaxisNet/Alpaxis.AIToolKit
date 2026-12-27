@@ -1,7 +1,7 @@
 ---
 name: alpaxis-levels
 description: >-
-  ONLY for Alpaxis projects. Build, edit, draw and check Alpaxis levels (.nw) and gmaps (.gmap) with local Python tools, without opening the game. In an Alpaxis project, use it whenever the user wants a level, map, town, cave, house or path made, changed or shown, asks why a player is stuck or walks through a wall, or mentions tiles, collision, warps, links, signs, chests or level NPCs. Do NOT use it for maps or levels of any other engine or game (Tiled, Godot, Unity, Roblox and so on).
+  ONLY for Alpaxis projects. Build, edit, draw and check Alpaxis levels (.nw, .apx) and maps (.gmap, .apm) with local Python tools, without opening the game. In an Alpaxis project, use it whenever the user wants a level, map, town, cave, house or path made, changed or shown, asks why a player is stuck or walks through a wall, or mentions tiles, collision, warps, links, signs, chests or level NPCs. Do NOT use it for maps or levels of any other engine or game (Tiled, Godot, Unity, Roblox and so on).
 ---
 
 # Levels and gmaps
@@ -21,6 +21,8 @@ Do not write the tile rows of a `BOARD` by hand. They are base64 numbers that no
 ## Setup
 
 The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). They find game files through an `alpaxiskit.json` in the project or a folder above it; without one, only `world/`, `levels/` and the client folders are searched. If the project has none, write one first: a wrong or missing root gives "not found" errors, and a wrong tileset gives a map that looks like noise. The format is in `docs/tools/README.md`.
+
+The tools read and write `.nw` and `.gmap`. An `.apx` level or `.apm` map is plain text with other elements: read `docs/gs2/formats/apx-levels.md` or `apm-maps.md` before you edit one, change only the elements you need, and copy tile rows from existing levels instead of inventing them. Do not run the tools on these files. When a new level needs spots, areas, zones, weather or a size of its own, it has to be `.apx`: build the `.nw` here and tell the user to convert it in the level editor.
 
 ## Workflow
 

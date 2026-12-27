@@ -8,7 +8,13 @@ is in the [GS2 overview](../README.md).
 
 | Format | Files | Page | What it is |
 |--------|-------|------|------------|
-| NW level | `.nw` (header `GLEVNW01`) | [NW levels](nw-levels.md) | The text level format: a 64 x 64 tile board (2 characters per tile), links, signs, chests, baddies and NPCs with their scripts. The format to author. |
+| **Alpaxis formats** | `.apx` `.apa` `.apm` `.apt` `.apu` | [The Alpaxis formats](alpaxis-formats.md) | What the five newer text formats share: rules, names, how files are found, converting. Client 7.031 and newer. |
+| Levels | `.apx` (`APXLEVEL 1`) | [Levels (.apx)](apx-levels.md) | Layers, links, signs, NPCs, named spots and areas, music, light, weather, any size, several tilesets. The format to author for new levels. |
+| Animations | `.apa` (`APXANI 1`) | [Animations (.apa)](apa-animations.md) | Frames of any length, hit boxes, points, events, smooth movement, shared sprites. |
+| Maps | `.apm` (`APXMAP 1`) | [Maps (.apm)](apm-maps.md) | Levels joined into one world, with zones, floors and marks. |
+| Tilesets | `.apt` (`APXTILES 1`) | [Tileset files (.apt)](apt-tilesets.md) | What every tile of a picture does: walls, water, speed, animation, things that break. |
+| Update packages | `.apu` (`APXPACKAGE 1`) | [Update packages](../reference/update-packages.md#the-apu-file) | Files that players' clients fetch ahead. |
+| NW level | `.nw` (header `GLEVNW01`) | [NW levels](nw-levels.md) | The text level format: a 64 x 64 tile board (2 characters per tile), links, signs, chests, baddies and NPCs with their scripts. The [tools](../../tools/README.md) of this kit read and write it. |
 | Binary levels | `.graal` (`GR-V1.05`), `.zelda` (`Z3-V1.04`) | [NW levels](nw-levels.md#binary-graal-and-zelda) | The classic binary level formats: layout of header, packed tiles, links, baddies, NPCs, chests and signs. |
 | Tiled levels | `.tmx` | [NW levels](nw-levels.md#tiled-tmx-levels) | Tiled editor XML maps, read by the server for tooling and levels beyond 64 x 64. |
 | Gmap | `.gmap` (header `GRMAP001`) | [Gmaps](gmap.md) | A grid of levels joined into one seamless world: keys, `LEVELNAMES`, generated names, coordinates, server options. |

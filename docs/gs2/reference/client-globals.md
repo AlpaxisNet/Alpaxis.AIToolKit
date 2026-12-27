@@ -12,6 +12,8 @@ What the server (NPC-Server) offers is in [server globals](server-globals.md); t
 | [Input, screen, text measuring, GUI and screenshots](client-globals-screen-input-gui.md) | `keydown`, mouse variables, window, `gettextwidth`, `wraptext`, `pushdialog`, `makescreenshot2`, video |
 | [Sound, images, files, downloads, web, time, text, crypto](client-globals-files-sound-net.md) | `play`, `getimgpixel`, file rules, `requesturl`, `formattimestring`, `findpathinarray`, `md5` |
 | [Variables and `$pref` preferences](client-globals-variables.md) | `gravity`, `weapons`, `timevar`, `$pref::audio::sfxvolume`... |
+| [Restrictions](client-restrictions.md) | what links, files and web requests of a script may not do since client 7.038 |
+| [Level scripting](level-scripting.md) | `.apx` levels: `findspot`, `findarea`, `findzone`, marks, `loadtiledef`; `.apa` animations: `anipoint`, `onAniEvent` |
 | [Voice chat](voice-chat.md) | microphone preferences, `setmicrokeypressed`, `getmicrogain`, `mutevoice`, voice recognition (`setvoicewords`, `onVoiceWord`); the server side (`player.voicerange`, `onStartedTalking`, options) |
 | [Events](client-globals-events.md) | universe events (`onPlayerLogin`...), object events (`onKeyPressed`, `onWasHit`...), named events, exact arguments |
 | [Client objects](client-objects.md) | NPC members (`showimg`, `move`, `setshape`), `TGaniObject`, `TServerPlayer`, `TPlayer`, `TServerLevel`, `TShowImg` |
@@ -600,10 +602,15 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `rsa_sign` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `rsa_verify` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `rungarbagecollector` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
+| `safebottom` | variable | [globals-variables](client-globals-variables.md) |
+| `safeleft` | variable | [globals-variables](client-globals-variables.md) |
+| `saferight` | variable | [globals-variables](client-globals-variables.md) |
+| `safetop` | variable | [globals-variables](client-globals-variables.md) |
 | `save` | NPC property | [objects](client-objects.md) |
 | `savelog` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `say` | function | [globals-player-world](client-globals-player-world.md) |
 | `say2` | function | [globals-player-world](client-globals-player-world.md) |
+| `screendpi` | variable | [globals-variables](client-globals-variables.md) |
 | `screenheight` | variable | [globals-variables](client-globals-variables.md) |
 | `screenpixelscale` | variable | [globals-variables](client-globals-variables.md) |
 | `screenwidth` | variable | [globals-variables](client-globals-variables.md) |

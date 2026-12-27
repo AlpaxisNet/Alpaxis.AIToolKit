@@ -38,7 +38,7 @@ temp.near = this.level.findareanpcs(x, y, w, h);   // visible NPCs in a rectangl
 | `chat` | RW | text shown above the NPC |
 | `nick` | RW | |
 | `head`/`headimg`, `body`/`bodyimg`, `sword`/`swordimg`, `shield`/`shieldimg`, `horseimg` | RW | character images (cropped to 123 / 200 / 120 / 200 / 200 characters) |
-| `hearts`, `ap`, `arrows`, `bombs`, `darts`, `glovepower`, `rupees` / `gralats` | RW | stored values, no limits |
+| `hearts`, `ap`, `arrows`, `bombs`, `darts`, `glovepower`, `rupees` / `pax` | RW | stored values, no limits |
 | `hp`, `mp` | plain | **not inherited**: ordinary script variables on NPCs |
 | `actionplayer` | R | the player that triggered the last action |
 | `dontsave` | RW | do not save the NPC |
