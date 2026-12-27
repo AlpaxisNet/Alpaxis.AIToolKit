@@ -80,10 +80,6 @@ To write the file yourself, run `/alpaxis-ai-kit-init` in Claude Code or `$alpax
 
 The tools need Python 3.10 and two packages: `python -m pip install -r tools/requirements.txt`. The [tools page](docs/tools/README.md) has a demo that runs without any game files.
 
-## Scripts from before client 7.022
-
-Client 7.022 renamed `graalversion`, `GraalControl`, `$pref::Graal::*` and other names. Some old ones may still work for a while, but all will be removed. Run `/alpaxis-convert-names` with the Alpaxis Remote Control open to find and change them on the connected server. The [list of names](docs/gs2/reference/renamed-names.md) lists every name.
-
 ## Who it is for
 
 - **Someone learning GS2.** Read the basics in order, then keep the reference open while you write. Each page has short examples you can paste into a weapon or an NPC.
