@@ -109,6 +109,8 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | --- | --- |
 | `screenwidth`, `screenheight` (variables) | Size in pixels of the main window's screen. |
 | `screenpixelscale` (variable) | Always `1`. |
+| `screendpi` (variable) | Since client 7.035. Pixels per inch of the screen, in the pixels of `screenwidth`: `screendpi * 0.4` is about a centimeter. 96 on a computer, or more when the desktop is scaled (on Windows since client 7.037); an estimate in a browser (160 on a touch screen, else 96). |
+| `safeleft`, `safetop`, `saferight`, `safebottom` (variables) | Since client 7.035. Pixels at each edge that a notch or a system bar covers, in the pixels of `screenwidth`; 0 on computers and in the browser. `GameControl.onResize` is raised when they change, also at the same size. |
 | `isfullscreenmode()` | Is the window full screen. |
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
@@ -119,10 +121,10 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `getplayerlisticons()` | Array of the names of the status icons of the player list. |
 | `setcursor2(image)` | Picture of the mouse cursor of the main canvas. |
 | `cursoron()`, `cursoroff()`, `iscursoron()` | Show / hide / ask the cursor of the main canvas. |
-| `openurl(url)` | Opens the web address in the system browser. |
+| `openurl(url)` | Opens the web address in the system browser. Since client 7.038 the player is asked first; see [restrictions](client-restrictions.md#links). |
 | `openurl2(url, a, b)` | Same as `openurl`; the two extra numbers are ignored. |
-| `opengameurl(url)` | Opens an Alpaxis link (`alpaxis://...`) in the game. |
-| `toggledebugger()` | Opens or hides the debug window: frame and tick rates, slow frames, script times, network, sockets, level and error pages, and a GUI page that lists the controls, those in external windows too, and the `showimg`/`showtext` images with their properties. No key opens it by itself; see [below](#a-key-for-the-debug-window). |
+| `opengameurl(url)` | Opens an Alpaxis link (`alpaxis://...`) in the game. Since client 7.038 the player is asked first, as for `openurl`. |
+| `toggledebugger()` | Opens or hides the debug window: frame and tick rates, slow frames, script times, network, sockets, level, light and error pages (the light page logs every light that goes on or off, and why), and a GUI page that lists the controls, those in external windows too, and the `showimg`/`showtext` images with their properties. No key opens it by itself; see [below](#a-key-for-the-debug-window). |
 
 ### A key for the debug window
 

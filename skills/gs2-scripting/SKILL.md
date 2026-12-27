@@ -31,6 +31,8 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | Players, NPCs, levels as objects | `docs/gs2/reference/server-objects.md` |
 | Client functions, input, screen | `docs/gs2/reference/client-globals.md` |
 | Windows and controls | `docs/gs2/reference/gui-controls.md`, `gui-profiles.md`, `gui-html-ctrl.md` |
+| `.apx` levels in scripts: spots, areas, zones, marks, music, light, weather | `docs/gs2/reference/level-scripting.md` |
+| What a client script may not do: links, files, web requests | `docs/gs2/reference/client-restrictions.md` |
 | Texts in several languages, `.po` files | `docs/gs2/reference/translations.md` |
 | Lights, shadows on the ground, pixel shaders | `docs/gs2/reference/client-shaders.md` |
 | Particles | `docs/gs2/reference/particle-engine.md` (emitters), `particle-system.md` (`ParticleSystem`) |
@@ -53,6 +55,8 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - `join()` works for the side it is written on: a class with a client part needs a `join()` after `//#CLIENTSIDE` too.
 - **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: a gani that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
 - `_("text")` translates only on the client. On the server it returns the text, so send the original text and translate it in the client part.
+- Since client 7.038 `openurl` and links in texts ask the player first, and only one question is open at a time: open a link from a click, not from a timer.
+- `town.apx` and `town.nw` are two levels, so name a level with its ending. An animation needs none: `walk` is `walk.apa`, or `walk.gani` when there is no such file.
 - The main folder of a server is `levels/`. A path that starts with `world/` finds nothing any more.
 - Values inside a `new Gui...Profile` block must be literals.
 - Client 7.022 renamed `graalversion` to `gameversion`, `GraalControl` to `GameControl`, `$pref::Graal::` to `$pref::game::` and more. The old names are being removed and then fail without a message. Never write them; list: `docs/gs2/reference/renamed-names.md`, whole server: skill `alpaxis-convert-names`.

@@ -125,7 +125,7 @@ Color names accepted when assigning a color (`colors[i] = ...`, `setskincolor`):
 | `bowpower` | RW | |
 | `mp` | RW | clamp `0..100` |
 | `ap` | RW | alignment points; clamp `0..100` |
-| `gralats` / `rupees` | RW | a write **outside `0..999999999` is ignored** (not clamped) |
+| `rupees` / `pax` | RW | a write **outside `0..999999999` is ignored** (not clamped) |
 | `arrows` | RW | sends only when it changes |
 | `darts` | RW | a write outside `0..99` is ignored |
 | `bombs` | RW | a write outside `0..99` is ignored |
@@ -139,7 +139,13 @@ Color names accepted when assigning a color (`colors[i] = ...`, `setskincolor`):
 | `carriesbush`, `carriesstone`, `carriesvase`, `carriessign`, `carriesblackstone` | R | true when `carrysprite` is 1, 3, 5, 7 or 201 respectively |
 | `carriesnpc` | R | true when a carried NPC is set |
 
-Traps: a hearts write of `3.7` becomes `3.5`. `rupees` is a legacy alias of `gralats`. Because out-of-range `gralats`, `darts` and `bombs` writes are **ignored**, `player.gralats = player.gralats + 1000000000` silently does nothing.
+Traps: a hearts write of `3.7` becomes `3.5`. Because out-of-range `rupees`, `darts` and `bombs` writes are **ignored**, `player.rupees = player.rupees + 1000000000` silently does nothing.
+
+## Hits and kills
+
+Since GameServer 1.0.89. A hit or a kill that a client reports counts only when the other player is in the same level, or near on the same map. A client can report one kill every three seconds. What a server script does to a player has no such limit, so an attack that reaches across a map belongs on the server.
+
+From the same version a client gets no addresses of other players and cannot set its own community name, and a line break inside a text that a client sends is taken out.
 
 ## Flags, variables and weapons
 

@@ -97,6 +97,13 @@ The server reads these words in the chat of a player, before scripts treat them 
 
 Do not use these words for commands of your own, or turn the option off first.
 
+## Tools of an editor
+
+Since GameServer 1.0.89. An editor that is connected with the RC and the NPC-Control can do two more things. Both are on unless their [option](server-options.md#admin-and-staff) turns them off.
+
+- **Script debugger** (`disablescriptdebugger`): stops a server script at a line, steps through it and shows its variables. Only that run waits, as in a `sleep`; other events of the same object go on and can change `this.`. A breakpoint on a line without code moves to the next line that has some. A function that a built-in function calls and waits for cannot stop. At most 8 runs of a connection are stopped at once, each for 5 minutes, and a script has one debugger at a time. It needs the folder right `r` to the script's file.
+- **Editing together** (`disableteamediting`): several staff members edit the same file or script at once and see each other's changes. A file needs the right to upload it, a script the right `NPC-Control` and the folder right `w` to its file. At most 16 people work on one file.
+
 ## Staff tools in the game
 
 A new server has these weapons. **F11** or `/devtools` in the chat bar shows the list. `-Staff/DevTools` gives them at login to players with the right `warptoxy` and takes them from all others.

@@ -51,7 +51,7 @@ $pref::audio::microactivatebyvolume = false;
 
 | Function | Returns | Behaviour |
 | --- | --- | --- |
-| `setmicrokeypressed(pressed)` | none | Holds (`true`) or releases (`false`) the push-to-talk key. It sends only while `$pref::audio::microactivatebyvolume` is `false`. The key in `$pref::audio::microkey` does the same by itself; this is for an on-screen button or a key of the script's own. |
+| `setmicrokeypressed(pressed)` | none | Only in scripts of the Login server since client 7.038. Holds (`true`) or releases (`false`) the push-to-talk key. It sends only while `$pref::audio::microactivatebyvolume` is `false`. The key in `$pref::audio::microkey` does the same by itself; this is for an on-screen button or a key of the script's own. |
 | `getmicrogain()` | integer | The loudest microphone level, 0..100, **since the last call**, for a level meter and for choosing `microactivationlevel`. `0` while the microphone is off. |
 | `getmicroinputdevices()` | array | The names of the microphones, in the order `$pref::audio::microinputdevice` numbers them from 0. |
 | `getvoiceoutputdevices()` | array | The names of the sound outputs, in the order `$pref::audio::voiceoutputdevice` numbers them from 0. |

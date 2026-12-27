@@ -26,5 +26,7 @@ It should stay separate from server-specific documentation. Do not document the 
 - [Tile layers](reference/tile-layers.md) and [Login globals](reference/login-globals.md) - Layers drawn over the players and `player.z2`; replacing the standard windows and adding to the F8 menu.
 - [Shaders and lights](reference/client-shaders.md), [ParticleSystem](reference/particle-system.md), [GuiHtmlCtrl](reference/gui-html-ctrl.md) and [Gamepads](reference/gamepads.md) - Alpaxis client additions: pixel shaders and lighting, particles and weather, HTML and CSS pages, gamepad input.
 - [Names that changed in client 7.022](reference/renamed-names.md) - `gameversion`, `GameControl`, `$pref::game::*` and the others.
-- [Asset file formats](formats/README.md) - `.nw` levels, `.gmap` files and `.gani` animations, with recipes to author them by hand or tool.
+- [Level scripting](reference/level-scripting.md) - Named spots, areas, zones, marks on the map, music, light and weather of `.apx` levels, points and events of `.apa` animations.
+- [What client scripts may not do](reference/client-restrictions.md) - Links, files and web requests since client 7.038.
+- [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt` and `.apu`, and the older `.nw` levels, `.gmap` files and `.gani` animations, with recipes to author them by hand or tool.
 - [Reference](reference/) - API references, events, GUI controls and layout patterns, GUI profiles and styling, particle engine, advanced features, and the machine-readable definitions database.

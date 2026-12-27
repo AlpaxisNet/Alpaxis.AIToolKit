@@ -13,6 +13,7 @@ Every option of `config/serveroptions.txt` that the server carries out, with its
 - A change made in the RC works at once. After an edit of the file alone, say `/reloadserver`. Only `serverport`, `serverinterface`, `steamport`, `enableswagger`, `mudextension` and `mudcalltimeout` need a restart.
 - Options marked **(admin)** are changed in the RC only by staff with the right `changestaffaccounts`. A server hosted by the network has some options set by the hosting.
 - "Not set" means that the option has no line in the file.
+- Older files may have the money options under names with `gralat` in place of `rupee`; the server reads both.
 - A name that is not on this page does nothing in the server, but a script can still read it. That is the way to give a server settings of its own.
 
 A server script reads an option as `serveroptions.<name>`, with **exactly the upper and lower case of the file**. The value is a text; scripts cannot change it, and a change arrives within a second.
@@ -40,7 +41,7 @@ function onPlayerLogin(pl) {
 | Give every player a weapon that cannot be deleted | `protectedweapons` |
 | Raise the limits of hearts, sword and shield | `heartlimit`, `swordlimit`, `shieldlimit` |
 
-With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `gralats`, `bombs`, `darts` or `heart`, if the server has that class. Nothing removes it but its own script or the unloading of the level.
+With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rupees`, `bombs`, `darts` or `heart`, if the server has that class. Nothing removes it but its own script or the unloading of the level.
 
 ## Player start and respawn
 
@@ -86,17 +87,17 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `gra
 | `bushitemtypes` | not set | The items a destroyed bush may leave, separated by commas (greenrupee, bluerupee, bombs, heart ...), each at the chance of its spawnrate option. Empty: none. Not set: tiledroprate percent of bushes leave a random classic item. |
 | `deathitemtypes` | not set | The items a dying player may drop, separated by commas (greenrupee, bluerupee, redrupee, goldrupee, darts, bombs); what it cannot drop it keeps. Not set: all of them. |
 | `disableitemdropping` | `false` | Whether players are kept from dropping their own items onto the level. |
-| `dropitemsdead` | `true` | Whether a player who dies drops some of its gralats, arrows and bombs. |
-| `itemclassnpcs` | `true` | Whether a dropped item becomes an NPC of the class that is named like the item (gralats, bombs, darts, heart), when the server has such a class. Off: items lie in the level. |
+| `dropitemsdead` | `true` | Whether a player who dies drops some of its rupees, arrows and bombs. |
+| `itemclassnpcs` | `true` | Whether a dropped item becomes an NPC of the class that is named like the item (rupees, bombs, darts, heart), when the server has such a class. Off: items lie in the level. |
 | `itemdropevents` | `false` | Whether a dropped item calls the Control-NPC's onItemDrop(level, x, y, itemname) instead of lying in the level. |
-| `itemdropeventsonlyforgralats` | `false` | Whether itemdropevents applies to gralats only; other items lie in the level as without it. |
-| `maxdeathgralats` | `50` | The most gralats a dying player drops. |
-| `mindeathgralats` | `1` | The fewest gralats a dying player drops, when it has them. |
-| `spawnratebluerupee` | `2` | The chance in percent that a destroyed bush leaves a blue gralat, when bushitemtypes names bluerupee. |
+| `itemdropeventsonlyforrupees` | `false` | Whether itemdropevents applies to rupees only; other items lie in the level as without it. |
+| `maxdeathrupees` | `50` | The most rupees a dying player drops. |
+| `mindeathrupees` | `1` | The fewest rupees a dying player drops, when it has them. |
+| `spawnratebluerupee` | `2` | The chance in percent that a destroyed bush leaves a blue rupee, when bushitemtypes names bluerupee. |
 | `spawnratebombs` | `5` | The chance in percent that a destroyed bush leaves bombs, when bushitemtypes names bombs. |
 | `spawnratedarts` | `0` | The chance in percent that a destroyed bush leaves arrows, when bushitemtypes names darts. |
-| `spawnrategoldrupee` | `0` | The chance in percent that a destroyed bush leaves a gold gralat, when bushitemtypes names goldrupee. |
-| `spawnrategreenrupee` | `25` | The chance in percent that a destroyed bush leaves a green gralat, when bushitemtypes names greenrupee. |
+| `spawnrategoldrupee` | `0` | The chance in percent that a destroyed bush leaves a gold rupee, when bushitemtypes names goldrupee. |
+| `spawnrategreenrupee` | `25` | The chance in percent that a destroyed bush leaves a green rupee, when bushitemtypes names greenrupee. |
 | `spawnrateheart` | `5` | The chance in percent that a destroyed bush leaves a heart, when bushitemtypes names heart. |
 | `tiledroprate` | `50` | The chance, in percent, that a destroyed bush leaves an item. |
 | `vasesdrop` | `true` | Whether a vase a player breaks leaves a heart. |
@@ -156,10 +157,12 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `gra
 | Option | Default | What it does |
 | --- | --- | --- |
 | `allownetworkstaff` | `false` | Whether the network's super admins may log in with a Remote Control on this server, with every right. **(admin)** |
+| `disablescriptdebugger` | `false` | Whether the [script debugger](rc-commands.md#tools-of-an-editor) of the NPC-Control is off. Since GameServer 1.0.89. |
 | `disableshowadmins` | `false` | Whether the showadmins chat command is turned off. |
+| `disableteamediting` | `false` | Whether [editing together](rc-commands.md#tools-of-an-editor) is off. Since GameServer 1.0.89. |
 | `ignorewarpto` | `false` | Whether the server leaves the warpto chat command alone, as ordinary chat, so that a script can do its own. |
-| `jaillevels` | `police2.graal,police4.graal` | Jail levels, separated by commas: players in them cannot leave by unstick me and can send private messages to RCs only. |
-| `normaladminscanchangegralats` | `true` | Whether staff without the right to change staff accounts may change players' gralats. |
+| `jaillevels` | `police2.apx,police4.apx` | Jail levels, separated by commas: players in them cannot leave by unstick me and can send private messages to RCs only. |
+| `normaladminscanchangerupees` | `true` | Whether staff without the right to change staff accounts may change players' rupees. |
 | `onlystaff` | `false` | Whether only the accounts of staff may log in. **(admin)** |
 | `staff` | `(Manager),YOURACCOUNT` | The accounts that are staff, separated by commas: only they may log in with an RC, and their admin rights apply. Entries in brackets, as (Manager), only order the list. |
 | `staffguilds` | see the file | The guilds, separated by commas, whose players stand in the Staff part of the player list. |
@@ -181,7 +184,7 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `gra
 | `arrowcountserverside` | `false` | Whether the server keeps players' arrow counts itself: an arrow without one is refused, each arrow takes one, and a client cannot raise its count. |
 | `bombcountserverside` | `false` | Whether the server keeps players' bomb counts itself: a bomb without one is refused, each bomb takes one, and a client cannot raise its count. |
 | `clientflagsonly` | `false` | Whether a client's flag writes are accepted only for names that begin with `client.`. Off, any name is accepted except those with `this.`, `clientr.` or `serverr.`. Off is for old scripts that set flags without a prefix. |
-| `disablegralatlog` | `false` | Whether the gralat log is off; otherwise every pick-up of gralats is written to logs/gralatlog.txt. |
+| `disablerupeelog` | `false` | Whether the rupee log is off; otherwise every pick-up of rupees is written to logs/rupeelog.txt. |
 | `disconnectifnotmoved` | `false` | Whether a player who has not moved for maxnomovement seconds is disconnected. |
 | `lockplayerz` | `false` | Whether a client's changes of its player's height (player.z) are refused. |
 | `maxnomovement` | `1200` | The seconds without moving after which disconnectifnotmoved disconnects a player. |

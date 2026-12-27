@@ -88,6 +88,7 @@ These are raised on the NPC, weapon or level NPC concerned. The member side of e
 | `onMovementFinished()` | The NPC after a `move` ended. |
 | `onUpdateGani()` | An NPC after its animation data was updated (exact trigger not verified). |
 | `onClassLoaded()` | A class when it is loaded or changed by an RC. |
+| `onPlayerEntersArea(area)`, `onPlayerLeavesArea(area)`, `onZoneChanges(oldzone, newzone)` | The player's weapons and the NPCs of the level, on `.apx` levels and `.apm` maps, on both sides; see [Level scripting](level-scripting.md). |
 | `onReceiveText(type, option, lines...)` | A script that asked for a text (`requesttext`) when the answer comes, such as the [rights of an account](server-objects-player.md#rights-of-an-account). |
 | `onBodyChanges(new, old)`, `onHeadChanges(new, old)`, `onNickChanges(new, old)`, `onSwordChanges(new, old)` | A player object (`TServerPlayer`) when that property changes. |
 
