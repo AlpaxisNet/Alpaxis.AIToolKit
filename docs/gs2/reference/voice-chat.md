@@ -105,7 +105,7 @@ Recognizes the microphone on the player's computer; nothing is sent anywhere. It
 | `getvoicerecognitionstate()` | `off`, `nomodel` (no model for the language), `waiting` (on, but no script listens for phrases), `downloading`, `loading`, `ready` or `failed`. |
 | `setvoicerecognitionkeypressed(pressed)` | Holds or releases recognition's push-to-talk key from a script. |
 | `getvoicemodelsize()` | An integer: the megabytes the model of the login language (with the library, when that is not here yet) **still needs to download**. `0` when it is already here or the language has no model. |
-| `onVoiceWord(text, phrase)` | Called in the player's client weapons, and for `catchevent` on the universe, when a phrase is found: `text` the words heard, `phrase` the phrase of `setvoicewords` it matched, as given. |
+| `onVoiceWord(text, phrase)` | Called in the player's client weapons, in the NPCs around the player, and for `catchevent` on the universe, when a phrase is found: `text` the words heard, `phrase` the phrase of `setvoicewords` it matched, as given. |
 | `onVoiceModelProgress(language, received, size, file)` | Called the same way while the recognizer or the model downloads: the login language, the bytes received, the size (`0` while unknown) and the file; `received` equals `size` once it ended. |
 
 | Preference | Default | Meaning |

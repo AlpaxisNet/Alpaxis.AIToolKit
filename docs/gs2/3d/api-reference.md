@@ -1,12 +1,13 @@
 # 3D API reference
 
-Every name a client script can use on an Alpaxis 3D server, with the page that explains it.
+Every name a client script can use for the **objects of the engine**, with the page that explains it. The names of 3D maps (`find3d`, `addbox3d`, `part.move3d`...) are on [3D maps on one page](maps-in-short.md).
 
 ## Variables and global functions
 
 | Name | Kind | Page |
 | --- | --- | --- |
 | `isgame3d` | boolean | [Scenes and assets](scenes-and-assets.md#joining-a-3d-server) |
+| `enable3d()`, `disable3d()` | functions, client 7.043 | [Scenes and assets](scenes-and-assets.md#switching-to-the-3d-view) |
 | `ServerConnection`, `ServerConnection.camera` | object variables | [Objects and events](objects-and-events.md#the-object-tree), [Camera and input](camera-and-input.md#the-camera) |
 | `MissionGroup` | iterable object | [Objects and events](objects-and-events.md#the-object-tree) |
 | `GlobalActionMap` | object | [Camera and input](camera-and-input.md#actionmap) |

@@ -51,7 +51,7 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `serverstartconnect`, `serverstartparams` | text | read and write | Texts the program was started with for connecting to a server. |
 | `allowloginreconnect` | boolean | read and write | Lets the client log in again by itself after the connection broke. Writing it resets the reconnect state. |
 | `gameversion` | number | read only | Build of the client, for example `7.030`. The server reads it as `player.gameversion`. |
-| `isgame3d` | boolean | read only | The server is an Alpaxis 3D server. |
+| `isgame3d` | boolean | read only | The client shows the [3D view](../3d/scenes-and-assets.md#switching-to-the-3d-view): on a 3D server, or after `enable3d()`. |
 | `downloadfile`, `lastdownloadfile`, `downloadpos`, `downloadsize` | text, text, integer, integer | read only | See [download state](client-globals-files-sound-net.md#download-state). |
 | `minfilecachesize` | integer | read and write | Files below this size in bytes are kept in memory instead of on disk; `0` or less saves everything (default `0`). |
 | `scriptlogwritetoreadonly` | boolean | read and write | Allows writing to read-only script variables with a log line. |
@@ -106,6 +106,7 @@ These variables are the player's saved options. Read or assign them by their ful
 | `$pref::game::filescan` | boolean | Scan the whole Alpaxis folder for files at start (default off). |
 | `$pref::game::discordpresence` | boolean | Windows and Linux: the player's Discord profile shows the server and level they are in (default on; a change shows within 15 seconds). Readable everywhere; assignment works **only on the Login server**. |
 | `$pref::game::gamepads` | boolean | Whether [gamepads](gamepads.md) are read (default on), for a player who uses the controller in another game. Off, every pad counts as not connected. Readable everywhere; assignment works **only on the Login server**. |
+| `$pref::game::mousespeed` | integer | Since client 7.043. How fast the mouse turns the first person view in 3D maps, in percent, `10` to `500` (default `100`). |
 
 ### Audio
 
@@ -135,7 +136,14 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 
 | Name | Type | Meaning |
 | --- | --- | --- |
-| `$pref::video::fps` | integer | Frames drawn per second, `21` to `480`. `0` (the default) and anything up to `20` draw once per game tick. Saved with the player's settings. The game tick does not change, so scripts, timers and movement speed stay the same: your own player and the camera move smoothly between ticks; other players, NPCs, images and projectiles still move at the tick rate. |
+| `$pref::video::fps` | integer | Frames drawn per second, `21` to `480`, `60` by default (`0` before client 7.039). `0` and anything up to `20` draw once per game tick. Saved with the player's settings. The game tick does not change, so scripts, timers and movement speed stay the same: your own player and the camera move smoothly between ticks; other players, NPCs, images and projectiles still move at the tick rate. |
+| `$pref::video::shadowquality` | integer | Since client 7.039. Shadows of [lights](client-shaders.md#shadows-on-the-ground): `0` none, `100` (the default) in full. Lower values are faster and coarser; below `50` the simpler shadows of `shadow(place, i)` are off too. |
+| `$pref::video::maxlights` | integer | Since client 7.039. The most lights in view that reach the shaders, `4` to `36` (the default). Suns do not count. |
+| `$pref::video::antialias` | integer | Since client 7.043. Edges of 3D pictures: `0` not smoothed, `1` a fast filter over the picture, `2`, `4` (the default) or `8` samples a pixel. Where samples are not possible (browser, phones) the last three do the same as `1`. Shows at once. |
+| `$pref::video::refreshrate` | integer | Since client 7.043. Refresh rate of the monitor in full screen, in hertz; `0` (the default) leaves it to the system. Counts from the next change to full screen on. A rate that is not in `getrefreshrates()` is ignored. |
+| `$pref::video::sunshadows` | integer | Since client 7.043. Shadows of the sun in 3D maps: `0` none, `1` near the camera, `2` (the default) far ones too. |
+| `$pref::video::glow` | boolean | Since client 7.043. Whether bright places of 3D maps glow (default `true`). |
+| `$pref::video::creases` | boolean | Since client 7.043. Whether corners between things in 3D maps are darkened (default `true`); only computers draw it. |
 | `$pref::video::defaultguistyle` | text | Style of in-game windows. Assigning a different value raises `onDefaultStyleChanges(style)`. |
 | `$pref::video::externalguistyle` | text | Style of external windows. Raises `onExternalStyleChanges(style)`. |
 | `$pref::video::screenshotformat` | text | Format of manual screenshots. |

@@ -10,7 +10,7 @@ Shaders let client scripts decide how things are drawn, pixel by pixel. A shader
 
 - [Example](#example)
 - [Shader object](#shader-object): [new Shader](#new-shadername), [this values](#this-values), [log](#log), [pass](#pass), [order](#order), [image](#image)
-- [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [particle systems](#particle-systems), [scene passes](#scene-passes)
+- [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [particle systems](#particle-systems), [scene passes](#scene-passes), [parts of 3D maps](#parts-of-3d-maps)
 - [Writing a shader function](#writing-a-shader-function): [parameters](#parameters), [vectors](#vectors), [what a shader can use](#what-a-shader-can-use), [texel](#texel), [imagetexel](#imagetexel), [world position](#world-position), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [particle values](#particle-values)
 - [Light object](#light-object): [the shape of a light](#the-shape-of-a-light)
 - [Shadows on the ground](#shadows-on-the-ground): [which things throw a shadow](#which-things-throw-a-shadow), [castshadow](#castshadow), [a sun](#a-sun), [things painted in the tiles](#things-painted-in-the-tiles)
@@ -98,6 +98,47 @@ A picture of the server the function reads with [imagetexel](#imagetexel): a nor
 ### Scene passes
 
 `shader.pass = "world";` fills the whole view with the shader at that depth (see [pass](#pass)). The function decides each pixel. It can return a colour with an alpha to lay over what is there (darkness, fog, rain). Or it can read what is there with [scene](#scene) and return it changed (distortion, grading, blur) with an alpha of 1. In a pass, `color` is white and there is no picture.
+
+### Parts of 3D maps
+
+Client 7.043 or newer.
+
+On a part of a 3D map a shader gives the color of every point of its surface. In the map it is a [`shader` element](../formats/a3d-maps.md#shaders); a client script makes one like any other and puts it on a part:
+
+```gs2
+function onCreated() {
+  this.rim = new Shader("rim");
+  this.rim.power = 0.1;
+  this.rim.bend = "wobble";
+  find3d("ghost").shader = this.rim;
+}
+
+function rim(color, uv, screen) {
+  temp.edge = 1 - abs(dot(surfacenormal(), viewdir()));
+  return {color.rgb + {0.3, 0.6, 1} * pow(temp.edge, 3) * 2, 0.4 + temp.edge};
+}
+
+function wobble(place, normal) {
+  return place + normal * sin(place.z * 6 + timevar2 * 3) * this.power;
+}
+```
+
+- `color` is the finished surface with its light and shadows; with `shader.lit = false` it is the bare color.
+- The alpha of the result lets that much of the part through; a point with alpha 0 or less is left out, which makes holes.
+- `shader.bend` names a second function `(place, normal)` that gives a point of the part another place. A box has points at its corners only, so use a ball, a cylinder or a model with many points to bend. Shadows and collisions keep the old shape.
+- Places are in meters, as in the map.
+
+| Function | What it gives |
+|---|---|
+| `surfacepos()` | the place of the point, `{x, y, z}` |
+| `surfacenormal()` | the direction the surface looks, of length 1 |
+| `viewdir()` | the direction from the point to the camera, of length 1 |
+| `camerapos()`, `playerpos()` | the place of the camera and of the feet of the own character |
+| `barecolor()` | the color of the material without light, `{red, green, blue, alpha}` |
+| `texel(uv)`, `imagetexel(uv)` | the picture of the material, and the shader's own |
+| `noise(place)`, `fbm(place)` | with two or with three numbers |
+
+In `bend` there is no `barecolor`, `texel`, `imagetexel` or `random`. `scene`, `previous`, `bloom`, `worldpos`, `screenpos`, the light functions and the particle values do not exist on parts. A loop ends after 256 rounds.
 
 ## Writing a shader function
 
@@ -223,7 +264,7 @@ On a [particle system](particle-system.md#particle-values-in-a-shader), `particl
 
 ## Light object
 
-A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. When the NPC goes, or the variable gets another light, the old one is gone in the same frame. Up to 24 lights in view reach the shaders. When there are more, the 24 nearest to the middle of the view do (measured in their own radius), and the farthest of them fade out as the view moves away. Before client 7.037 it was the 24 made first, so that a script that made its lights again and again let them blink; set `x`, `intensity` and the other values of a light you have instead of making a new one.
+A `Light` is a point in the level that shaders can read; it draws nothing by itself. `new Light()` puts one in the scene until its `on` is set to false or the variable goes away. When the NPC goes, or the variable gets another light, the old one is gone in the same frame. Up to 36 lights in view reach the shaders (24 before client 7.039). When there are more, the 36 nearest to the middle of the view do (measured in their own radius), and the farthest of them fade out as the view moves away. Before client 7.037 it was the 24 made first, so that a script that made its lights again and again let them blink; set `x`, `intensity` and the other values of a light you have instead of making a new one.
 
 A light belongs to the level (or gmap) of the NPC that makes it or sets its `x` or `y`; for a weapon that is the level the player is in. It does not shine in any other level. A light with `follow` is in the level of what it follows.
 
@@ -313,7 +354,7 @@ The light still draws nothing by itself; a [lighting pass](#lighting-with-shadow
 
 The shadows of a lamp look as if the pass had drawn them when `darkness` fits the pass's ambient light: `1 / (1 + ambient)`, so 0.8 (the default in such a scene) for an ambient light of 0.25, 0.9 for a night of 0.1 and 0.5 for a day of 1.
 
-The client draws the shadows of up to 24 lights in view, twelve of which may reach each other. For any light beyond that, and in levels on a 3D server, `shadow(place, i)` gives the simpler shadows of the shader functions below.
+The client draws the shadows of up to 36 lights in view, twelve of which may reach each other. Players can lower that number with [`$pref::video::maxlights`](client-globals-variables.md#video-and-window) and the quality of the shadows with `$pref::video::shadowquality`, which can also turn them off. For any light beyond that, and in levels on a 3D server, `shadow(place, i)` gives the simpler shadows of the shader functions below.
 
 Before client 7.031 `shadow` and `lit` gave shadows for a light with `castshadows` off. A script whose own lighting pass draws the shadows now needs `castshadows = true` on its lights.
 

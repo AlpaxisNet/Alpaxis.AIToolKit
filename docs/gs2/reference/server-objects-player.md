@@ -70,6 +70,8 @@ The help lists `version`, `pause`, `movementlimit`, `adminworlds`; they are not 
 
 Move a player to another level or position with `setlevel2(level, x, y)` (below). Writing `x`/`y` only moves within the current level.
 
+In a 3D map these do not count: use `player.place3d()`, `player.warp3d(x, y, z, turn)` and the other functions of [players in 3D maps](../3d/map-players.md).
+
 ## Appearance
 
 | Member | Kind | Notes |

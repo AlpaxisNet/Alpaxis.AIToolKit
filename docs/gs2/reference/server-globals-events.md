@@ -36,6 +36,10 @@ These go to **every database NPC** (the Control-NPC among them) first, then to t
 
 `onPlayerLogin` and `onPlayerLogout` go to database NPCs, weapons, **and** the NPCs of loaded levels whose script (or joined classes) has the function. Older references mark them "not server side" or database NPCs only; the server does more than both. Their parameter is the player object, not an account and a community name as an older page of this documentation says.
 
+## Events of 3D maps
+
+`onPlayerJumps3d`, `onPlayerLands3d` and `onPlayerClicks3d` in the scripts of the map, and `onClick3d`, `onPrompt3d`, `onPlayerTouchs3d`, `onPlayerEnter3d`, `onPlayerLeave3d`, `onStand3d`, `onCollide3d`, `onWalkEnds3d` and `onAnimationEnds3d` on a part: see [3D maps on one page](../3d/maps-in-short.md#functions).
+
 ## Voice chat events
 
 See [voice chat](voice-chat.md).

@@ -1,20 +1,46 @@
 # Scenes and assets
 
-How an Alpaxis 3D server describes its world, and how a client joins it. Everything on this page is on the **server** side.
+How a client joins a 3D world, and how a `.json` scene describes one. New worlds are better made as [3D maps](maps-in-short.md).
 
 ## Joining a 3D server
 
 | Name | Kind | Meaning |
 | --- | --- | --- |
-| `isgame3d` | boolean, read only | Whether the client is on a 3D server. A server whose host starts with `"3 "` is joined as one. |
+| `isgame3d` | boolean, read only | Whether the client shows the 3D view: on a 3D server, or after `enable3d()`. A server whose host starts with `"3 "` is joined as a 3D server. |
 
 - The 3D connection is **UDP on the port after the 2D one** (the 2D game port + 1).
 - A new login of an account disconnects the account's earlier session.
 - A 3D client asks for the weapons its account owns by name, and receives their client scripts. The request is limited: a batch of script requests over 65,536 bytes is rejected, and so is one with more than 256 records.
 
+## Switching to the 3D view
+
+Any server can show 3D, not only a 3D server. Client 7.043 or newer. The connection is UDP on the port after the server's own, which has to be reachable.
+
+| Name | Kind | Meaning |
+| --- | --- | --- |
+| `enable3d()` | client function | Switches to the 3D view of the server the player is on; the player stays logged in. Gives `true` when the switch begins; the answer comes as an event. In a 3D view it began, it leaves and comes back, with `on3DDisabled("")` and `on3DEnabled()`. The map is the one the server chose for the player with `player.enable3d(scene)`, else the one of `g3dscene`; without either the player is back in 2D with `on3DDisabled("No 3D map is open for you here.")`. |
+| `disable3d()` | client function | Switches back to the 2D view. Gives `false` on a 3D server, which has no 2D view. |
+| `player.enable3d(scene)` | server function | Has a player's client switch to the 3D view of a scene, such as `"levels/arena.json"`; without a scene to the one of `g3dscene`. A player who is in the 3D view already goes to the other scene. Gives `false` for a scene that cannot be read, without a scene when `g3dscene` is empty, on a 3D server and with `disable3d=true`. |
+| `player.disable3d()` | server function | Has the player's client switch back. The player returns to the level and place they left. |
+
+The client weapons, the NPCs around the player and the script universe get `on3DEnabled()` and `on3DDisabled(reason)`; the reason is empty after `disable3d()`. The server option `disable3d` turns the 3D view off for everybody.
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  if (!enable3d()) player.chat = "3D is not possible here";
+}
+function on3DEnabled() {
+  player.chat = "Welcome to 3D";
+}
+function on3DDisabled(reason) {
+  if (reason != "") player.chat = reason;
+}
+```
+
 ## The server option `g3dscene`
 
-`g3dscene` in `config/serveroptions.txt` (group "content and files", administrative) names the scene manifest the server applies to **every new 3D connection**. Empty means no scene: the client joins with no preloaded world.
+`g3dscene` in `config/serveroptions.txt` (group "content and files", administrative) names the [3D map](../formats/a3d-maps.md) (`.a3d`) or the older scene manifest (`.json`) that the server applies to **every new 3D connection**. Empty means no scene: the client joins with no preloaded world.
 
 ```
 g3dscene = levels/g3d/kokiri/scene.json

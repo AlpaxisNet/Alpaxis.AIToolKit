@@ -15,6 +15,8 @@ What the server (NPC-Server) offers is in [server globals](server-globals.md); t
 | [Restrictions](client-restrictions.md) | what links, files and web requests of a script may not do since client 7.038 |
 | [Level scripting](level-scripting.md) | `.apx` levels: `findspot`, `findarea`, `findzone`, marks, `loadtiledef`; `.apa` animations: `anipoint`, `onAniEvent` |
 | [Voice chat](voice-chat.md) | microphone preferences, `setmicrokeypressed`, `getmicrogain`, `mutevoice`, voice recognition (`setvoicewords`, `onVoiceWord`); the server side (`player.voicerange`, `onStartedTalking`, options) |
+| [Mouse capture](mouse-capture.md) | `capturemouse`, `hidemouse`, `onMouseCaptureMove` (client 7.043) |
+| [3D maps](../3d/map-clientside.md) | `find3d`, `addbox3d`, `toscreen3d`, `look3d` and the others (client 7.043) |
 | [Events](client-globals-events.md) | universe events (`onPlayerLogin`...), object events (`onKeyPressed`, `onWasHit`...), named events, exact arguments |
 | [Client objects](client-objects.md) | NPC members (`showimg`, `move`, `setshape`), `TGaniObject`, `TServerPlayer`, `TPlayer`, `TServerLevel`, `TShowImg` |
 
@@ -175,6 +177,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::game::language` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::limitnicknames` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::loadbuddylistfromserver` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::game::mousespeed` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::nicknamelimit` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::nomassmessages` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::notoalls` | variable ($pref) | [globals-variables](client-globals-variables.md) |
@@ -183,12 +186,19 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::net::logpackets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::scripting::sockets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::scripting::strictsockets` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::antialias` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::creases` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::defaultguistyle` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::externalguistyle` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::fps` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::fullscreenmode` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::glow` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::maxlights` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::refreshrate` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::resolution` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::screenshotformat` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::shadowquality` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::video::sunshadows` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::useopengl` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::video::windowmode` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `actionplayer` | NPC property | [objects](client-objects.md) |
@@ -228,6 +238,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `cannotbepulled` | NPC function | [objects](client-objects.md) |
 | `cannotbepushed` | NPC function | [objects](client-objects.md) |
 | `canspin` | variable | [globals-variables](client-globals-variables.md) |
+| `capturemouse` | function | [mouse capture](mouse-capture.md) |
 | `carriesblackstone` | variable | [globals-variables](client-globals-variables.md) |
 | `carriesbush` | variable | [globals-variables](client-globals-variables.md) |
 | `carriesnpc` | variable | [globals-variables](client-globals-variables.md) |
@@ -257,6 +268,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `des_encrypt` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `destroy` | NPC function | [objects](client-objects.md) |
 | `detachplayer` | function | [globals-player-world](client-globals-player-world.md) |
+| `disable3d` | function | [3D view](../3d/scenes-and-assets.md#switching-to-the-3d-view) |
 | `disableapnoheal` | variable | [globals-variables](client-globals-variables.md) |
 | `disableapsaint` | variable | [globals-variables](client-globals-variables.md) |
 | `disabledefmovement` | function | [globals-player-world](client-globals-player-world.md) |
@@ -279,6 +291,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `drawunderplayer` | NPC function | [objects](client-objects.md) |
 | `echo` | function | [globals-player-world](client-globals-player-world.md) |
 | `emoticonchar` | variable | [globals-variables](client-globals-variables.md) |
+| `enable3d` | function | [3D view](../3d/scenes-and-assets.md#switching-to-the-3d-view) |
 | `enabledefmovement` | function | [globals-player-world](client-globals-player-world.md) |
 | `enablefeatures` | function | [globals-player-world](client-globals-player-world.md) |
 | `enableganimoviereposition` | variable | [globals-variables](client-globals-variables.md) |
@@ -363,6 +376,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `getplatform` | function | [globals-player-world](client-globals-player-world.md) |
 | `getplayerlisticons` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `getpremiumoption` | function | [globals-player-world](client-globals-player-world.md) |
+| `getrefreshrates` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `getresolutionlist` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `getscriptaccessfile` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `getservername` | function | [globals-player-world](client-globals-player-world.md) |
@@ -383,6 +397,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `hideimg` | NPC function | [objects](client-objects.md) |
 | `hideimgs` | NPC function | [objects](client-objects.md) |
 | `hidelocal` | NPC function | [objects](client-objects.md) |
+| `hidemouse` | function | [mouse capture](mouse-capture.md) |
 | `hideplayer` | function | [globals-player-world](client-globals-player-world.md) |
 | `hidesword` | function | [globals-player-world](client-globals-player-world.md) |
 | `hitnpc` | function | [globals-player-world](client-globals-player-world.md) |
@@ -412,6 +427,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `isimgpixeltransparent` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isimgrectangletransparent` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isleader` | variable | [globals-variables](client-globals-variables.md) |
+| `ismousecaptured` | function | [mouse capture](mouse-capture.md) |
 | `ismusicplaying` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isobject` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `isofflinemode` | function | [globals-player-world](client-globals-player-world.md) |
@@ -579,6 +595,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `regexreplace` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regexsplit` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regextest` | function | [strings](../basics/strings.md#regular-expressions) |
+| `releasemouse` | function | [mouse capture](mouse-capture.md) |
 | `removeescapesfromfilename` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `removetiledefs` | function | [globals-player-world](client-globals-player-world.md) |
 | `replaceani` | function | [globals-player-world](client-globals-player-world.md) |
@@ -680,6 +697,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `showimg` | NPC function | [objects](client-objects.md) |
 | `showimg2` | NPC function | [objects](client-objects.md) |
 | `showlocal` | NPC function | [objects](client-objects.md) |
+| `showmouse` | function | [mouse capture](mouse-capture.md) |
 | `showpoly` | NPC function | [objects](client-objects.md) |
 | `showpoly2` | NPC function | [objects](client-objects.md) |
 | `showstats` | function | [globals-player-world](client-globals-player-world.md) |

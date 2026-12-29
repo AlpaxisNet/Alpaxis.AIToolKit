@@ -235,7 +235,8 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `g3dscene` | empty | The 3D scene manifest given to new connections. See [scenes and assets](../3d/scenes-and-assets.md). **(admin)** |
+| `g3dscene` | empty | The [3D map](../formats/a3d-maps.md) (`.a3d`) or older [scene](../3d/scenes-and-assets.md) given to new 3D connections. **(admin)** |
+| `disable3d` | `false` | Turns off [the 3D view](../3d/scenes-and-assets.md#switching-to-the-3d-view): no client gets a 3D connection. |
 | `nofoldersconfig` | `false` | Whether `config/foldersconfig.txt` is ignored. The server then finds files anywhere below `levels/` and in the `sharefolder` folders. **(admin)** |
 | `personaluploadmaxsize` | `20000000` | The largest file a player may upload into its personal folder, in bytes (by default the client's own limit). |
 | `rcmaxuploadsize` | `150` | The largest file an RC may upload, in MB. **(admin)** |

@@ -12,8 +12,8 @@ Where a behaviour has not been confirmed, the page says so.
 | --- | --- |
 | [`docs/gs2/basics`](docs/gs2/basics) | The language, step by step: variables, functions, logic, strings, math, timers, input, HTTP requests, server side and client side, the Remote Control. |
 | [`docs/gs2/reference`](docs/gs2/reference) | The look-up pages: every server and client function, variable, event and object member with its exact parameters; what the compiler accepts and rejects; how the engine really behaves at runtime; GUI controls and profiles; shaders, lights, particle systems, HTML controls, gamepads and voice chat. |
-| [`docs/gs2/3d`](docs/gs2/3d) | Alpaxis 3D development: scenes and assets, the object tree, camera and input, world queries, sky and sun, editors, multiplayer. |
-| [`docs/gs2/formats`](docs/gs2/formats) | File formats: the Alpaxis formats `.apx`, `.apa`, `.apm`, `.apt` and `.apu`, and the older `.nw`, `.gmap` and `.gani`, with recipes to write them by hand or with a tool. |
+| [`docs/gs2/3d`](docs/gs2/3d) | Alpaxis 3D: `.a3d` maps with parts, players, land, physics and client effects; scenes, the object tree, camera, world queries, sky and sun, editors. |
+| [`docs/gs2/formats`](docs/gs2/formats) | File formats: the Alpaxis formats `.apx`, `.apa`, `.apm`, `.apt`, `.apu` and `.a3d`, and the older `.nw`, `.gmap` and `.gani`, with recipes to write them by hand or with a tool. |
 | [`tools`](tools) and [`docs/tools`](docs/tools/README.md) | Python tools and their manual: draw, check and build levels, gmaps, tilesets, ganis and particles. |
 | [`skills`](skills) | Skills for AI assistants, one for each kind of work. |
 | [`hooks`](hooks) | What makes Claude Code use the skills in Alpaxis projects, and only there. |
@@ -60,7 +60,7 @@ The kit is only for GS2 and Alpaxis content. A project is Alpaxis when it has an
 | The project has | What the assistant does |
 | --- | --- |
 | `alpaxiskit.json` | Uses the skills for all GS2 and Alpaxis work |
-| No such file, but a script with `//#CLIENTSIDE`, `.gs2`, `.gmap`, `.gani`, `.apx`, `.apm`, `.apa` or other level files, or rules that name Alpaxis or GS2 | Asks you once if it is an Alpaxis project. On a yes it writes the file by itself |
+| No such file, but a script with `//#CLIENTSIDE`, `.gs2`, `.gmap`, `.gani`, `.apx`, `.apm`, `.apa`, `.a3d` or other level files, or rules that name Alpaxis or GS2 | Asks you once if it is an Alpaxis project. On a yes it writes the file by itself |
 | `alpaxiskit.json` with `"alpaxis": false` | Leaves the kit alone and does not ask |
 | None of these | Leaves the kit alone, unless you name Alpaxis or GS2 |
 

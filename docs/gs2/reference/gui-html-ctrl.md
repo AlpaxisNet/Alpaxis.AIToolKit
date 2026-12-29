@@ -284,15 +284,15 @@ A page with placeholders is filled from template variables each time one is set:
 | `data-each="path"` | the element once for every entry of the array, none for anything else |
 | `data-if="path"`, `data-if="!path"` | the element only when the value is set, or is not set |
 
-A path is a variable's name, then member names or array indexes, each after a dot: `tip.name`, `items.0.icon`. `length` is the count of an array or the length of a text. Inside `data-each`, a path starting with a dot is in the entry (`.name`, `.stats.0.value`, `.` for the entry itself) and `index` is the entry's number from 0. A value is not set when it is missing, empty, `0`, `false` or an empty array. An object or array used as text is empty.
+A path is a variable's name, then member names or array indexes, each after a dot: `tip.title`, `items.0.icon`. `length` is the count of an array or the length of a text. Inside `data-each`, a path starting with a dot is in the entry (`.title`, `.stats.0.value`, `.` for the entry itself) and `index` is the entry's number from 0. A value is not set when it is missing, empty, `0`, `false` or an empty array. An object or array used as text is empty.
 
 Every element made by `data-each` gets `data-list` (the path) and `data-index` (the entry's number) attributes, which CSS can select and which [onHtmlItemClick](#onhtmlitemclicklist-index-x-y) and [onHtmlItemOver](#onhtmlitemoverlist-index-x-y) report.
 
 Filling the page again keeps the transitions, animations and hover state of every element that stays in its place, so a `setvar` does not restart them. `settext`, `sethtml` and the other id functions change the filled page; the next fill replaces their changes.
 
 ```
-<div class="slot {{.rarity}}" data-each="items" id="slot{{index}}">{{.name}}<span data-if=".qty">{{.qty}}</span></div>
-<div class="tip" data-if="tip" style="left: {{tipx}}px;">{{tip.name}}</div>
+<div class="slot {{.rarity}}" data-each="items" id="slot{{index}}">{{.title}}<span data-if=".qty">{{.qty}}</span></div>
+<div class="tip" data-if="tip" style="left: {{tipx}}px;">{{tip.title}}</div>
 ```
 
 ```
