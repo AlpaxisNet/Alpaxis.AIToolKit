@@ -90,7 +90,7 @@ These are raised on the NPC, weapon or level NPC concerned. The member side of e
 | `onActionProjectile(x, y, params...)` | The Control-NPC, where a projectile lands: the position first, then the same parameters. |
 | `onNpcWarped()` | The NPC after it was moved to another level. |
 | `onMovementFinished()` | The NPC after a `move` ended. |
-| `onUpdateGani()` | An NPC after its animation data was updated (exact trigger not verified). |
+| `onUpdateAni()` | A dropped item made from a class (rupees, bombs, darts, hearts and the other item classes), right after `onCreated`, and again each time another drop is added to the same pile. Other NPCs never get it. GameServer 1.0.170 or newer. |
 | `onClassLoaded()` | A class when it is loaded or changed by an RC. |
 | `onPlayerEntersArea(area)`, `onPlayerLeavesArea(area)`, `onZoneChanges(oldzone, newzone)` | The player's weapons and the NPCs of the level, on `.apx` levels and `.apm` maps, on both sides; see [Level scripting](level-scripting.md). |
 | `onReceiveText(type, option, lines...)` | A script that asked for a text (`requesttext`) when the answer comes, such as the [rights of an account](server-objects-player.md#rights-of-an-account). |

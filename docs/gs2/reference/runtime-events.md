@@ -66,7 +66,7 @@ Rules around creation:
 | `onPlayerHurt`, `onPlayerDies`, `onPlayerLaysItem`, `onCompusdied` | none | level NPCs | `player` is set |
 | `onWasHit`, `onExploded`, `onWasShot` | **none** | the NPC | |
 | `onWasPelt` | carry object type | the NPC | |
-| `onWasThrown`, `onMovementFinished`, `onNpcWarped`, `onUpdateGani` | | the NPC | |
+| `onWasThrown`, `onMovementFinished`, `onNpcWarped`, `onUpdateAni` | | the NPC | |
 | `onActionProjectile` | `params...` of `setshootparams` | the NPC that is hit | the Control-NPC gets `x, y, params...` where the projectile lands |
 | `onActionServerSide` | `params...` | a weapon, a database NPC or a level NPC | from `triggerserver("gui", weapon, ...)` (any weapon on the server, owned or not, unless option `triggerownedweapons`) or `triggerserver("npc", name, ...)`; a level NPC gets the action first |
 | `onAction<name>` | `(player, params joined by commas)` for registered triggers | an NPC | from `triggeraction`; the action's shape must cover the position. `level.triggeraction` runs without a player |

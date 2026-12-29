@@ -17011,8 +17011,8 @@
     "scope": "serverside",
     "type": ""
   },
-  "onGaniStepChanged": {
-    "name": "onGaniStepChanged",
+  "onAniStepChanged": {
+    "name": "onAniStepChanged",
     "params": [],
     "returns": "void",
     "description": "Called when the animation step changes",

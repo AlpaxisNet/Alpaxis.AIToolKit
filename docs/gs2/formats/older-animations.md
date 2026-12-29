@@ -611,7 +611,7 @@ The script's events are the object events of the client script engine (`playeren
 script's NPC (verified for the call path). Which of these events a given host raises is described in the player and NPC docs; the
 list above is the engine's table, not a promise that every one fires for every host.
 
-- There is **no "animation ended" event** and no per-frame event for animations (the names `onGaniStepChanged` and the like are internal,
+- There is **no "animation ended" event** and no per-frame event for animations (the names `onAniStepChanged` and the like are internal,
   not script events; [Events reference](../reference/events-reference.md) lists `onAnimationEnd` only for GUI controls).
   Use `SETBACKTO` for chaining, and a script `timeout` for timed work inside an animation.
 - Timers: GS1 `timeout = 0.05;` and `if (timeout) {...}`; GS2 `setTimer(seconds)` and `onTimeout()`

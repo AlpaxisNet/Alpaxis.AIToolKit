@@ -307,7 +307,7 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `onServerListerConnect` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
 | `onSwordChanges` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onTimeout` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
-| `onUpdateGani` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
+| `onUpdateAni` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onWasHit` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onWasPelt` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onWasShot` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
