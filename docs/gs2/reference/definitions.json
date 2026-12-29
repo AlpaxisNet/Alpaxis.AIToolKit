@@ -15618,10 +15618,10 @@
   },
   "onSendWantGaniScript": {
     "name": "onSendWantGaniScript",
-    "params": ["client", "scriptname", "version"],
+    "params": ["name", "time"],
     "returns": "void",
-    "scope": "serverside",
-    "description": "Event triggered when sending want animation script to client",
+    "scope": "clientside",
+    "description": "Raised when the client asks the server for the script of an animation: its name and the time of the client's copy, 0 for none",
     "example": "",
     "type": ""
   },
@@ -17002,22 +17002,6 @@
     "scope": "clientside",
     "description": "onCloseQuery() - Event triggered when the user clicks the close button on a GuiWindowCtrl where the 'closequery' property is set to true.\nThis allows the script to intercept the close action.",
     "example": "function onCreated() {\n    new GuiWindowCtrl(\"MyMainWindow\") {\n        profile = GuiBlueWindowProfile;\n        extent = \"300 150\";\n        text = \"Main Window\";\n        visible = true;\n        closequery = true; // onCloseQuery is called if this is true\n   };\n}\n\n// When the user clicks the 'X' on MyMainWindow...\nfunction MyMainWindow.onCloseQuery() {\n  // Custom close logic here\n}"
-  },
-  "onGaniAttributeChanged": {
-    "name": "onGaniAttributeChanged",
-    "params": ["int"],
-    "returns": "void",
-    "description": "Called when an animation attribute changes",
-    "scope": "serverside",
-    "type": ""
-  },
-  "onAniStepChanged": {
-    "name": "onAniStepChanged",
-    "params": [],
-    "returns": "void",
-    "description": "Called when the animation step changes",
-    "scope": "serverside",
-    "type": ""
   },
   "onInputEvent": {
     "name": "onInputEvent",
