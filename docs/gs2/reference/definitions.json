@@ -18069,6 +18069,42 @@
     "description": "level.findzone(name) - The zone of the .apm map (name, music, light, weather), or null.",
     "example": "level.findzone(\"Dark Forest\").weather = \"fog\";"
   },
+  "findmarkers": {
+    "name": "findmarkers",
+    "type": "function",
+    "params": [
+      "type"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "level.findmarkers(type) - Array of the level's markers of that type (type, name, x, y, width, height, layer, data and their own values), in the order of the file; without a type all of them. Only .apx levels, GameServer 1.0.171 or newer.",
+    "example": "temp.spawns = level.findmarkers(\"monster_spawn\");"
+  },
+  "findmarkersat": {
+    "name": "findmarkersat",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "type"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "level.findmarkersat(x, y, type) - Array of the markers at a position: rectangles that hold it and points in the same tile. The type can be left out. Only .apx levels, GameServer 1.0.171 or newer.",
+    "example": "temp.found = level.findmarkersat(x, y, \"nobugspawn\");"
+  },
+  "findlevelmarkers": {
+    "name": "findlevelmarkers",
+    "type": "function",
+    "params": [
+      "file",
+      "type"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "The markers of an .apx level or .apm map by its file name, without loading it, or null without such a file. The type can be left out. Reads the file at every call. GameServer 1.0.171 or newer.",
+    "example": "temp.sockets = findlevelmarkers(\"room.apx\", \"socket\");"
+  },
   "findtilelayer": {
     "name": "findtilelayer",
     "type": "function",

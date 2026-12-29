@@ -31,7 +31,7 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | Players, NPCs, levels as objects | `docs/gs2/reference/server-objects.md` |
 | Client functions, input, screen | `docs/gs2/reference/client-globals.md` |
 | Windows and controls | `docs/gs2/reference/gui-controls.md`, `gui-profiles.md`, `gui-html-ctrl.md` |
-| `.apx` levels in scripts: spots, areas, zones, marks, music, light, weather | `docs/gs2/reference/level-scripting.md` |
+| `.apx` levels in scripts: spots, areas, markers, zones, marks, music, light, weather | `docs/gs2/reference/level-scripting.md` |
 | What a client script may not do: links, files, web requests | `docs/gs2/reference/client-restrictions.md` |
 | Texts in several languages, `.po` files | `docs/gs2/reference/translations.md` |
 | Lights, shadows on the ground, pixel shaders | `docs/gs2/reference/client-shaders.md` |

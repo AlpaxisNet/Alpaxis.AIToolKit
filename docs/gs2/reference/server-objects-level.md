@@ -71,6 +71,7 @@ All numeric arguments pass the usual conversion; a wrong argument count or a non
 | `findareanpcs(x, y, w, h)` | array | **visible** NPCs in the rectangle, without the NPC whose script asks (older servers included it). A character NPC (image `#c#`) counts as 2x2 tiles at (+0.5, +1); other NPCs use their `width`/`height`; an NPC whose width and height are both 0 or less is tested as a point; overlap is strict. On a gmap: ordered by id, `scriptdone` NPCs excluded |
 | `getareanpcs(x, y, w, h)` | array of numbers | the **indices** in `level.npcs` of the same NPCs |
 | `findnearestplayers(x, y)` | array | players, nearest first |
+| `findmarkers(type)`, `findmarkersat(x, y, type)` | array | the [markers](level-scripting.md#markers-of-a-level) of an `.apx` level, all or at a position; `type` can be left out. GameServer 1.0.171 or newer |
 | `getmappartfile(x, y)` | text | the file of a gmap part |
 
 ## Changing the level

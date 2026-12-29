@@ -107,7 +107,7 @@ Read the relevant documentation before changing GS2. Keep generic language and e
     - [Client events](docs/gs2/reference/client-globals-events.md)
     - [Client objects](docs/gs2/reference/client-objects.md)
     - [What client scripts may not do](docs/gs2/reference/client-restrictions.md)
-  - [Level scripting: spots, areas, zones, marks, settings (client and server)](docs/gs2/reference/level-scripting.md)
+  - [Level scripting: spots, areas, markers, zones, marks, settings (client and server)](docs/gs2/reference/level-scripting.md)
   - [Translations: a game in several languages](docs/gs2/reference/translations.md)
   - [Voice chat and voice recognition (client and server)](docs/gs2/reference/voice-chat.md)
   - Alpaxis client additions:
