@@ -43,11 +43,12 @@ Scenes and engine objects:
 | Needs | What |
 | --- | --- |
 | Client 7.043 | All of 3D maps, [mouse capture](../reference/mouse-capture.md), the 3D [preferences](../reference/client-globals-variables.md#video-and-window) |
+| GameServer 1.0.143 or older | `trail`, `trailcolor`; the exact first version is not known |
 | GameServer 1.0.160 | `part.steerx`, `part.steery` |
 | GameServer 1.0.165 | `part.lookat3d`, `part.clone3d` |
 | GameServer 1.0.166 | The course (`"in"`, `"out"`, `"smooth"`, `"bounce"`, `"spring"`) of `move3d`, `turn3d` and `lookat3d` |
-| GameServer 1.0.167 | Crouching, decals and `adddecal3d` |
-| GameServer 1.0.168 | Flying, `onPlayerJumps3d`, `onPlayerLands3d` |
+| GameServer 1.0.167 | Crouching, decals and `adddecal3d`; the weather: `rain`, `snow`, `wind`, `windturn`, `lightning` |
+| GameServer 1.0.168 | Flying, `onPlayerJumps3d`, `onPlayerLands3d`; `lightcone`, `lightshadows`, `shadows=yes` on spot lights; `saturation`, `contrast`, `brightness`, `tint`, `fov` and `sky` in `look3d` |
 
 GameServer 1.0.168 has everything on the pages about 3D maps. **A server can run an older one**: ask which version it has before you use the names above. In client scripts, check `if (gameversion > 7.0425)` before you use a name of 7.043; comparing with `== 7.043` or `>= 7.043` can fail, because the number is not exact.
 
