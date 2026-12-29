@@ -8,6 +8,7 @@ The text format for levels: tiles in any number of layers, links, signs, chests,
 - [Named areas](#named-areas)
 - [Names and classes of NPCs](#names-and-classes-of-npcs)
 - [Notes](#notes)
+- [Markers](#markers)
 - [Tiles](#tiles)
 - [Turned tiles](#turned-tiles)
 - [Tilesets](#tilesets)
@@ -77,6 +78,7 @@ A level is 64 by 64 tiles unless [`size`](#size) says otherwise. Positions are i
 | `npc`, `npc <name>` | `x`, `y` with a fraction, `image`, `class`, `layer`; the block is the script, [below](#names-and-classes-of-npcs) | no name, no image, no class, `layer=0` |
 | `heights:` | nine rows of nine heights, divided by blanks | flat |
 | `note <text>` | `x`, `y`, `layer`: a [note](#notes) for the people who build the level | `layer=0` |
+| `marker <type> [name]` | `x`, `y`, `width`, `height`, `layer` and values of your own: a [marker](#markers) for the scripts of the server | `layer=0`; a point without `width` and `height` |
 
 `newx` and `newy` may also be `playerx+3` or `playery-2`: the player's position and that many tiles more or less.
 
@@ -192,6 +194,23 @@ note "Mara: the bridge is not finished" x=12 y=5
 ```
 
 A note is only for the level editor. The server skips it, never sends it to a player, and writes it back when it saves the level.
+
+## Markers
+
+From GameServer 1.0.171. A marker is a place or a rectangle with a type and data of your own, for the scripts of the server: where monsters appear, where rooms join, where something may not be.
+
+```
+marker monster_spawn x=12 y=8 monsters="bat,slime" max=3
+marker socket north x=30 y=0 width=4 height=1 side=up
+```
+
+- The first word is the type; many markers can share one. The second is a name, which can be left out and need not be unique. Both have letters, digits, `_` and `-`.
+- `x` and `y` are in tiles and may have a fraction. Without `width` and `height` the marker is a point, with them a rectangle of whole tiles, at least 1.
+- Every other `key=value` is yours. Keys have letters, digits and `_`, and keep their case. A text with spaces stands in quotes, a line break in it is `\n`.
+- Players are never told of markers: clients get nothing of them, not even when they ask for the level's file.
+- `savelevel` keeps them. A level saved as `.nw` loses them, which the server logs.
+
+Scripts find them with [`level.findmarkers`](../reference/level-scripting.md#markers-of-a-level).
 
 ## Tiles
 

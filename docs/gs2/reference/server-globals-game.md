@@ -81,6 +81,7 @@ These forward to the `level` member. Parameters are those of the member, see [se
 | Signature | Returns | Behaviour |
 | --- | --- | --- |
 | `findlevel(name)` | level or null | A loaded level by name. Given a level object, it finds that level again (a gmap's players see the gmap as their level). |
+| `findlevelmarkers(file, type)` | array or null | The [markers](level-scripting.md#markers-of-a-level) of an `.apx` level or `.apm` map by file name, without loading it. `type` can be left out. GameServer 1.0.171 or newer. |
 | `findnpc(name)` | NPC or null | A database NPC by name. A number is read as the text it spells. For an NPC by number use `findnpcbyid`. |
 | `findnpcbyid(id)` | NPC or null | A database NPC by numeric id. |
 | `findplayer(account)` | player or null | A **client** by account name, ignoring case. A number is read as text. RC clients are not found. |

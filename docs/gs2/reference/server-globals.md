@@ -132,6 +132,7 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `findfiles` | function | [Questions about files](server-globals-time-files.md#questions-about-files) |
 | `findimg` | function | [NPC image display commands](server-globals-game.md#npc-image-display-commands) |
 | `findlevel` | function | [Finders and lists](server-globals-game.md#finders-and-lists) |
+| `findlevelmarkers` | function | [Finders and lists](server-globals-game.md#finders-and-lists) |
 | `findnearestplayer` | function | [Finders and lists](server-globals-game.md#finders-and-lists) |
 | `findnearestplayers` | function | [Finders and lists](server-globals-game.md#finders-and-lists) |
 | `findnpc` | function | [Finders and lists](server-globals-game.md#finders-and-lists) |

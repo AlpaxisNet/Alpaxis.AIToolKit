@@ -1,4 +1,4 @@
-# Level scripting: spots, areas, zones, marks, settings
+# Level scripting: spots, areas, markers, zones, marks, settings
 
 What server and client scripts can do with [`.apx` levels](../formats/apx-levels.md), [`.apm` maps](../formats/apm-maps.md), [`.apt` tilesets](../formats/apt-tilesets.md) and [`.apa` animations](../formats/apa-animations.md).
 
@@ -7,6 +7,7 @@ What server and client scripts can do with [`.apx` levels](../formats/apx-levels
 - [Zones of a map](#zones-of-a-map)
 - [Marks on the map screen](#marks-on-the-map-screen)
 - [Areas of a level](#areas-of-a-level)
+- [Markers of a level](#markers-of-a-level)
 - [Named NPCs](#named-npcs)
 - [Tileset files](#tileset-files)
 - [Tile layers](#tile-layers)
@@ -156,6 +157,33 @@ function onCloseShop() {
 
 function onPlayerLeavesArea(area) {
   if (area.name == "shop" && !area.active) player.chat = "The shop is closed.";
+}
+```
+
+## Markers of a level
+
+Server side only, from GameServer 1.0.171. The [markers](../formats/apx-levels.md#markers) of `.apx` levels. Clients get nothing of them, so there are no client functions: send a player what they may know.
+
+| Name | Gives |
+| --- | --- |
+| `level.findmarkers(type)` | an array of the level's markers of that type, in the order of the file; without a type all of them; empty without any |
+| `level.findmarkersat(x, y, type)` | the markers at a position: rectangles that hold it and points in the same tile. `type` can be left out |
+| `findlevelmarkers(file, type)` | the markers of an `.apx` level or `.apm` map by its file name, without loading it. `type` can be left out. `null` without such a file |
+
+A marker has `type`, `name`, `x`, `y`, `width`, `height` (both 0 for a point), `layer` and your own values as members, which are texts. `marker.data` holds your values alone, so one named like another member is found there: `marker.data.data`.
+
+- Types are found in any case of their letters.
+- On a map, `x` and `y` are in the tiles of the map. `findmarkers` of a map looks in the levels that are loaded, `findlevelmarkers` of an `.apm` in all of its levels. `findmarkersat` in a level of a map also finds the markers of the map's other loaded levels.
+- `findlevelmarkers` reads the file at every call. Keep its answer when you need it often.
+- Every call makes new objects. Changing one changes neither the level nor its file.
+
+```gs2
+function onSpawnMonsters() {
+  for (temp.m: level.findmarkers("monster_spawn")) {
+    if (level.findmarkersat(temp.m.x, temp.m.y, "nobugspawn").size() > 0) continue;
+    temp.kinds = temp.m.monsters.tokenize(",");
+    for (temp.i = 0; temp.i < temp.m.max; temp.i++) putnpc2(temp.m.x, temp.m.y, "join(\"" @ temp.kinds[int(random(0, temp.kinds.size()))] @ "\");");
+  }
 }
 ```
 
