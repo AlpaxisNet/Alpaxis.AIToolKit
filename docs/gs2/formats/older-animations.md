@@ -1,6 +1,8 @@
-# GANI animation files (`.gani`)
+# Older animation files (`.gani`)
 
-Exact specification of the GANI animation file format and of how scripts use ganis, as the Alpaxis client and the Alpaxis game
+New animations are made as [`.apa`](apa-animations.md). This page is for reading and converting files that are still in the older format.
+
+Exact specification of the older animation file format and of how scripts use animations, as the Alpaxis client and the Alpaxis game
 server read them. Part of the asset formats set ([Level and gmap formats](README.md) is the overview of that set). The script side
 (`setani`, `setcharani`, `showani`, `attr`, `shoot`) is described next to the objects that own those members, in
 [Functions reference](../reference/functions-reference.md), [Server objects: player](../reference/server-objects-player.md),
@@ -17,7 +19,7 @@ How to read this page:
 
 ## Contents
 
-1. [What a gani is](#1-what-a-gani-is)
+1. [What an animation is](#1-what-an-animation-is)
 2. [Lexical rules](#2-lexical-rules)
 3. [File layout and the reader's states](#3-file-layout-and-the-readers-states)
 4. [Keyword reference](#4-keyword-reference)
@@ -26,23 +28,23 @@ How to read this page:
 7. [Sprites, images and the standard sprite numbers](#7-sprites-images-and-the-standard-sprite-numbers)
 8. [Parameters and attributes](#8-parameters-and-attributes)
 9. [Playback rules](#9-playback-rules)
-10. [Gani scripts](#10-gani-scripts)
+10. [Animation scripts](#10-animation-scripts)
 11. [The server side](#11-the-server-side)
 12. [Movies (`MOVIE` blocks)](#12-movies-movie-blocks)
-13. [Using ganis from scripts](#13-using-ganis-from-scripts)
+13. [Using animations from scripts](#13-using-animations-from-scripts)
 14. [Complete examples](#14-complete-examples)
 15. [Recipe: a new character animation](#15-recipe-a-new-character-animation)
 16. [Traps](#16-traps)
 17. [Unverified](#17-unverified)
 
-## 1. What a gani is
+## 1. What an animation is
 
-A gani is a plain text file named `<name>.gani` that describes one animation: a list of **sprites** (rectangles cut from image
+An animation is a plain text file named `<name>.gani` that describes one animation: a list of **sprites** (rectangles cut from image
 files), and a list of **frames** (steps), each placing sprites for each of the four directions, with a delay and optional sounds.
 Optionally it carries a **script** (code that runs on the client while the animation plays) and a few flags (`LOOP`,
 `CONTINUOUS`, `SINGLEDIRECTION`, `SETBACKTO`).
 
-- A gani is not a picture. The pictures are separate image files that the `SPRITE` lines name.
+- An animation is not a picture. The pictures are separate image files that the `SPRITE` lines name.
 - The same file is used for a player's walk cycle (`walk.gani`), an NPC's idle (`idle.gani`), an effect shown with `showani`, a
   projectile (`shoot(..., "arrow", ...)`), or an item attached to a character through an attribute.
 - The animation's **name** is the file name without `.gani`. The client trims it and makes it lower case before it looks the file up
@@ -50,9 +52,8 @@ Optionally it carries a **script** (code that runs on the client while the anima
 - Encoding: the client reads the bytes as they are; the server decodes the file as UTF-8 (with byte-order-mark detection) to get the
   script text. Keep the file ASCII or UTF-8; the only place this matters is a non-ASCII character inside a `SCRIPT` block or in a
   description.
-- Where the file lives: any folder the server's `config/foldersconfig.txt` lists for `file` entries. The default server lists
-  `file ganis/*.gani` and `file *.gani`, so `levels/ganis/<name>.gani` works there; the Alpaxis login server keeps its ganis in
-  `levels/ganis/` too. The server finds a gani **by file name only** (a folder in the requested name is dropped).
+- Where the file lives: any folder the server's `config/foldersconfig.txt` lists for `file` entries. The default server only lists `.apa`;
+  with a line `file anis/*.gani` it also finds `levels/anis/<name>.gani`. The server finds an animation **by file name only** (a folder in the requested name is dropped).
   A file in a folder that `foldersconfig.txt` does not allow is not served.
 
 ## 2. Lexical rules
@@ -68,7 +69,7 @@ The client's reader scans the bytes of the text. Everything below was checked ag
 - Use **blanks (the space character) only**. The scanner accepts a tab after a keyword when it decides which line it is, but the
   readers that split the line afterwards look for a **space** after the keyword (verified): with
   a tab, `SPRITE`, `PLAYSOUND`, the effect lines and `ATTACHSPRITE` read shifted words, and `SETBACKTO\tidle` / `WAIT\t2` read no
-  text at all. Treat tabs as forbidden everywhere in a gani.
+  text at all. Treat tabs as forbidden everywhere in an animation.
 - Within a line, words are separated by one or more blanks; for the keywords that read words (see 2.3) a **comma** also separates words.
 
 ### 2.2 Which lines are recognised (and how a line ends)
@@ -193,7 +194,7 @@ Defines sprite `<number>`: a rectangle of an image.
 
 - Fewer than 6 words after `SPRITE`: the line does nothing (no error).
 - The rectangle is not checked against the image. A rectangle outside the image draws nothing or garbage (unverified which).
-- Sprite numbers are scoped to the file: another gani has its own sprites.
+- Sprite numbers are scoped to the file: another animation has its own sprites.
 
 ### 4.3 `ATTACHSPRITE` and `ATTACHSPRITE2`
 
@@ -226,7 +227,7 @@ does nothing. Attachments also count in the animation's bounding box.
 | `EFFECTMODE <sprite> <mode>` | drawing (blend) mode number; 0 and 1 are normal; a mode above 1 counts as a colour effect. The object-level modes are `0` add, `1` transparent, `2` subtract, `3` day/night (see the `mode` member of objects); that these numbers mean the same for a sprite is **unverified** |
 
 All of these apply to **every frame** that uses the sprite (they belong to the sprite, not to a placement). They need the sprite to
-exist already. To animate a rotation or a colour over time use a **gani script** (section 10) or several sprites.
+exist already. To animate a rotation or a colour over time use a **animation script** (section 10) or several sprites.
 
 ### 4.5 Flags
 
@@ -237,11 +238,11 @@ exist already. To animate a rotation or a colour over time use a **gani script**
 | `SINGLEDIRECTION` | every frame has **one** direction line instead of four, and that line is used for every direction. Must precede `ANI`. |
 | `SETBACKTO <name>` | when a non-looping animation ends, play animation `<name>` (no parameters). `<name>` is written without `.gani`. A bare `SETBACKTO` clears it. The rest of the line, trimmed, is the name (it cannot hold a comment) |
 | `FRAMES <n>` | the length of a **movie** in ticks (default 100). Has no effect on an `ANI` animation |
-| `LAYER <n>` | draw layer offset used when this gani is played as a **child** of another object (an attribute or parameter animation): the stored offset is `n-1` for `n` below 3, `8` for `3`, `n+6` from 4. A child's final layer is its parent's plus this, capped at 8 if the parent is at 8 or below. Its effect on a gani played directly by a player or NPC is **unverified** |
+| `LAYER <n>` | draw layer offset used when this animation is played as a **child** of another object (an attribute or parameter animation): the stored offset is `n-1` for `n` below 3, `8` for `3`, `n+6` from 4. A child's final layer is its parent's plus this, capped at 8 if the parent is at 8 or below. Its effect on an animation played directly by a player or NPC is **unverified** |
 | `ANTIALIAS` | draw this animation with smooth (filtered) textures |
-| `ROTATEPROJECTILE` | when the gani is used as a `shoot` projectile, its angle is set to the shot's angle (the sprites then rotate in flight) |
+| `ROTATEPROJECTILE` | when the animation is used as a `shoot` projectile, its angle is set to the shot's angle (the sprites then rotate in flight) |
 
-`LOOP` and `SETBACKTO` together: a looping animation never ends, so `SETBACKTO` never fires. A non-looping gani without
+`LOOP` and `SETBACKTO` together: a looping animation never ends, so `SETBACKTO` never fires. A non-looping animation without
 `SETBACKTO` stays on its **last frame** forever.
 
 ### 4.6 `DEFAULT*` lines
@@ -255,7 +256,7 @@ DEFAULTATTR1 hat0.png          (DEFAULTATTR1 .. DEFAULTATTR30 in files made by t
 DEFAULTPARAM1 sword1.png       (DEFAULTPARAM1 .. DEFAULTPARAM8)
 ```
 
-These name the pictures the gani editor shows while you work on the animation (the default look and the default parameter values).
+These name the pictures the animation editor shows while you work on the animation (the default look and the default parameter values).
 At run time:
 
 - The **client ignores them** (verified: they are unknown lines to the scanner). A running animation never takes its head, body,
@@ -263,7 +264,7 @@ At run time:
   `setani` parameters).
 - The **server's animation parser** stores `DEFAULTPARAM1`..`DEFAULTPARAM8` but nothing reads them.
 - The server's **asset scanner** (the RC's `/findmissing`) reads `DEFAULTHEAD`, `DEFAULTBODY`, `DEFAULTSWORD`, `DEFAULTSHIELD` and
-  `DEFAULTATTR1` to list the files a gani needs (a head, a body, a sword, a shield, a hat, when the value is a file name with an
+  `DEFAULTATTR1` to list the files an animation needs (a head, a body, a sword, a shield, a hat, when the value is a file name with an
   image extension). So write them correctly for the report to be right, but do not rely on them for behaviour.
 
 ## 5. The `ANI` block in detail
@@ -303,7 +304,7 @@ The word that names the sprite can be:
 | Word | Meaning |
 | --- | --- |
 | a number `n` | sprite `n` of this file; the placement is dropped when no sprite `n` exists |
-| `PARAMk` (k >= 1) | the sprite whose number is the **value of parameter k** of the object playing the gani (section 8). Only used when that parameter holds an ordinary number. |
+| `PARAMk` (k >= 1) | the sprite whose number is the **value of parameter k** of the object playing the animation (section 8). Only used when that parameter holds an ordinary number. |
 | `ATTRk` (k >= 1) | the same, with **attribute k** (`attr[k]`) |
 
 Rules:
@@ -363,9 +364,9 @@ For each line inside `ANI`: `ANIEND` closes; `WAIT n` and `PLAYSOUND` act on the
 | `WAIT n` | `+n` ticks to the frame |
 | `PLAYSOUND` x y | tiles, from the object's position |
 | `ROTATEEFFECT` | radians |
-| Draw layer 10 and above | screen layers: placements are screen pixels instead of world pixels (unverified: when ganis are on those layers) |
+| Draw layer 10 and above | screen layers: placements are screen pixels instead of world pixels (unverified: when animations are on those layers) |
 
-- A character's origin is its position; the standard player ganis place the body at about `(8, 16)` and the head at about `(8, 4)` and
+- A character's origin is its position; the standard player animations place the body at about `(8, 16)` and the head at about `(8, 4)` and
   the shadow at `(12, 36)` (observed in the starter files). These are conventions of the standard sprite sheets, not engine rules.
 - The **bounding box** of an animation (used for visibility and hit tests) is computed once from all placements of all frames and
   directions (zoom and attachments included); an animation without any placement has a 48 x 48 box at the origin.
@@ -378,7 +379,7 @@ The second word of `SPRITE` picks the picture (verified; **compared exactly, upp
 
 | Word | The image is |
 | --- | --- |
-| `BODY` | the body image of the object playing the gani (`body`, normally from `bodies/`) |
+| `BODY` | the body image of the object playing the animation (`body`, normally from `bodies/`) |
 | `HEAD` | its head image |
 | `SHIELD` | its shield image (sprites are scaled in proportion when the image is not 38 x 20) |
 | `SWORD` | its sword image |
@@ -386,7 +387,7 @@ The second word of `SPRITE` picks the picture (verified; **compared exactly, upp
 | `SPRITES` | the client's sprite sheet (`sprites.png` by default; a script can change it with `setspritesimage`) |
 | `PICS` | the level's current tileset image |
 | `PARAMk` | the image named by **parameter k** of the object (only when that parameter's text is an image file name) |
-| `ATTRk` | the image named by **attribute k** (`attr[k]`) (only when it is an image file name); if the attribute holds a `name.gani` instead, that gani is drawn at the sprite's position (section 8.4) |
+| `ATTRk` | the image named by **attribute k** (`attr[k]`) (only when it is an image file name); if the attribute holds a `name.gani` instead, that animation is drawn at the sprite's position (section 8.4) |
 | anything else | a **file name** (`tutorial_arrow.png`), looked up as a game file |
 
 - `body`, `Head`, `SPRITE` etc. in other case are **not** the keywords: they are file names (trap 16.2).
@@ -406,12 +407,12 @@ The engine treats number **0** specially (and only 0):
 - A file that defines a sprite 0 sets a flag (`SpriteMissing`) that makes the bounding rectangle of a raised NPC grow down to the
   ground. Its exact intent is **unverified**.
 
-So: put the **shadow as sprite 0**, as the standard ganis do. A sprite 0 does not have to have an image.
+So: put the **shadow as sprite 0**, as the standard animations do. A sprite 0 does not have to have an image.
 
 ### 7.3 The standard sprite numbers (a convention)
 
-No range is reserved by the engine. The standard player ganis (for example the starter files `walk`, `sword` and `idle`) share a numbering so that the standard images work in every gani. Follow it when you
-write a **character** gani:
+No range is reserved by the engine. The standard player animations (for example the starter files `walk`, `sword` and `idle`) share a numbering so that the standard images work in every animation. Follow it when you
+write a **character** animation:
 
 | Numbers | Source | What |
 | --- | --- | --- |
@@ -428,10 +429,10 @@ write a **character** gani:
 | 240-263 | `BODY` | grabbing, pushing, pulling, lifting, hands up |
 | 264-285 | `BODY` | carrying frames (hurt poses sit at 277, 279, 281, 283), pulling2, dead |
 
-Sheet layout of the standard images (as the `SPRITE` lines of the standard ganis cut them): `BODY` is 4 columns of 32 px
+Sheet layout of the standard images (as the `SPRITE` lines of the standard animations cut them): `BODY` is 4 columns of 32 px
 (left to right: up, left, down, right) and one 32 px row per pose; `HEAD` is one 32 px column with one row per pose; `ATTR1` (hat)
 is 4 columns of 48 px. These sizes are a property of the standard images. A custom body image must keep that layout to work
-with the standard ganis; a custom gani may cut it any way it likes.
+with the standard animations; a custom animation may cut it any way it likes.
 
 ## 8. Parameters and attributes
 
@@ -444,7 +445,7 @@ is `name,a,b,c` (comma separated). On the client the list after the first comma 
 - A parameter cannot contain a comma (commas split the list). Server-side `aniparams` and `setani` join the list with commas.
 - The client turns each parameter's text into one of: **empty** (number -1), a **number** (text that reads as 0 or more by the
   integer reader of 2.4, so `3abc` is the number 3 and `true` is 1), an **image** (checked only when it is not a number: the text
-  ends in one of the image extensions in 7.1), or plain text. Parameters can not hold a child gani (attributes can).
+  ends in one of the image extensions in 7.1), or plain text. Parameters can not hold a child animation (attributes can).
 - Using a parameter inside the file:
 
   | Use | Meaning |
@@ -456,27 +457,27 @@ is `name,a,b,c` (comma separated). On the client the list after the first comma 
 
 - The parameters are read when the animation is set (or set again with different parameters). Changing parameters of a `CONTINUOUS`
   animation updates them without restarting the frames.
-- `DEFAULTPARAMk` lines do **not** give a default value at run time (section 4.6). A gani that needs a parameter must handle its
+- `DEFAULTPARAMk` lines do **not** give a default value at run time (section 4.6). An animation that needs a parameter must handle its
   absence: an unset `PARAMk` sprite draws nothing.
 
 ### 8.2 Attributes (`attr[1]..attr[255]`)
 
 Every player and NPC has 255 **attributes**, `attr[1]` to `attr[255]`, strings (a value is cut to 223 characters on the server). They
-describe what the object wears or carries and they belong to the **object**, not to the animation. `ATTRk` in a gani is the same as
+describe what the object wears or carries and they belong to the **object**, not to the animation. `ATTRk` in an animation is the same as
 `PARAMk` but takes the value from `attr[k]`.
 
-- `attr[1]` is the **hat** in the standard ganis (sprites 40-48 cut from `ATTR1`). `attr[2]`...`attr[5]` and the rest are free for
+- `attr[1]` is the **hat** in the standard animations (sprites 40-48 cut from `ATTR1`). `attr[2]`...`attr[5]` and the rest are free for
   custom items (accessories, auras, pets). The server docs keep the full list of the player's attributes
   ([Server objects: player](../reference/server-objects-player.md)).
 - A player's attributes are saved with the account. Of a **database NPC** count only on `attr[1]` to `attr[30]` being saved: set the others again in
   `onCreated`.
-- GS1 `#P1` to `#P30` read the **attribute**, not the gani parameter (`#P(n, i)` is attribute `n` of player `i`;
-  [Compiler builtins](../reference/compiler-builtins.md)). The gani parameters are `#p(i)`.
+- GS1 `#P1` to `#P30` read the **attribute**, not the animation parameter (`#P(n, i)` is attribute `n` of player `i`;
+  [Compiler builtins](../reference/compiler-builtins.md)). The animation parameters are `#p(i)`.
 
 ### 8.3 What a numeric parameter / attribute does as `PARAMk`/`ATTRk` in frame lines
 
 `PARAM3 8 16` draws, at (8, 16), the sprite whose **number equals parameter 3's value**. A parameter that is not a number (an
-image name, empty) draws nothing as a frame entry. This allows one gani to show many things:
+image name, empty) draws nothing as a frame entry. This allows one animation to show many things:
 
 ```text
 DEFAULTPARAM1 20         (editor only)
@@ -487,11 +488,11 @@ ANIEND
 
 `setani("pick", 21)` shows sprite 21, `setani("pick", 22)` sprite 22.
 
-### 8.4 A gani drawn through an attribute
+### 8.4 An animation drawn through an attribute
 
-If `attr[k]` holds `name.gani` (optionally `name.gani,p1,p2`), the object plays that gani as a **child** and any sprite with source
+If `attr[k]` holds `name.gani` (optionally `name.gani,p1,p2`), the object plays that animation as a **child** and any sprite with source
 `ATTRk` is replaced by drawing that child at the sprite's position (with the host's height and direction). The child may not be
-the same gani as the host. The child's `LAYER` offsets its draw order. This is how an item or a mount that has its own animation is
+the same animation as the host. The child's `LAYER` offsets its draw order. This is how an item or a mount that has its own animation is
 worn (verified).
 
 ## 9. Playback rules
@@ -509,8 +510,8 @@ An animation with no frames (or, for a movie, no tracks) has nothing to play and
 
 ### 9.2 Starting and restarting
 
-- `setani(name)`: the client trims and lower-cases `name`, finds the loaded gani or loads it (file from the local game files, or asks
-  the server for it when it is not there). If the gani cannot be found, the object **keeps its current animation**.
+- `setani(name)`: the client trims and lower-cases `name`, finds the loaded animation or loads it (file from the local game files, or asks
+  the server for it when it is not there). If the animation cannot be found, the object **keeps its current animation**.
 - A different animation, or different parameters, restarts at frame 0 **unless** the new animation is the same name and has
   `CONTINUOUS` (then it continues).
 - An empty name selects the first standard animation (`idle`).
@@ -519,12 +520,12 @@ An animation with no frames (or, for a movie, no tracks) has nothing to play and
 - The script engine's standard animation list: `idle walk walkslow kick sword ridesword spin push grab pull lift carrystill
   hiddenstill carry hidden shoot ridestill ridefire rideeat ride sit sleep hurt ridehurt dead maps1 maps2 maps3 swim lava carried`.
   The engine itself plays them for the matching situation (swimming plays `swim`, being hit `hurt`, the lava `lava`, death `dead`,
-  and so on). Their names can be redirected with the client function `replaceani(old, new)`. Make these ganis exist in your game
+  and so on). Their names can be redirected with the client function `replaceani(old, new)`. Make these animations exist in your game
   files, or the player keeps the previous animation.
 
 ### 9.3 Flags at a glance
 
-| Gani has | `setani("x")` while `x` plays | After the last frame |
+| Animation has | `setani("x")` while `x` plays | After the last frame |
 | --- | --- | --- |
 | nothing | restarts at frame 0 | stays on the last frame |
 | `CONTINUOUS` | goes on, only parameters change | stays |
@@ -534,14 +535,14 @@ An animation with no frames (or, for a movie, no tracks) has nothing to play and
 
 ### 9.4 The `ani` member
 
-Scripts read the object's `ani` as an object (a gani). The properties of a loaded gani (verified) are
+Scripts read the object's `ani` as an object (an animation). The properties of a loaded animation (verified) are
 `continuous`, `loop`, `movie`, `setbackto` (writable) and `singledirection`, `ganitype` (read only; `ganitype` is the name of the
 animation's kind: `normal def walk kick sword swordspin push grab pull lift carrystill hiddenstill carry hidden shoot ridestill
 ridefire rideeat ride sit sleep hurt dead bomywalk swim maps idle`, taken from the animation's name), plus the lists `sprites` and
 `steps` (their `size` is the count of `SPRITE` and frames). `anistep` is the current frame index; `aniparams` the parameters (read only
 on the client).
 
-## 10. Gani scripts
+## 10. Animation scripts
 
 ### 10.1 The `SCRIPT` block
 
@@ -560,28 +561,28 @@ SCRIPTEND
   read). Write `SCRIPTEND` alone on its line, column 1. The client's reader needs exactly that (trap 16.5).
 - The language is detected per script: GS1 if it looks like GS1 (events such as `if (playerenters)` outside functions, old `#` codes)
   else GS2. Some old files carry a second `GANI0001` header inside the script; the server drops it.
-- A gani script is **one script, compiled whole**, for the client: there is no server part. The server docs list ganis among the scripts
-  split at `//#CLIENTSIDE`; the code compiles a gani's text as one client script. Do not rely on `//#CLIENTSIDE` inside a gani
+- An animation script is **one script, compiled whole**, for the client: there is no server part. The server docs list animations among the scripts
+  split at `//#CLIENTSIDE`; the code compiles an animation's text as one client script. Do not rely on `//#CLIENTSIDE` inside an animation
   (**unverified**).
-- A gani without a script has none of this; a gani whose script is empty/blank sends nothing.
+- An animation without a script has none of this; an animation whose script is empty/blank sends nothing.
 
 ### 10.2 When the script starts and which object it belongs to
 
-When an object plays a gani that has a script, the client makes a **script NPC** for that object, joins the compiled class
+When an object plays an animation that has a script, the client makes a **script NPC** for that object, joins the compiled class
 `gani::<name>`, and raises two events (verified, `TGaniObject.UpdateScriptNpc`):
 
 1. `created` (GS2 `onCreated`): once, no parameters.
-2. `playerenters` (GS2 `onPlayerEnters`): once, **with the animation parameters as an array** (when the gani was set with
+2. `playerenters` (GS2 `onPlayerEnters`): once, **with the animation parameters as an array** (when the animation was set with
    parameters).
 
-When the same gani is set again (even with other parameters) the script keeps running (same NPC) and **no event is raised again**;
-the parameters the script sees through the object change only. When another gani is set the NPC's script, show images and
-variables are dropped and the new gani's script (if any) starts. When the server delivers a new compiled script for a gani that is
-playing, every object that plays it restarts the script (the two events are raised again). The sample ganis
+When the same animation is set again (even with other parameters) the script keeps running (same NPC) and **no event is raised again**;
+the parameters the script sees through the object change only. When another animation is set the NPC's script, show images and
+variables are dropped and the new animation's script (if any) starts. When the server delivers a new compiled script for an animation that is
+playing, every object that plays it restarts the script (the two events are raised again). The sample animations
 guard their start with `if (created || playerenters)`.
 
-The script object is bound to the object that plays the gani: images made with `showimg` appear on it.
-A gani played as a child (attribute) has its own script NPC.
+The script object is bound to the object that plays the animation: images made with `showimg` appear on it.
+An animation played as a child (attribute) has its own script NPC.
 
 ### 10.3 Reading the parameters (GS2 and GS1)
 
@@ -606,33 +607,33 @@ The script's events are the object events of the client script engine (`playeren
 `playerchats`, `playerhurt`, `playerdies`, `playerlaysitem`, `playerendsreading`, `compusdied`, `emoticon`, `mousedown`, `mouseup`,
 `mousewheel`, `exploded`, `wasshot`, `waspelt`, `keypressed`, `actionprojectile2`, `playerleaves`, `washit`, `shapetrigger`,
 `playanimation`, `pkzonechanges`; the GS2 spelling is `on` + the name with capitals, for example `onPlayerChats`), plus `created`,
-`initialized` and `timeout`. Events raised for the **host object** (the player or NPC playing the gani) are passed on to its gani
+`initialized` and `timeout`. Events raised for the **host object** (the player or NPC playing the animation) are passed on to its animation
 script's NPC (verified for the call path). Which of these events a given host raises is described in the player and NPC docs; the
 list above is the engine's table, not a promise that every one fires for every host.
 
-- There is **no "animation ended" event** and no per-frame event for ganis (the names `onGaniStepChanged` and the like are internal,
+- There is **no "animation ended" event** and no per-frame event for animations (the names `onGaniStepChanged` and the like are internal,
   not script events; [Events reference](../reference/events-reference.md) lists `onAnimationEnd` only for GUI controls).
-  Use `SETBACKTO` for chaining, and a script `timeout` for timed work inside a gani.
+  Use `SETBACKTO` for chaining, and a script `timeout` for timed work inside an animation.
 - Timers: GS1 `timeout = 0.05;` and `if (timeout) {...}`; GS2 `setTimer(seconds)` and `onTimeout()`
-  ([Timeouts and looping](../basics/timeouts.md)). A gani script that animates (a flame, a light) normally re-arms its timer in every
+  ([Timeouts and looping](../basics/timeouts.md)). An animation script that animates (a flame, a light) normally re-arms its timer in every
   run and starts it from `created || playerenters`.
-- State kept in `this.name` is per gani-script NPC (per playing object).
+- State kept in `this.name` is per animation-script NPC (per playing object).
 
 ### 10.5 What the script can do
 
-A gani script is a **client-side NPC script**: it can use the client NPC commands and members. The classic ganis use
+An animation script is a **client-side NPC script**: it can use the client NPC commands and members. The classic animations use
 `showimg` / `changeimgpart` / `changeimgcolors` / `changeimgvis` / `changeimgzoom` / `hideimg` (images that follow the object),
 `play` (sound), `random(a, b)`, `this.` variables, `playerx`, `playery`, `x`, `y`, `isonmap`, `tiles[...]`, `lighteffectsenabled`, `timeout`
 and message codes such as `#P1`. Anything else of the client NPC API is available in principle; this page does not list it
-(**unverified**: no exhaustive list of what a gani script's NPC is allowed to call). It runs on the client, so server-only
+(**unverified**: no exhaustive list of what an animation script's NPC is allowed to call). It runs on the client, so server-only
 functions are not available to it.
 
-Do not put server work in a gani script. If a gani must tell the server something, use `triggerserver` from the script
+Do not put server work in an animation script. If an animation must tell the server something, use `triggerserver` from the script
 ([Events reference](../reference/events-reference.md)).
 
 ### 10.6 Compile errors
 
-The server compiles the script when it loads the gani. Errors are printed in the RC chat as for other scripts. A gani whose script
+The server compiles the script when it loads the animation. Errors are printed in the RC chat as for other scripts. An animation whose script
 does not compile is **not served** (the server keeps the previous compiled version, or none), so the client keeps its old copy or
 plays the animation **without** its script. After fixing, saving the file reloads it (section 11.3).
 
@@ -640,24 +641,24 @@ plays the animation **without** its script. After fixing, saving the file reload
 
 ### 11.1 Finding and loading
 
-1. The client asks for `<name>.gani` as an ordinary game file (the file download path), and sends the update-gani request (kind 2,
-   packet 157: a CRC-32 of the gani script it has cached, and the name; 0 if none).
+1. The client asks for `<name>.gani` as an ordinary game file (the file download path), and sends the update-animation request (kind 2,
+   packet 157: a CRC-32 of the animation script it has cached, and the name; 0 if none).
 2. The server resolves the file by **name only** in its file index, reads it with its own parser (11.2), and compiles
    the `SCRIPT` text for the client.
-3. If the checksum differs from the compiled script's CRC-32, the server sends the **compiled script** (the gani-script packet);
-   always, it then sends the gani's `SETBACKTO` line, carrying `"SETBACKTO <name>"` (a bare `"SETBACKTO "` if none). The client
+3. If the checksum differs from the compiled script's CRC-32, the server sends the **compiled script** (the animation-script packet);
+   always, it then sends the animation's `SETBACKTO` line, carrying `"SETBACKTO <name>"` (a bare `"SETBACKTO "` if none). The client
    feeds these lines to the same scanner, so a `SETBACKTO` given by the server **replaces** the one read from a local copy.
    (That the 195 packet is delivered to the scanner is unverified; the client has a handler that does exactly this for its own
-   gani-data packet.)
+   animation-data packet.)
 4. The client stores the compiled script (encrypted) as `weblevels/ganis/<name>.code` in its user folder and reuses it on the next run
    if the checksum still matches.
 
-A client older than 4.0211 does not receive pushed gani scripts (11.3).
+A client older than 4.0211 does not receive pushed animation scripts (11.3).
 
 ### 11.2 The server's parser (stricter than the client's)
 
 The server's reader (`Animation`) is used only to extract `SCRIPT`, `SETBACKTO` and (stored, unused) flags, but a **parse
-exception makes the whole gani unusable on the server** (a warning `Could not load animation <name>` in the log; the previous version
+exception makes the whole animation unusable on the server** (a warning `Could not load animation <name>` in the log; the previous version
 is kept, or none, and no script or `SETBACKTO` is sent). It throws on:
 
 | Input | Why |
@@ -670,7 +671,7 @@ is kept, or none, and no script or `SETBACKTO` is sent). It throws on:
 
 The client tolerates all of these. The server also splits words only at blanks (after collapsing runs of blanks), so a line whose
 words are separated by **tabs** is one word to it and is ignored; and it matches `SCRIPT` after trimming (an indented `SCRIPT` is
-a script start for the server and not for the client). Avoid tabs and indentation in ganis; use plain blanks, and keep every
+a script start for the server and not for the client). Avoid tabs and indentation in animations; use plain blanks, and keep every
 `SPRITE` line to whole numbers.
 
 Differences that do not throw: the server counts a direction line even when it holds no valid sprite (the client skips such a line);
@@ -678,30 +679,30 @@ the server ends a script at a line that **starts with** `SCRIPTEND` (the client 
 
 ### 11.3 Caching, reloading, pushing
 
-- The compiled gani is cached in memory by lower-case name and remembered by the file's modification time and path; a changed file
+- The compiled animation is cached in memory by lower-case name and remembered by the file's modification time and path; a changed file
   is read again at the next request.
 - The compiled script is cached on disk with the other compile caches (kept per source checksum, compiler build and client-script
   option); a stale or foreign cache is compiled again.
 - When the file changes on disk (an upload, an edit in a folder, a script's `fileupdate`), the server reloads it and **pushes** the new
   compiled script to **every connected client** of version 4.0211 or newer. A file that is not changed on disk does not reload.
-- The push replaces the **script** only. A client that has already loaded the gani in this session keeps the **frames, sprites and
-  flags** it read until it restarts (verified: the client re-reads a known gani only when forced, or, when offline, when the file is
+- The push replaces the **script** only. A client that has already loaded the animation in this session keeps the **frames, sprites and
+  flags** it read until it restarts (verified: the client re-reads a known animation only when forced, or, when offline, when the file is
   newer). Whether the server also tells connected clients to download the changed `.gani` text is **unverified**. Restart the client
   to see changed frames.
-- To make clients drop a stale script, change the file (any change to its text). There is no separate "reload gani" command.
+- To make clients drop a stale script, change the file (any change to its text). There is no separate "reload animation" command.
 
-### 11.4 What the server does with ganis otherwise
+### 11.4 What the server does with animations otherwise
 
-- The server **does not play** ganis: it keeps an object's animation as the string `name,param1,param2` and passes it to clients.
+- The server **does not play** animations: it keeps an object's animation as the string `name,param1,param2` and passes it to clients.
   Server-side frame data (`anistep`) exists for an animation provider; whether it is wired in a running server is
   **unverified**.
 - `ani` of a server NPC is cut to 223 characters; `setani(name, params...)` builds `name` + the parameters joined with commas.
 - Server-side `hurt` and `idle` animation names are used by the NPC combat code (an NPC hit gets `hurt` for 0.5 s, then `idle`),
-  so an NPC image that is meant to be hit should have those ganis (`idle`, `hurt`) in the game files.
-- Projectiles: `shoot(x, y, z, angle, zangle, speed, gani, params...)` sends the gani and its parameters to the clients that are in
-  range; the gani is the projectile's picture. `ROTATEPROJECTILE` makes it face the angle. The server option `projectileallowedanis`
-  (default `all`) limits which ganis clients' own projectiles may use.
-- The RC command `/findmissing` (and the asset scanner behind it) lists the images and sounds of every gani that the server does not
+  so an NPC image that is meant to be hit should have those animations (`idle`, `hurt`) in the game files.
+- Projectiles: `shoot(x, y, z, angle, zangle, speed, animation, params...)` sends the animation and its parameters to the clients that are in
+  range; the animation is the projectile's picture. `ROTATEPROJECTILE` makes it face the angle. The server option `projectileallowedanis`
+  (default `all`) limits which animations clients' own projectiles may use.
+- The RC command `/findmissing` (and the asset scanner behind it) lists the images and sounds of every animation that the server does not
   have.
 
 ## 12. Movies (`MOVIE` blocks)
@@ -740,29 +741,29 @@ Keys the client reads (verified):
 | --- | --- |
 | every actor | `dx`, `dy` (pixels from the host), `layer` (0 to 3 is accepted; the editor uses 1 to 3), `visible` (true/false) |
 | `CHAR` | `playerlook` (true: the actor shows the host's own look), `dir`, `ani`, `chat`, `head`, `body`, `sword`, `shield`, `horse`, `attr1`..`attrN`, `param1`..`paramN`, `color0`..`color4` |
-| `SPRITE` | `sprite #` (a sprite number of the host gani, or `PARAMk`/`ATTRk`) |
+| `SPRITE` | `sprite #` (a sprite number of the host animation, or `PARAMk`/`ATTRk`) |
 | `SOUND` | `file` (plays at the key frame's tick) |
 | `TEXT` | `text`, `font`, `color` (hex `RRGGBB`), `zoom`, `bold`, `italic`, `centered`, `rightaligned`, `underline`, `strikeout`, `wordwrap`, `shaded` |
 
-A `fontsize` key (written by the animation editor) is not read by the client code: **unverified** what it does. A gani is either a
+A `fontsize` key (written by the animation editor) is not read by the client code: **unverified** what it does. An animation is either a
 movie or an `ANI` animation (the last block read wins); a movie gets the fixed 48 x 48 box.
 
-## 13. Using ganis from scripts
+## 13. Using animations from scripts
 
 | Call | What | Notes |
 | --- | --- | --- |
 | `setani("name", p1, p2, ...)` | play on the **script's NPC** if the script has one, else on the player | name without `.gani` |
 | `setcharani("name", p1, ...)` | the animation of the character an NPC shows | see [Server objects: NPC](../reference/server-objects-npc.md) |
-| `player.ani`, `npc.ani` | the object's animation (a gani object); `aniparams` its parameters | |
+| `player.ani`, `npc.ani` | the object's animation (an animation object); `aniparams` its parameters | |
 | `npc.ani = "name"` | assigns the animation name (parameters are cleared; set them with `aniparams` or `setani`) | cut to 223 characters |
-| `showani(index, x, y, dir, "name")` | an NPC image slot that plays a gani at (x, y); sent as `&<dir % 4>,<name>` | |
+| `showani(index, x, y, dir, "name")` | an NPC image slot that plays an animation at (x, y); sent as `&<dir % 4>,<name>` | |
 | `showani2(index, x, y, z, dir, "name")` | the same with height | |
-| `shoot(x, y, z, angle, zangle, speed, "name", params...)` | a projectile that is the gani | |
+| `shoot(x, y, z, angle, zangle, speed, "name", params...)` | a projectile that is the animation | |
 | `attr[k] = "item.gani,p1"` | a worn animation (8.4) | cut to 223 characters |
-| `replaceani("idle", "myidle")` | client: use another gani for a standard animation name | |
-| `preloadanimation("name")` | client: load the gani and cache its images | |
+| `replaceani("idle", "myidle")` | client: use another animation for a standard animation name | |
+| `preloadanimation("name")` | client: load the animation and cache its images | |
 
-Server-side details of each member are in the pages linked at the top. The animation name in these calls is the gani's file name
+Server-side details of each member are in the pages linked at the top. The animation name in these calls is the animation's file name
 without `.gani`; the server accepts `name.gani` in `setani`-style literals too (it adds `.gani` when no known extension is given),
 but the client adds the extension itself, so write the bare name (a `name.gani` argument is **unverified** on the client).
 
@@ -770,7 +771,7 @@ but the client adds the extension itself, so write the bare name (a `name.gani` 
 
 All files below are original examples written for this documentation. Every file ends with a newline.
 
-### 14.1 Smallest valid gani (a static prop)
+### 14.1 Smallest valid animation (a static prop)
 
 ```text
 GANI0001
@@ -913,7 +914,7 @@ ANIEND
 - The sound is written before `WAIT 1`, so it plays at the first tick of frame 1.
 - Draw order inside a line: shadow, body, head, blade (last = on top).
 
-### 14.5 A gani with a parameter image and a script (GS1)
+### 14.5 An animation with a parameter image and a script (GS1)
 
 ```text
 GANI0001
@@ -938,7 +939,7 @@ ANIEND
 ```
 
 Used as `setani("twoicons", "gold.png", "gem.png")`. Parameter 1 and 2 are image names, so both sprites draw; with other
-parameters (numbers, empty) nothing is drawn. The script only keeps a half-second timer alive; the real work of a gani script
+parameters (numbers, empty) nothing is drawn. The script only keeps a half-second timer alive; the real work of an animation script
 goes in the `if (timeout)` part. (The script is deliberately trivial; the point is the layout and the guard `created || playerenters`.)
 
 ## 15. Recipe: a new character animation
@@ -958,11 +959,11 @@ goes in the `if (timeout)` part. (The script is deliberately trivial; the point 
 6. **Time it.** Default is 50 ms per frame. Add `WAIT n` (n extra ticks of 50 ms) under the frame. Put `PLAYSOUND file` right
    after the frame's lines (plays at its start), or after the `WAIT` to play later.
 7. **Close with `ANIEND` and a final newline.**
-8. **Put the file in the server's gani folder** (`levels/ganis/<name>.gani`) and make sure the images and sounds it names are also game files.
+8. **Put the file in the server's animation folder** (`levels/anis/<name>.gani`) and make sure the images and sounds it names are also game files.
 9. **Test** by calling `setani("name")` on a player or NPC and read the RC chat for compile errors if the file has a script.
-   After you change a placement and save the file, restart the client (11.3): a client that already loaded the gani keeps its old
+   After you change a placement and save the file, restart the client (11.3): a client that already loaded the animation keeps its old
    frames; only the script is pushed.
-10. To make a worn item: write a gani for the item, put `name.gani` into `attr[k]`, and give the character's gani a `SPRITE n ATTRk`
+10. To make a worn item: write an animation for the item, put `name.gani` into `attr[k]`, and give the character's animation a `SPRITE n ATTRk`
     sprite at the right place (8.4).
 
 ## 16. Traps
@@ -972,7 +973,7 @@ goes in the `if (timeout)` part. (The script is deliberately trivial; the point 
 2. **`body`, `head` in lower case are file names.** The image words are exact upper case; anything else is a file name, so
    `SPRITE 5 body ...` looks for a file called `body` and draws nothing.
 3. **Source lines first.** A `COLOREFFECT`, `ATTACHSPRITE` or effect line placed before the `SPRITE` it names does nothing. A
-   `SINGLEDIRECTION` placed after `ANI` is a frame line: the frames then need four lines each, and a one-direction gani loses every
+   `SINGLEDIRECTION` placed after `ANI` is a frame line: the frames then need four lines each, and a one-direction animation loses every
    frame.
 4. **Empty direction.** A direction line without a valid sprite is skipped and later lines shift one direction up. A blank line does
    not stand for an empty direction either. Always put at least the shadow or a real sprite in every line.
@@ -986,38 +987,38 @@ goes in the `if (timeout)` part. (The script is deliberately trivial; the point 
    an unknown line (harmless).
 8. **Tabs.** A tab after a keyword is accepted when the line is recognised but the words after it are then read shifted (or not at
    all) by the client (`SPRITE\t1 a.png ...`, `SETBACKTO\tidle`, `WAIT\t2`); the server ignores tab-separated lines. Use blanks only.
-9. **Server parse errors hide a gani completely.** `SPRITE 1 a.png 0 0 16.5 16`, `WAIT 1.5`, a `SPRITE` with 5 numbers or an `ANI`
+9. **Server parse errors hide an animation completely.** `SPRITE 1 a.png 0 0 16.5 16`, `WAIT 1.5`, a `SPRITE` with 5 numbers or an `ANI`
    without `ANIEND` make the server refuse the file (the client would have shown it), so no script, no `SETBACKTO`.
 10. **Decimals are cut.** A sprite or placement coordinate `8.5` is `8`. Only effect lines and `PLAYSOUND` x/y take decimals.
-11. **Directions and `dir`.** Order is up, left, down, right. A gani drawn for a rotated or mirrored sprite sheet needs its own
+11. **Directions and `dir`.** Order is up, left, down, right. An animation drawn for a rotated or mirrored sprite sheet needs its own
     order in the lines; there is no `mirror`.
 12. **Parameters are text and cannot hold commas.** `PARAMk` in a frame line needs a **number**; as a sprite source it needs an
     **image name**. `DEFAULTPARAMk` is never applied.
-13. **`#P1` is not parameter 1.** In GS1, `#P1` is attribute 1; the gani parameters are `#p(0)`, `#p(1)`...
+13. **`#P1` is not parameter 1.** In GS1, `#P1` is attribute 1; the animation parameters are `#p(0)`, `#p(1)`...
 14. **`WAIT` position.** It belongs to the frame above. `WAIT` written before the first frame does nothing.
 15. **Sound timing.** A `PLAYSOUND` that comes after a `WAIT` plays later in the frame; a sound at a tick greater than the frame
     length never plays.
-16. **`CONTINUOUS` and parameters.** A second `setani` with other parameters for the same continuous gani changes the parameters
-    but does **not** restart the animation; if you need a restart, use another gani name or a `[frame]` suffix.
+16. **`CONTINUOUS` and parameters.** A second `setani` with other parameters for the same continuous animation changes the parameters
+    but does **not** restart the animation; if you need a restart, use another animation name or a `[frame]` suffix.
 17. **`SETBACKTO` needs a file.** It plays `<name>.gani`; a name that does not exist leaves the object on its last frame. Name
     without extension.
 18. **Case of files.** Lower-case file names (`walk.gani`, `body.png`): the client lower-cases names, and the server lookup is by the
     name as asked.
 19. **Redundant `DEFAULT*` lines do not set what an NPC wears.** Set `head`, `body`, `sword`, `shield`, `attr[n]` on the object.
-20. **A gani script that never compiles never runs**, and the animation still plays without it; read the RC chat after saving.
+20. **An animation script that never compiles never runs**, and the animation still plays without it; read the RC chat after saving.
 21. **No end event.** Do not wait for an "animation ended" event; use `SETBACKTO`, or a timer of the right length.
 22. **`FRAMES` is for movies.** It does not shorten an `ANI` animation.
-23. **Never use `floor`, `ceil` or `round` in a gani script** (client or server): on Alpaxis they return `0` with no error; use `int()`
+23. **Never use `floor`, `ceil` or `round` in an animation script** (client or server): on Alpaxis they return `0` with no error; use `int()`
     (see [Math](../basics/math.md)).
 
 ## 17. Unverified
 
 - Whether `setani("name.gani")` (with the extension) works on the client; use the bare name.
-- The exact effect of `LAYER` on a gani that is not a child, and the meaning of `SpriteMissing` in the bounding box of a raised NPC.
+- The exact effect of `LAYER` on an animation that is not a child, and the meaning of `SpriteMissing` in the bounding box of a raised NPC.
 - How a sprite rectangle outside its image draws; whether an image name without an extension is resolved.
 - The meaning of `EFFECTMODE` numbers for sprites (they are listed for objects only).
-- The GS2 form of the parameter array in a gani script (`params[0]`) was not run live.
-- Whether `//#CLIENTSIDE` splits a gani's script (the docs say yes, the compile call looks at the whole text).
-- The full list of NPC commands available to a gani script on the client.
+- The GS2 form of the parameter array in an animation script (`params[0]`) was not run live.
+- Whether `//#CLIENTSIDE` splits an animation's script (the docs say yes, the compile call looks at the whole text).
+- The full list of NPC commands available to an animation script on the client.
 - Behaviour of a file with a lone `\r` line ending, and of a file saved in a non-ASCII codepage with accented text in a script.
-- Which object events a gani script receives for a given host object type (only the call path is verified).
+- Which object events an animation script receives for a given host object type (only the call path is verified).

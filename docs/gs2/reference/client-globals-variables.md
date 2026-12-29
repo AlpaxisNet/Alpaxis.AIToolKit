@@ -39,7 +39,7 @@ Global variables of client-side GS2: names that read (and sometimes write) state
 | `disablenpchits` | boolean | read and write | Turns off detection of NPCs hitting players or baddies (speed-up on maps with many NPCs). |
 | `disablenpconnpchits` | boolean | read and write | Turns off detection of client-side NPCs hitting each other with the sword. |
 | `preloadleveldefaulttile` | integer | read and write | Tile used to fill a new level that is preloaded; the game uses the lower 16 bits. Default `0`. |
-| `enableganimoviereposition` | boolean | read and write | Allows gani movie tracks to reposition objects. |
+| `enableganimoviereposition` | boolean | read and write | Allows animation movie tracks to reposition objects. |
 | `drawallinsidenpcs` | boolean | read and write | Draw all NPCs in non-gmap levels, also those inside; needed with many NPCs that use `showimg`. Default `false`. |
 | `lighteffectsenabled`, `weathereffectsenabled`, `particleeffectsenabled` | boolean | read and write | The three effect switches of the options window. |
 

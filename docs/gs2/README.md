@@ -28,5 +28,5 @@ It should stay separate from server-specific documentation. Do not document the 
 - [Names that changed in client 7.022](reference/renamed-names.md) - `gameversion`, `GameControl`, `$pref::game::*` and the others.
 - [Level scripting](reference/level-scripting.md) - Named spots, areas, zones, marks on the map, music, light and weather of `.apx` levels, points and events of `.apa` animations.
 - [What client scripts may not do](reference/client-restrictions.md) - Links, files and web requests since client 7.038.
-- [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt`, `.apu` and `.a3d`, and the older `.nw` levels, `.gmap` files and `.gani` animations, with recipes to author them by hand or tool.
+- [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt`, `.apu` and `.a3d`, and the older `.nw` levels and `.gmap` files, with recipes to author them by hand or tool.
 - [Reference](reference/) - API references, events, GUI controls and layout patterns, GUI profiles and styling, particle engine, advanced features, and the machine-readable definitions database.

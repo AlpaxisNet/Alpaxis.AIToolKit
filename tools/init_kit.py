@@ -15,7 +15,7 @@ START, END = "<!-- alpaxis-kit -->", "<!-- /alpaxis-kit -->"
 RULE = f"""{START}
 ## Alpaxis AI ToolKit
 
-This is an Alpaxis project (`alpaxiskit.json`). **Your first step in every task about GS2 scripts, levels, tilesets, ganis or particles is to load the matching skill of the Alpaxis AI ToolKit**, also when the task is small or asks for "only the code": `gs2-scripting`, `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-ganis` or `alpaxis-particles`. Then look up every function and event that you use in the documentation the skill names.
+This is an Alpaxis project (`alpaxiskit.json`). **Your first step in every task about GS2 scripts, levels, tilesets, animations or particles is to load the matching skill of the Alpaxis AI ToolKit**, also when the task is small or asks for "only the code": `gs2-scripting`, `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-animations` or `alpaxis-particles`. Then look up every function and event that you use in the documentation the skill names.
 
 GS2 written from memory is usually wrong: it looks like JavaScript, but names and parameters differ. If the skills are not installed, say so and point the user to https://github.com/AlpaxisNet/Alpaxis.AIToolKit
 {END}

@@ -1,5 +1,5 @@
-# Reads the particle emitters of a gani, weapon or class script (GS2) and shows them, without the game.
-# Usage:   python read_particles.py some_effect.gani
+# Reads the particle emitters of an animation, weapon or class script (GS2) and shows them, without the game.
+# Usage:   python read_particles.py some_effect.apa
 #          python read_particles.py some_effect --params Fire --player
 # Manual:  docs/tools/particles.md. It runs the simple part of GS2: values, if, for, with, functions.
 import argparse
@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image, ImageColor
 
 import render_particles
-from render_gani import DEFAULT_ROOTS, Assets, Gani, Painter, Player
+from render_animation import ANI_EXTS, DEFAULT_ROOTS, Assets, Painter, Player, bare, read_elements
 from render_particles import EMITTER, FIELDS, MODIFIERS, PARTICLE, look_for, missing, save, simulate
 
 MAX_STEPS = 200000
@@ -750,8 +750,11 @@ def client_script(path):
     if parts:
         # Some files have the line SCRIPT twice; the script is what follows the last one.
         code = "\n".join(re.split(r"^SCRIPT[ \t]*$", part, flags=re.M)[-1] for part in parts)
-    elif Path(path).suffix.lower() == ".gani":
-        return ""
+    elif Path(path).suffix.lower() in ANI_EXTS:
+        blocks = [e.block for e in read_elements(code, "APXANI") if e.name == "script"] if code.startswith("APXANI ") else []
+        if not blocks:
+            return ""
+        code = "\n".join(blocks[-1])
     if re.search(r"^\s*//#\s*CLIENTSIDE", code, re.M | re.I):
         code = re.split(r"^\s*//#\s*CLIENTSIDE[^\n]*", code, maxsplit=1, flags=re.M | re.I)[1]
     return code
@@ -925,11 +928,12 @@ def collect(machine, owner):
 
 def scenery(size, color, owner, assets, with_player):
     back = Image.new("RGBA", (round(size[0] * 16), round(size[1] * 16)), (*ImageColor.getrgb(color)[:3], 255))
-    if with_player and assets.find("idle.gani"):
-        gani, painter = Gani(assets.find("idle.gani")), Painter(assets)
-        player = Player(assets, look_for(gani), {})
+    animation = assets.animation("idle") if with_player else None
+    if animation:
+        painter = Painter(assets)
+        player = Player(assets, look_for(animation), {})
         player.limit = 1
-        commands = player.timeline(gani, 2, False)[0][3]
+        commands = player.timeline(animation, 2, False)[0][3]
         box = painter.bounds(commands)
         if box:
             image = painter.paint(commands, box)
@@ -939,8 +943,8 @@ def scenery(size, color, owner, assets, with_player):
 
 def main():
     cli = argparse.ArgumentParser(description="Show the particle emitters of a GS2 script.", allow_abbrev=False)
-    cli.add_argument("script", nargs="+", help="a gani, or a text file with a script: a path, or the name of a gani")
-    cli.add_argument("--params", default="", help='the parameters of the gani, for example "Fire,2"')
+    cli.add_argument("script", nargs="+", help="an animation, or a text file with a script: a path, or the name of an animation")
+    cli.add_argument("--params", default="", help='the parameters of the animation, for example "Fire,2"')
     cli.add_argument("--set", action="append", default=[], metavar="NAME=VALUE", help="a value of the game, for example player.dir=2")
     cli.add_argument("--call", action="append", default=[], metavar="FUNCTION", help='run this function, for example "onHit(2)"')
     cli.add_argument("--player", action="store_true", help="draw a character at the position of the effect")
@@ -955,7 +959,7 @@ def main():
     for target in args.script:
         try:
             assets = Assets([*args.root, *DEFAULT_ROOTS])
-            path = target if Path(target).is_file() else assets.find(target) or assets.find(target + ".gani")
+            path = target if Path(target).is_file() else assets.find(target) or next(filter(None, (assets.find(bare(target) + e) for e in ANI_EXTS)), None)
             if not path:
                 raise ValueError("not found")
             if not args.root:

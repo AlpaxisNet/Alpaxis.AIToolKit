@@ -86,8 +86,8 @@ In a 3D map these do not count: use `player.place3d()`, `player.warp3d(x, y, z, 
 | `chatoffset` | RW | |
 | `colors` | RW array | six colors (skin, coat, sleeves, shoes, belt, ...), index 0..5. Reading outside gives `null`, writing outside is ignored |
 | `color` | RW | the shared colors member (unverified details) |
-| `attr` | RW array | 255 gani attributes `attr[1]..attr[255]` (index **1-based**); a value is cut to 223 characters and sent only when it changes; an array is stored as its comma text; a write outside 1..255 is ignored and a read there gives `""`. Saved with the account. See [Animations](../formats/gani.md#82-attributes-attr1attr255) |
-| `ani` | RW | the current animation (a gani object when read) |
+| `attr` | RW array | 255 animation attributes `attr[1]..attr[255]` (index **1-based**); a value is cut to 223 characters and sent only when it changes; an array is stored as its comma text; a write outside 1..255 is ignored and a read there gives `""`. Saved with the account. See [Animations](../formats/older-animations.md#82-attributes-attr1attr255) |
+| `ani` | RW | the current animation (an animation object when read) |
 | `aniparams` | RW | replaces the animation parameters |
 | `anistep` | R | |
 | `red`, `green`, `blue`, `alpha` | RW | color effect, kept within `0..1` in steps of 1/200; sent to the player and to everyone who sees them (see [color effects](#color-effects)) |
@@ -170,7 +170,7 @@ if (player.hasweapon("Bow")) { ... }
 
 | Function | Returns | Behaviour |
 |----------|---------|-----------|
-| `setani(animation, params...)` | | plays an animation on the player; extra arguments are the gani parameters |
+| `setani(animation, params...)` | | plays an animation on the player; extra arguments are the animation parameters |
 | `setcharprop(code, value)` | | `#1` sword, `#2` shield, `#3` head, `#5` horse, `#8` body, `#c` chat, `#n` nick, `#C0`..`#C4` colors |
 | `setcoloreffect(r, g, b, a)` | | color effect, values 0..1, see [color effects](#color-effects) |
 | `seteffectmode(mode)` | | draw mode 0..3 of the effect |

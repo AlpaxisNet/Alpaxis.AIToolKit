@@ -71,7 +71,7 @@ To write the file yourself, run `/alpaxis-ai-kit-init` in Claude Code or `$alpax
 | [`gs2-scripting`](skills/gs2-scripting/SKILL.md) | Writing, reviewing and debugging GS2 |
 | [`alpaxis-levels`](skills/alpaxis-levels/SKILL.md) | Levels and gmaps |
 | [`alpaxis-tilesets`](skills/alpaxis-tilesets/SKILL.md) | Tilesets of type 0 and 1, with collision |
-| [`alpaxis-ganis`](skills/alpaxis-ganis/SKILL.md) | Animations |
+| [`alpaxis-animations`](skills/alpaxis-animations/SKILL.md) | Animations |
 | [`alpaxis-particles`](skills/alpaxis-particles/SKILL.md) | Particle effects |
 | [`alpaxis-ai-kit-init`](skills/alpaxis-ai-kit-init/SKILL.md) | Marking a project as Alpaxis |
 | [`alpaxis-convert-names`](skills/alpaxis-convert-names/SKILL.md) | Converting a server to the names of client 7.022 |

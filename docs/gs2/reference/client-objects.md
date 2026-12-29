@@ -37,7 +37,7 @@ The first argument of `changeimg*` is the index of an image that exists; for `ch
 
 **Layers.** A script layer `L` becomes: `L < 0` ignored; `0..2` the owner's draw layer plus `L - 1` (so `1` is the owner's layer, `0` one below, `2` one above); `3` a fixed layer above the world objects; `4` or more become layer `L + 6`, and `4` is **layer 10, the screen**. For layer 10, `x` and `y` are **screen pixels** (also for `showimg`'s first positioning); for the other layers they are world tiles including the level's place in a gmap (`this.x` plus the level's column times 64).
 
-**What `image` may be.** A picture file name, or a text that starts with `#` (polygon), `%` (textured polygon), `&` (animation, as `&dir,ani`) or `@` (text, as `@font@style@text`). A text starting with `ATTR` or `PARAM` names an attribute or gani parameter and is not a picture.
+**What `image` may be.** A picture file name, or a text that starts with `#` (polygon), `%` (textured polygon), `&` (animation, as `&dir,ani`) or `@` (text, as `@font@style@text`). A text starting with `ATTR` or `PARAM` names an attribute or animation parameter and is not a picture.
 
 **Which images other players see (the "200 rule").** Only images attached to the **main player's weapons** (and its emoticon) with an index of **0 to 199** are sent to the server and shown to other players. Images with an index of **200 or more**, and all images of level NPCs, are local to the client. The sent copy has no particle emitter, whatever the index. In it, screen (layer 10) coordinates are clamped to 0..440 pixels and the other positions to -2..64 tiles of the level cell; colours and zoom are quantised (zoom in tenths, at most 20). Resending of all attached images happens about every 100 rounds.
 
@@ -47,7 +47,7 @@ The first argument of `changeimg*` is the index of an image that exists; for `ch
 | --- | --- | --- |
 | `setimg(image)` | `s` | Shows the NPC with the picture; it stops being a character and forgets the shown part. |
 | `setimgpart(image, x, y, w, h)` | `siiii` | Shows a part of the picture. `x`, `y` clamped to 0..16000, `w`, `h` at least 0; the NPC cannot be hit afterwards. |
-| `setcharani(ani, params)` | `ss` | Plays the gani as the NPC's character (comma-separated `params`); the NPC loses its picture. |
+| `setcharani(ani, params)` | `ss` | Plays the animation as the NPC's character (comma-separated `params`); the NPC loses its picture. |
 | `setchargender(g)` | `s` | Character gender text. |
 | `showcharacter()` | | The NPC looks like a standard character. Also set `this.body`. |
 | `show()` / `hide()` | | Show / hide for everyone (the server is told). |
@@ -117,10 +117,10 @@ function onCreated() {
 
 | Member | Type | Access | Notes |
 | --- | --- | --- | --- |
-| `ani` | object | read, write | Current gani. Takes a name or, from client 7.025, the `ani` of another object (`this.ani = player.ani;`), without its parameters. `aniparams` (text) and `anistep` (integer) are read only. |
+| `ani` | object | read, write | Current animation. Takes a name or, from client 7.025, the `ani` of another object (`this.ani = player.ani;`), without its parameters. `aniparams` (text) and `anistep` (integer) are read only. |
 | `dir` | integer | read, write | 0 up, 1 left, 2 down, 3 right. |
 | `body`, `bodyimg`, `head`, `headimg`, `shield`, `sword` | text | read, write | Look images. |
-| `colors` | object | read | The colour slots (skin, coat, sleeves, shoes, belt). `attr` holds the attributes `attr[1]` to `attr[255]` (see [Animations](../formats/gani.md#82-attributes-attr1attr255)). |
+| `colors` | object | read | The colour slots (skin, coat, sleeves, shoes, belt). `attr` holds the attributes `attr[1]` to `attr[255]` (see [Animations](../formats/older-animations.md#82-attributes-attr1attr255)). |
 | `sprite` | integer | read, write | |
 | `gmap` | object | read | The gmap the object is on. |
 | `attachedtoobject` | object | read | `attachid`, `attachtype` (integers) describe the attachment. |

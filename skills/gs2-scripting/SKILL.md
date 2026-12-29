@@ -55,11 +55,11 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - `@` joins text; `+` adds numbers.
 - `temp.` lives for one call, `this.` belongs to the object, `client.` can be changed by the player and `clientr.` only by the server. Never trust `client.` or the parameters of `onActionServerSide` without a check.
 - `join()` works for the side it is written on: a class with a client part needs a `join()` after `//#CLIENTSIDE` too.
-- **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: a gani that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
+- **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: an animation that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
 - `_("text")` translates only on the client. On the server it returns the text, so send the original text and translate it in the client part.
 - Since client 7.038 `openurl` and links in texts ask the player first, and only one question is open at a time: open a link from a click, not from a timer.
 - 3D maps need client 7.043 and a new GameServer; which name needs which version is in `docs/gs2/3d/README.md`. Ask for the version of the server before you use the newest names. In a client script test `gameversion > 7.0425`, not `>= 7.043`.
-- `town.apx` and `town.nw` are two levels, so name a level with its ending. An animation needs none: `walk` is `walk.apa`, or `walk.gani` when there is no such file.
+- `town.apx` and `town.nw` are two levels, so name a level with its ending. An animation needs none: `walk` is `walk.apa`.
 - The main folder of a server is `levels/`. A path that starts with `world/` finds nothing any more.
 - Values inside a `new Gui...Profile` block must be literals.
 - Client 7.022 renamed `graalversion` to `gameversion`, `GraalControl` to `GameControl`, `$pref::Graal::` to `$pref::game::` and more. The old names are being removed and then fail without a message. Never write them; list: `docs/gs2/reference/renamed-names.md`, whole server: skill `alpaxis-convert-names`.
@@ -71,4 +71,4 @@ Read the script once more for these: every function exists with these parameters
 
 Never send a script to a live server unless the user asked for it.
 
-Related skills: `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-ganis`, `alpaxis-particles`.
+Related skills: `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-animations`, `alpaxis-particles`.

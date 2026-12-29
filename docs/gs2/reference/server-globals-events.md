@@ -86,7 +86,7 @@ These are raised on the NPC, weapon or level NPC concerned. The member side of e
 | `onCompusdied()` | NPCs of the level. |
 | `onWasHit`, `onWasShot`, `onWasThrown`, `onWasPelt`, `onExploded` | The NPC that was hit, shot, thrown, pelted or in an explosion. The exact parameters are not verified here; see [events-reference.md](events-reference.md). |
 | `onActionServerSide(action, params...)` | The NPC (action first, then the other parameters) or the weapon, called by a client `triggerserver`. For a weapon the parameters are passed as sent. |
-| `onActionProjectile(params...)` | The NPC a projectile hits. It gets **only** the parameters given with `setshootparams` (or after the gani in `shoot`). |
+| `onActionProjectile(params...)` | The NPC a projectile hits. It gets **only** the parameters given with `setshootparams` (or after the animation in `shoot`). |
 | `onActionProjectile(x, y, params...)` | The Control-NPC, where a projectile lands: the position first, then the same parameters. |
 | `onNpcWarped()` | The NPC after it was moved to another level. |
 | `onMovementFinished()` | The NPC after a `move` ended. |

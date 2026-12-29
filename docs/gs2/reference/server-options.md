@@ -126,7 +126,7 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 | `novoicechat` | `false` | Whether voice chat is refused. See [voice chat](voice-chat.md). |
 | `voicerange` | `32` | The distance in tiles within which players hear a speaker (0: everyone in the level area); `player.voicerange` overrides it. |
 | `voicechatlevels` | empty | The levels and gmaps voice chat works in, comma-separated, with `*` and `?` allowed; empty means everywhere. |
-| `projectileallowedanis` | `all` | The animations clients' projectiles (shoot) may have: all, or a list of ganis; other projectiles are refused. |
+| `projectileallowedanis` | `all` | The animations clients' projectiles (shoot) may have: all, or a list of animations; other projectiles are refused. |
 | `projectilefilterlog` | `false` | Whether a refused projectile is written to logs/projectilefilter.txt. |
 | `projectilelogdistance` | `false` | Whether a projectile refused for projectilemaxdistance is written to logs/projectilefilter.txt. |
 | `projectilemaxdistance` | `0` | How far, in tiles from the player, a projectile it shoots may start; farther ones are refused. 0: no limit. |

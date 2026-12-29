@@ -21,7 +21,7 @@ python "<kit>/tools/init_kit.py"
 
 Then look at the result:
 
-1. `roots` are the folders with levels, ganis and images. Remove folders that hold no game files.
+1. `roots` are the folders with levels, animations and images. Remove folders that hold no game files.
 2. `tiledefs` come from `addtiledef` calls with plain values in local scripts. When the list is missing, the tools use `pics1.png` of type 0. If the project has another tileset, ask the user for its image, the start of the level names, and the type (0 old, 1 new).
 3. Show the user the file in a few words. From now on, load the matching skill of the kit for work on GS2 or Alpaxis content in this project.
 

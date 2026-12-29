@@ -221,8 +221,8 @@
     "params": ["str", "str"],
     "returns": "void",
     "scope": "global",
-    "description": "TServerPlayer.setani(str, str) - Sets the player's animation to the specified animation name. The second parameter is an optional parameter that can be accessed in the gani via PARAM1, PARAM2, etc., and can be used to pass data like image filenames to display icons or other visual elements.",
-    "example": "// Set animation with parameter for icon display\nsetani(\"chest_item\", \"mega_rupee.png\");\n// In the gani, PARAM1 would contain \"mega_rupee.png\" and can be used to display the icon\n\n// Set basic animation without parameters\nsetani(\"walk\", \"\");\n\n// Serverside - set another player's animation\nwith (findplayer(\"accountname\")) {\n    setani(\"idle\", \"\");\n}"
+    "description": "TServerPlayer.setani(str, str) - Sets the player's animation to the specified animation name. The second parameter is an optional parameter that can be accessed in the animation via PARAM1, PARAM2, etc., and can be used to pass data like image filenames to display icons or other visual elements.",
+    "example": "// Set animation with parameter for icon display\nsetani(\"chest_item\", \"mega_rupee.png\");\n// In the animation, PARAM1 would contain \"mega_rupee.png\" and can be used to display the icon\n\n// Set basic animation without parameters\nsetani(\"walk\", \"\");\n\n// Serverside - set another player's animation\nwith (findplayer(\"accountname\")) {\n    setani(\"idle\", \"\");\n}"
   },
   "setbody": {
     "name": "setbody",
@@ -15621,7 +15621,7 @@
     "params": ["client", "scriptname", "version"],
     "returns": "void",
     "scope": "serverside",
-    "description": "Event triggered when sending want gani script to client",
+    "description": "Event triggered when sending want animation script to client",
     "example": "",
     "type": ""
   },
@@ -17743,7 +17743,7 @@
     "params": ["Name"],
     "returns": "void",
     "scope": "clientside",
-    "description": "This is basicly a wrapper around TShowImg for displaying all kind of Alpaxis content inside the GUI, including animations (ganis) and particle effects.\n\nNote: like with normal GUI controls the content of this control might be clipped at the control border, so use width and height to resize the control, and offsetx and offsety to shift the content so that animations or particles are not drawn half.\n\nVariables\nAll variables from TShowImg are available for this control as well. Additional variables:\n\nName\tType\tDescription\noffsetx\tinteger\tdisplay offset for 'showimg' inside the control\noffsety\tinteger\tdisplay offset for 'showimg' inside the control\nshowimg\tobject\tthe actual TShowImg object which contains all the logic",
+    "description": "This is basicly a wrapper around TShowImg for displaying all kind of Alpaxis content inside the GUI, including animations and particle effects.\n\nNote: like with normal GUI controls the content of this control might be clipped at the control border, so use width and height to resize the control, and offsetx and offsety to shift the content so that animations or particles are not drawn half.\n\nVariables\nAll variables from TShowImg are available for this control as well. Additional variables:\n\nName\tType\tDescription\noffsetx\tinteger\tdisplay offset for 'showimg' inside the control\noffsety\tinteger\tdisplay offset for 'showimg' inside the control\nshowimg\tobject\tthe actual TShowImg object which contains all the logic",
     "example": "new GuiShowImgCtrl(\"Test_ShowImg\") {\n  x = 10;\n  y = 10;\n  width = 60;\n  height = 60;\n  ani = \"walk\";\n}"
   },
   "Adventure_getInstallationPath": {

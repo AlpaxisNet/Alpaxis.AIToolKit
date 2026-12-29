@@ -1,8 +1,8 @@
-# Builds a .gani: from a sheet with a grid, from a folder of frames, or from a JSON recipe (also on top of another gani).
-# Usage:   python build_gani.py --sheet demo_spark.png --cell 32x32 --single --wait 1 --loop
-#          python build_gani.py --frames gani_frames/walk --title my_walk
-#          python build_gani.py slash.json
-# Manual:  docs/tools/ganis.md. Look at the result with render_gani.py.
+# Builds an animation (.apa): from a sheet with a grid, from a folder of frames, or from a JSON recipe (also on top of another animation).
+# Usage:   python build_animation.py --sheet demo_spark.png --cell 32x32 --single --wait 1 --loop
+#          python build_animation.py --frames animation_frames/walk --title my_walk
+#          python build_animation.py slash.json
+# Manual:  docs/tools/animations.md. Look at the result with render_animation.py.
 import argparse
 import json
 import math
@@ -12,68 +12,89 @@ from pathlib import Path
 
 from PIL import Image
 
-import render_gani
-from render_gani import DEFAULT_ROOTS, DIRS, PARTS, TICK_MS, Assets, Gani
+import render_animation
+from render_animation import DEFAULT_ROOTS, DIRS, PARTS, TICK_MS, Animation, Assets
 
-FIRST_ID = 1000  # above the numbers that the standard ganis use
+FIRST_ID = 1000  # above the numbers that the standard animations use
 
 
 def number(value):
     return f"{value:.4f}".rstrip("0").rstrip(".")
 
 
+def text(value):
+    """A value, in quotes when the format asks for them."""
+    value = str(value)
+    if re.fullmatch(r"[A-Za-z0-9_\-.,/+*#$@]+", value):
+        return value
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+
+
+def sound(value):
+    """(file, place in tiles or None, tick) from a name, or from an object with file, at and after."""
+    if isinstance(value, str):
+        return value, None, 0
+    if isinstance(value, dict):
+        return value["file"], value.get("at"), value.get("after", 0)
+    return tuple(value)
+
+
 class Builder:
     def __init__(self):
-        self.sprites, self.ids, self.effects, self.frames = [], {}, [], []
-        self.head, self.flags, self.single = [], [], False
+        self.sprites, self.ids, self.attached, self.frames = [], {}, [], []
+        self.defaults, self.flags, self.single = [], [], False
 
     def sprite(self, key, image, rect, effects=None):
         """A piece of an image; the same name is only written once."""
         if key in self.ids:
             raise ValueError(f"the sprite {key} exists twice")
-        if not re.fullmatch(r"[^\s,\"]+", image):
-            raise ValueError(f"the image name {image!r} must not have blanks, commas or quotes")
         if image not in PARTS and not re.fullmatch(r"(ATTR|PARAM)[1-9]\d*", image) and "." not in image:
             raise ValueError(f"{image} is neither a file name nor HEAD, BODY, ATTR1, PARAM1 ...")
         ident = self.ids[key] = FIRST_ID + len(self.ids)
-        label = re.sub(r"[^\w .-]", " ", str(key))
-        self.sprites.append(f"SPRITE {ident:4} {image:>15} {rect[0]:4} {rect[1]:4} {rect[2]:4} {rect[3]:4} {label}")
         effects = effects or {}
-        if "color" in effects:
-            color = [*effects["color"], 1][:4]
-            self.effects.append(f"COLOREFFECT {ident} " + " ".join(map(number, color)))
-        for field, word in (("zoom", "ZOOMEFFECT"), ("stretchx", "STRETCHXEFFECT"), ("stretchy", "STRETCHYEFFECT")):
-            if field in effects:
-                self.effects.append(f"{word} {ident} {number(effects[field])}")
-        if "rotation" in effects:  # degrees, clockwise on the screen
-            self.effects.append(f"ROTATEEFFECT {ident} {number(math.radians(effects['rotation']))}")
-        if "mode" in effects:
-            self.effects.append(f"EFFECTMODE {ident} {effects['mode']}")
-            if effects["mode"] == 0 and not 0 < [*effects.get("color", ()), 1, 1, 1, 1][3] < 1:
-                print(f"note: {key}: mode 0 only adds light when the alpha of color is between 0 and 1")
+        color = [*effects["color"], 1][:4] if "color" in effects else None
+        rotation = math.radians(effects["rotation"]) if "rotation" in effects else 0  # degrees, clockwise on the screen
+        self.add(ident, image, rect, key, effects.get("zoom", 1), effects.get("stretchx", 1), effects.get("stretchy", 1),
+                 rotation, color, effects.get("mode", 0))
+        if effects.get("mode") == 0 and not 0 < (color or [1] * 4)[3] < 1:
+            print(f"note: {key}: mode 0 only adds light when the alpha of color is between 0 and 1")
+
+    def add(self, ident, image, rect, label, zoom, stretch_x, stretch_y, rotation, color, mode):
+        row = f"sprite {ident} {text(image)} at={rect[0]},{rect[1]} size={rect[2]},{rect[3]}"
+        for word, value, usual in (("zoom", zoom, 1), ("stretchx", stretch_x, 1), ("stretchy", stretch_y, 1), ("rotate", rotation, 0)):
+            if value != usual:
+                row += f" {word}={number(value)}"
+        if color and tuple(color) != (1, 1, 1, 1):
+            row += " color=" + ",".join(map(number, color))
+        if mode:
+            row += f" mode={mode}"
+        self.sprites.append(row + (f" name={text(label)}" if label else ""))
 
     def text(self):
-        rows = ["GANI0001", *self.head, *self.sprites, *self.effects, "", *self.flags, "", "ANI"]
+        rows = ["APXANI 1", *self.flags, *self.defaults, *self.sprites, *self.attached]
         for frame in self.frames:
-            for line in frame["lines"]:
-                rows.append(", ".join(f"{token:>4} {x:3} {y:3}" for token, x, y in line))
-            rows += [f"PLAYSOUND {name}" for name in frame["sounds"]]
-            if frame["wait"]:
-                rows.append(f"WAIT {frame['wait']}")
-            rows.append("")
-        return "\r\n".join([*rows, "ANIEND"]) + "\r\n"
+            length = f" time={frame['time']}" if frame.get("time") else f" wait={frame['wait']}" if frame["wait"] else ""
+            rows.append(f"frame{length}:")
+            for side, line in zip(("all",) if self.single else DIRS, frame["lines"]):
+                if line:
+                    rows.append(f"\t{side} " + " ".join(f"{token} {x},{y}" for token, x, y in line))
+            for name, at, after in frame["sounds"]:
+                rows.append(f"\tsound {text(name)}" + (" at=" + ",".join(map(number, at)) if at else "") + (f" after={after}" if after else ""))
+            rows += ["\t" + mark for mark in frame.get("marks", [])]
+            rows.append("end")
+        return "\n".join(rows) + "\n"
 
 
 def set_flags(builder, options):
-    for key, word in (("loop", "LOOP"), ("continuous", "CONTINUOUS"), ("single", "SINGLEDIRECTION"),
-                      ("antialias", "ANTIALIAS"), ("rotateprojectile", "ROTATEPROJECTILE")):
+    for key, word in (("loop", "loop"), ("continuous", "continuous"), ("single", "onedirection"), ("antialias", "antialias"),
+                      ("smooth", "smooth"), ("rotateprojectile", "rotateprojectile")):
         if options.get(key) and word not in builder.flags:
             builder.flags.append(word)
-    if options.get("setbackto"):
-        builder.flags = [f for f in builder.flags if not f.startswith("SETBACKTO")] + [f"SETBACKTO {options['setbackto']}"]
-        if "LOOP" in builder.flags:
-            print("note: a gani with loop never ends, so setbackto does nothing")
-    builder.single = "SINGLEDIRECTION" in builder.flags
+    if options.get("next"):
+        builder.flags = [f for f in builder.flags if not f.startswith("next ")] + [f"next {text(options['next'])}"]
+        if "loop" in builder.flags:
+            print("note: an animation with loop never ends, so next does nothing")
+    builder.single = "onedirection" in builder.flags
 
 
 # ---------------------------------------------------------------- the three sources
@@ -114,7 +135,7 @@ def from_sheet(args):
 
 
 def from_frames(args, title):
-    """The reverse of render_gani.py: packs the frames into one sheet, without the empty border and without repeats."""
+    """The reverse of render_animation.py: packs the frames into one sheet, without the empty border and without repeats."""
     folder = Path(args.frames)
     manifest = folder / "manifest.json"
     info = json.loads(manifest.read_text("utf-8")) if manifest.is_file() else {}
@@ -127,13 +148,13 @@ def from_frames(args, title):
         print("note: no manifest.json, the top left of the frames is put at 0,0; use --offset to move it")
     groups = [d for d in DIRS if (folder / d).is_dir()]
     if groups and len(groups) != 4:
-        raise ValueError("a gani has 1 or 4 directions; found " + ", ".join(groups))
+        raise ValueError("an animation has 1 or 4 directions; found " + ", ".join(groups))
     lists = [sorted((folder / d).glob("*.png")) for d in groups] or [
         sorted(p for p in folder.glob("*.png") if p.name != "sheet.png")]
     if not lists[0] or len({len(files) for files in lists}) != 1:
         raise ValueError("every direction needs the same number of frames: "
                          + ", ".join(f"{g or 'all'} {len(f)}" for g, f in zip(groups or [""], lists)))
-    options = {"loop": info.get("loop"), "continuous": info.get("continuous"), "setbackto": info.get("setbackto")}
+    options = {"loop": info.get("loop"), "continuous": info.get("continuous"), "smooth": info.get("smooth"), "next": info.get("next")}
     options.update({k: v for k, v in vars(args).items() if k in options and v})
     options["single"] = not groups
     builder, image_name = Builder(), f"{title}.png"
@@ -166,48 +187,50 @@ def from_frames(args, title):
         builder.sprite(names[key], image_name, (*spots[key], *cut.size))
     timing = next(iter(info.get("directions", {}).values()), [])
     for index in range(len(lists[0])):
-        ticks = round(timing[index]["ms"] / TICK_MS) if index < len(timing) else args.wait + 1
-        sounds = [s for s in timing[index].get("sounds", [])] if index < len(timing) else []
+        shown = timing[index] if index < len(timing) else {"ms": (args.wait + 1) * TICK_MS}
+        whole = shown["ms"] % TICK_MS == 0
         builder.frames.append({"lines": [[(builder.ids[names[line[index][0]]], *line[index][1:])] for line in placed],
-                               "sounds": sounds, "wait": max(0, ticks - 1)})
+                               "sounds": [sound(v) for v in shown.get("sounds", [])], "marks": shown.get("marks", []),
+                               "wait": max(0, shown["ms"] // TICK_MS - 1) if whole else 0, "time": 0 if whole else shown["ms"]})
     return builder, {image_name: sheet}
 
 
-def take_base(builder, path):
-    """Keeps the sprites, effects and frames of another gani. Its flags stay too, unless the recipe changes them."""
-    base = Gani(path)
+def take_base(builder, base):
+    """Keeps the sprites and frames of another animation. Its flags stay too, unless the recipe changes them."""
     if base.movie or base.has_script or not base.frames:
         raise ValueError(f"{base.name} is a movie, has a script or has no frames; it cannot be a base")
-    for row in base.path.read_text("cp1252").splitlines():
-        word = row.split(" ")[0]
-        if word in ("SPRITE", "ATTACHSPRITE", "ATTACHSPRITE2", "COLOREFFECT", "ZOOMEFFECT", "ROTATEEFFECT",
-                    "STRETCHXEFFECT", "STRETCHYEFFECT", "EFFECTMODE") or word.startswith(("DEFAULT", "LAYER")):
-            builder.head.append(row.rstrip())
-        elif word in ("LOOP", "CONTINUOUS", "SINGLEDIRECTION", "ANTIALIAS", "ROTATEPROJECTILE", "SETBACKTO"):
-            builder.flags.append(row.rstrip())
-        elif word == "ANI":
-            break
+    for ident, s in base.sprites.items():
+        builder.add(ident, s.source, s.rect, s.label, s.zoom, s.stretch_x, s.stretch_y, s.rotation, s.color, s.mode)
+        builder.attached += [f"attach {ident} {other} at={x},{y}" for other, x, y in s.above]
+        builder.attached += [f"attach {ident} {other} at={x},{y} behind" for other, x, y in s.below]
+    builder.defaults += [f"default {key} {text(value)}" for key, value in base.defaults.items()]
+    set_flags(builder, {"loop": base.loop, "continuous": base.continuous, "single": base.single, "antialias": base.antialias,
+                        "smooth": base.smooth, "rotateprojectile": base.rotate_projectile})
+    if base.next:
+        builder.flags.append(f"next {text(base.next)}")
+    if base.layer_number is not None:
+        builder.flags.append(f"layer {base.layer_number}")
     clash = [i for i in base.sprites if i >= FIRST_ID]
     if clash:
         builder.ids.update({("base", i): i for i in range(max(clash) - FIRST_ID + 1)})
     for frame in base.frames:
-        builder.frames.append({"lines": [list(d) for d in frame.dirs], "sounds": list(frame.sounds), "wait": frame.wait})
+        builder.frames.append({"lines": [list(d) for d in frame.dirs], "sounds": list(frame.sounds), "marks": list(frame.marks),
+                               "wait": frame.wait, "time": frame.time})
 
 
 def from_recipe(recipe, assets):
     builder = Builder()
     if "base" in recipe:
-        name = recipe["base"].removesuffix(".gani") + ".gani"
-        path = assets.find(name)
-        if not path:
-            raise ValueError(f"base animation not found: {name}")
-        take_base(builder, path)
+        base = assets.animation(recipe["base"])
+        if not base:
+            raise ValueError(f"base animation not found: {recipe['base']}")
+        take_base(builder, base)
         for flag in ("loop", "continuous"):
             if recipe.get(flag) is False:
-                builder.flags = [f for f in builder.flags if f != flag.upper()]
+                builder.flags = [f for f in builder.flags if f != flag]
     set_flags(builder, recipe)
     if "layer" in recipe:
-        builder.flags.append(f"LAYER {recipe['layer']}")
+        builder.flags = [f for f in builder.flags if not f.startswith("layer ")] + [f"layer {recipe['layer']}"]
     for key, sprite in recipe.get("sprites", {}).items():
         if "grid" in sprite:  # one sprite for each cell: "key column row"
             width, height, columns, rows = sprite["grid"]
@@ -220,7 +243,7 @@ def from_recipe(recipe, assets):
             builder.sprite(key, sprite["image"], sprite["rect"], sprite)
     sides = ("all",) if builder.single else DIRS
     for index, frame in enumerate(recipe.get("frames", [])):
-        known = {"wait", "sound", "sounds", "all", *DIRS}
+        known = {"wait", "time", "sound", "sounds", "marks", "all", *DIRS}
         if set(frame) - known:
             raise ValueError(f"frame {index}: unknown word {', '.join(sorted(set(frame) - known))}")
         if index == len(builder.frames):
@@ -236,33 +259,34 @@ def from_recipe(recipe, assets):
                     raise ValueError(f"frame {index}: unknown sprite {key}")
                 (under if "under" in item[3:] else above).append((builder.ids.get(key, key), int(x), int(y)))
             line[:] = [*under, *line, *above]
-            if not line:
-                raise ValueError(f"frame {index}: {side} has no sprite; the client would drop the line")
-        target["wait"] = frame.get("wait", target["wait"])
-        target["sounds"] += frame.get("sounds", [frame["sound"]] if "sound" in frame else [])
+        if "wait" in frame or "time" in frame:
+            target["wait"], target["time"] = frame.get("wait", 0), frame.get("time", 0)
+        target["sounds"] += [sound(v) for v in frame.get("sounds", [frame["sound"]] if "sound" in frame else [])]
+        target.setdefault("marks", []).extend(frame.get("marks", []))
     if not builder.frames:
         raise ValueError("the recipe has no frames")
     drawn = len(recipe.get("frames", []))
     if "base" in recipe and 0 < drawn < len(builder.frames):
-        render_gani.warnings.append(f"the recipe draws on {drawn} of the {len(builder.frames)} frames of {recipe['base']}; "
+        render_animation.warnings.append(f"the recipe draws on {drawn} of the {len(builder.frames)} frames of {recipe['base']}; "
                                     "the others show only the base")
     return builder, {}
 
 
 def main():
-    cli = argparse.ArgumentParser(description="Build a gani.", allow_abbrev=False)
+    cli = argparse.ArgumentParser(description="Build an animation.", allow_abbrev=False)
     cli.add_argument("recipe", nargs="?", help="a JSON recipe")
     cli.add_argument("--sheet", metavar="IMAGE", help="a sheet: a column for each frame, a row for each direction")
     cli.add_argument("--cell", metavar="WxH", help="with --sheet: the size of a frame")
     cli.add_argument("--rows", default="up,left,down,right", help="with --sheet: the directions of the rows")
-    cli.add_argument("--frames", metavar="FOLDER", help="pack a folder of frames, as render_gani.py writes them")
+    cli.add_argument("--frames", metavar="FOLDER", help="pack a folder of frames, as render_animation.py writes them")
     cli.add_argument("--single", action="store_true", help="one direction")
     cli.add_argument("--wait", type=int, default=0, help="extra ticks of 50 ms for each frame (default 0)")
     cli.add_argument("--offset", metavar="X,Y", help="where the frame is drawn, in pixels from the position of the object")
     cli.add_argument("--loop", action="store_true")
     cli.add_argument("--continuous", action="store_true")
-    cli.add_argument("--setbackto", metavar="GANI")
-    cli.add_argument("--title", help="file name without .gani")
+    cli.add_argument("--next", metavar="ANIMATION", help="what plays after the last frame")
+    cli.add_argument("--smooth", action="store_true", help="sprites slide from one frame to the next")
+    cli.add_argument("--title", help="file name without .apa")
     cli.add_argument("--out", default=".", metavar="FOLDER")
     cli.add_argument("--force", action="store_true", help="overwrite files that exist")
     cli.add_argument("--root", action="append", default=[], metavar="FOLDER", help="search this folder first")
@@ -282,24 +306,24 @@ def main():
     except (KeyError, IndexError, TypeError) as error:
         sys.exit(f"the recipe is not complete: {type(error).__name__} {error}")
     out = Path(args.out)
-    target = out / f"{title}.gani"
+    target = out / f"{title}.apa"
     taken = [p.name for p in (target, *(out / n for n in images)) if p.exists()]
     if taken and not args.force:
         sys.exit(f"already there: {', '.join(taken)}. Use another --title or --force.")
     out.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(builder.text().encode("cp1252"))
+    target.write_bytes(builder.text().encode("utf-8"))
     for name, image in images.items():
         image.save(out / name)
     # Read it back as the client does.
-    check = Gani(target)
-    for text in render_gani.warnings:
+    check = Animation(target, assets.find)
+    for text in render_animation.warnings:
         print("note: " + text)
     if len(check.frames) != len(builder.frames):
         sys.exit(f"error: {len(builder.frames)} frames were written but the client reads {len(check.frames)}")
     missing = {s.source for s in check.sprites.values() if "." in s.source and not assets.find(s.source)
                and not (out / s.source).is_file() and not (args.sheet and Path(args.sheet).name == s.source)}
     print(f"{target.resolve()}: {len(check.frames)} frames, {'1 direction' if check.single else '4 directions'}, "
-          f"{check.ticks * TICK_MS} ms" + "".join(f", image {n}" for n in images))
+          f"{check.ms} ms" + "".join(f", image {n}" for n in images))
     for name in sorted(missing):
         print(f"note: image not found: {name}")
 

@@ -1,7 +1,7 @@
-# Renders a gani to PNG frames, one folder per direction, following docs/gs2/formats/gani.md.
-# Usage:   python render_gani.py idle --head head_hero.png --body body_hero.png --attr1 hat_wizard.png
-#          python render_gani.py idle --info
-# Manual:  docs/tools/ganis.md. Needs Python 3.10+, Pillow and numpy.
+# Renders an animation (.apa) to PNG frames, one folder per direction, following docs/gs2/formats/apa-animations.md.
+# Usage:   python render_animation.py idle --head head_hero.png --body body_hero.png --attr1 hat_wizard.png
+#          python render_animation.py idle --info
+# Manual:  docs/tools/animations.md. Needs Python 3.10+, Pillow and numpy.
 import argparse
 import copy
 import json
@@ -21,6 +21,7 @@ from kit_config import DEFAULT_ROOTS
 
 DIRS = ("up", "left", "down", "right")
 TICK_MS = 50
+ANI_EXTS = (".apa", ".gani")  # the client also reads the second, older format; the first wins
 IMAGE_EXTS = (".dds", ".gif", ".mng", ".png", ".jp2", ".jpg", ".jpeg", ".tga", ".bmp", ".dib")
 PARTS = ("HEAD", "BODY", "SWORD", "SHIELD", "HORSE", "SPRITES", "PICS")
 SHIELD_SIZE = (38, 20)
@@ -62,6 +63,15 @@ def words(text):
     return [w for w in re.split(r"[ ,]+", text) if w]
 
 
+def bare(name):
+    """The name of an animation without its ending."""
+    return next((name[:-len(e)] for e in ANI_EXTS if name.lower().endswith(e)), name)
+
+
+def is_animation(text):
+    return text.lower().endswith(ANI_EXTS)
+
+
 def is_image(text):
     return text.lower().endswith(IMAGE_EXTS)
 
@@ -73,9 +83,89 @@ def blend_mode(color, mode):
     return mode if mode in (2, 3) else 1
 
 
+class Element:
+    """A line of an Alpaxis text format: its name, values, named values and block."""
+
+    def __init__(self, name):
+        self.name, self.values, self.named, self.block = name, [], {}, []
+
+    def value(self, index):
+        return self.values[index] if index < len(self.values) else ""
+
+    def whole(self, key, default=0):
+        return max(0, read_int(self.named[key])) if key in self.named else default
+
+    def number(self, key, default):
+        return read_float(self.named[key]) if key in self.named else default
+
+    def numbers(self, key, count):
+        return numbers(self.named.get(key, ""), count)
+
+
+def numbers(text, count):
+    return [read_float(p) for p in (text.split(",") + [""] * count)[:count]]
+
+
+def read_line(line, number):
+    """(element, whether a block follows), as docs/gs2/formats/alpaxis-formats.md describes it."""
+    element, at = None, 0
+
+    def word():
+        nonlocal at
+        if line[at:at + 1] != '"':
+            found = re.compile(r'[^ \t=:"]*').match(line, at)
+            if not found[0] and at < len(line) and line[at] not in " \t":
+                raise ValueError(f"line {number} has an unexpected {line[at]}")
+            at = found.end()
+            return found[0]
+        found = re.compile(r'"((?:\\.|[^"\\])*)"').match(line, at)
+        if not found:
+            raise ValueError(f"line {number} has a text without its closing quote")
+        at = found.end()
+        return re.sub(r"\\(.)", lambda m: "\n" if m[1] == "n" else m[1], found[1])
+
+    while True:
+        while line[at:at + 1] in (" ", "\t"):
+            at += 1
+        if at >= len(line):
+            return element, False
+        if line[at] == ":" and not line[at + 1:].strip(" \t"):
+            return element, True
+        quoted, text = line[at] == '"', word()
+        if element is None:
+            element = Element(text)
+        elif not quoted and line[at:at + 1] == "=":
+            at += 1
+            element.named.setdefault(text, word())
+        else:
+            element.values.append(text)
+
+
+def read_elements(text, header):
+    lines = text.removeprefix("\ufeff").replace("\r\n", "\n").split("\n")
+    if lines[0].rstrip(" \t") != f"{header} 1":
+        raise ValueError(f"the file does not begin with {header} 1")
+    elements, block = [], None
+    for number, line in enumerate(lines[1:], 2):
+        if block is not None:
+            if line == "end":
+                block = None
+            else:
+                block.append(line.removeprefix("\t"))
+        elif line.strip(" \t"):
+            element, opens = read_line(line, number)
+            if element is None:
+                raise ValueError(f"line {number} has no word")
+            elements.append(element)
+            block = element.block if opens else None
+    if block is not None:
+        raise ValueError(f"the block of {elements[-1].name} has no end")
+    return elements
+
+
 class Sprite:
-    def __init__(self, source, left, top, width, height):
-        self.source, self.rect = source, (left, top, width, height)
+    def __init__(self, source, left, top, width, height, label=""):
+        self.source, self.rect, self.label = source, (left, top, width, height), label
         self.above, self.below = [], []  # ATTACHSPRITE, ATTACHSPRITE2
         self.color = (1.0, 1.0, 1.0, 1.0)
         self.zoom = self.stretch_x = self.stretch_y = 1.0
@@ -94,23 +184,120 @@ class Sprite:
 
 class Frame:
     def __init__(self):
-        self.dirs, self.wait, self.sounds = [], 0, []
+        self.dirs, self.wait, self.time = [], 0, 0
+        self.sounds, self.marks = [], []  # (file, place or None, tick); lines with hit boxes, points and events
 
     @property
-    def ticks(self):
-        return max(1, 1 + self.wait)
+    def ms(self):
+        return self.time or max(1, 1 + self.wait) * TICK_MS
 
 
-class Gani:
-    def __init__(self, path):
-        self.path, self.name = Path(path), Path(path).stem.lower()
+class Animation:
+    def __init__(self, path, find=None):
+        self.path, self.name, self.find = Path(path), Path(path).stem.lower(), find
         self.sprites, self.frames, self.defaults, self.actors = {}, [], {}, []
-        self.loop = self.continuous = self.single = self.antialias = False
+        self.loop = self.continuous = self.single = self.antialias = self.smooth = False
         self.movie = self.has_script = self.rotate_projectile = False
-        self.setbackto, self.layer, self.length = "", 0, 100
-        self.parse(self.path.read_bytes().decode("cp1252", "replace"))
+        self.next, self.layer, self.layer_number, self.length = "", 0, None, 100
+        data = self.path.read_bytes()
+        if re.match(rb"(\xef\xbb\xbf)?APXANI ", data):
+            try:
+                self.read(read_elements(data.decode("utf-8", "replace"), "APXANI"))
+            except ValueError as error:
+                warn(f"{self.name}: {error}; the client shows nothing")
+        else:
+            self.parse(data.decode("cp1252", "replace"))
+        self.sprites_in_use = {n for f in self.frames for d in f.dirs for n, _, _ in d}
+
+    def set_layer(self, number):
+        self.layer_number, self.layer = number, number - 1 if number < 3 else 8 if number == 3 else number + 6
+
+    def read(self, elements):
+        """The Alpaxis format."""
+        self.single = any(e.name == "onedirection" for e in elements)
+        attached = self.read_sprites(elements)
+        for element in elements:
+            if element.name == "use":
+                path = self.find and not element.value(0).lower().endswith(ANI_EXTS[1]) and self.find(bare(element.value(0)) + ANI_EXTS[0])
+                if path:
+                    attached += self.read_sprites(read_elements(Path(path).read_text("utf-8-sig"), "APXANI"))
+                else:
+                    warn(f"{self.name}: use {element.value(0)}: not found, or not an {ANI_EXTS[0]}")
+        for element in attached:
+            host, other = read_int(element.value(0)), read_int(element.value(1))
+            if host in self.sprites and other in self.sprites:
+                x, y = element.numbers("at", 2)
+                sprite = self.sprites[host]
+                (sprite.below if "behind" in element.values else sprite.above).append((other, int(x), int(y)))
+        for element in elements:
+            if element.name in ("loop", "continuous", "antialias", "smooth", "movie"):
+                setattr(self, element.name, True)
+                if element.name == "movie":
+                    self.length = max(1, element.whole("length", 100))
+            elif element.name == "rotateprojectile":
+                self.rotate_projectile = True
+            elif element.name == "layer":
+                self.set_layer(read_int(element.value(0)))
+            elif element.name == "next":
+                self.next = element.value(0)
+            elif element.name == "default":
+                self.defaults[element.value(0)] = element.value(1)
+            elif element.name == "script":
+                self.has_script = True
+            elif element.name == "frame":
+                self.frames.append(self.read_frame(element))
+            elif element.name == "actor":
+                actor = {"kind": element.value(0).upper(), "name": element.value(1), "keys": []}
+                for row in element.block:
+                    time, _, pairs = row.strip().partition(" ")
+                    values = dict(p.split("=", 1) for p in pairs.split(",") if "=" in p)
+                    if pairs:
+                        actor["keys"].append((read_int(time), {k.strip(): v.strip() for k, v in values.items()}))
+                self.actors.append(actor)
+
+    def read_sprites(self, elements):
+        """Takes the sprites whose numbers are still free and returns what is attached to them."""
+        new = set()
+        for element in elements:
+            ident = read_int(element.value(0))
+            if element.name != "sprite" or len(element.values) < 2 or ident in self.sprites:
+                continue
+            rect = [int(v) for v in element.numbers("at", 2) + element.numbers("size", 2)]
+            sprite = self.sprites[ident] = Sprite(element.value(1), *rect, element.named.get("name", ""))
+            sprite.zoom, sprite.rotation = element.number("zoom", 1.0), element.number("rotate", 0.0)
+            sprite.stretch_x, sprite.stretch_y = element.number("stretchx", 1.0), element.number("stretchy", 1.0)
+            sprite.mode = element.whole("mode")
+            if "color" in element.named:
+                sprite.color = tuple(element.numbers("color", 4))
+            new.add(ident)
+        return [e for e in elements if e.name == "attach" and read_int(e.value(0)) in new]
+
+    def read_frame(self, element):
+        frame, names = Frame(), ("all",) if self.single else DIRS
+        frame.wait, frame.time, frame.dirs = element.whole("wait"), element.whole("time"), [[] for _ in names]
+        for text in element.block:
+            row = read_line(text, 0)[0]
+            if row is None:
+                continue
+            if row.name == "sound":
+                frame.sounds.append((row.value(0), row.numbers("at", 2) if "at" in row.named else None, row.whole("after")))
+            elif row.name in ("hit", "point", "event"):
+                frame.marks.append(text)
+            elif row.name in names or row.name == "all":
+                for token, at in zip(row.values[::2], row.values[1::2]):
+                    if not re.fullmatch(r"(PARAM|ATTR)[1-9]\d*", token):
+                        token = read_int(token)
+                        if token not in self.sprites:
+                            warn(f"{self.name}: a frame places sprite {token}, which does not exist")
+                            continue
+                    x, y = numbers(at, 2)
+                    frame.dirs[0 if row.name == "all" else names.index(row.name)].append((token, int(x), int(y)))
+            else:
+                warn(f"{self.name}: a frame has the unknown word {row.name}")
+        return frame
 
     def parse(self, text):
+        """The older format, which the client still reads."""
         if text and not text.endswith("\n"):
             warn(f"{self.name}: no newline at the end of the file; the client loses the last frame")
         state, frame, actor = "out", None, None
@@ -136,7 +323,9 @@ class Gani:
                         frame.wait += read_int(rest)
                 elif key == "PLAYSOUND" and rest.strip():
                     if frame:
-                        frame.sounds.append(words(rest)[0])
+                        sound = words(rest)
+                        place = [read_float(v) for v in sound[1:3]] if len(sound) > 2 else None
+                        frame.sounds.append((sound[0], place, frame.wait))
                 elif line.strip():
                     placements = self.direction_line(line)
                     if not placements:
@@ -173,12 +362,11 @@ class Gani:
         if state == "ani":
             warn(f"{self.name}: ANI is not closed by a line ANIEND; the client may show nothing")
             close(frame)
-        self.sprites_in_use = {n for f in self.frames for d in f.dirs for n, _, _ in d}
 
     def outside(self, key, rest, bare):
         args = words(rest)[:150]
         if key == "SPRITE" and len(args) >= 6:
-            self.sprites.setdefault(read_int(args[0]), Sprite(args[1], *map(read_int, args[2:6])))
+            self.sprites.setdefault(read_int(args[0]), Sprite(args[1], *map(read_int, args[2:6]), " ".join(args[6:])))
         elif key in ("ATTACHSPRITE", "ATTACHSPRITE2") and len(args) >= 4:
             host, attached = read_int(args[0]), read_int(args[1])
             if host in self.sprites and attached in self.sprites:
@@ -205,14 +393,13 @@ class Gani:
         elif bare == "ROTATEPROJECTILE":
             self.rotate_projectile = True
         elif key == "SETBACKTO":
-            self.setbackto = rest.strip()
+            self.next = rest.strip()
         elif key == "FRAMES" and rest.strip():
             self.length = read_int(rest)
         elif key == "LAYER" and rest.strip():
-            n = read_int(rest)
-            self.layer = n - 1 if n < 3 else 8 if n == 3 else n + 6
+            self.set_layer(read_int(rest))
         elif key.startswith("DEFAULT") and rest.strip():
-            self.defaults[key[7:]] = rest.strip()  # the client ignores these; they are the gani editor's preview
+            self.defaults[key[7:]] = rest.strip()
 
     def direction_line(self, line):
         tokens, found = words(line)[:150], []
@@ -226,25 +413,55 @@ class Gani:
         return found
 
     @property
+    def ms(self):
+        return max(1, self.length) * TICK_MS if self.movie else sum(f.ms for f in self.frames)
+
+    @property
     def ticks(self):
-        return max(1, self.length) if self.movie else sum(f.ticks for f in self.frames)
+        """The length in ticks; not a whole number when frames have a time in milliseconds."""
+        return self.ms // TICK_MS if self.ms % TICK_MS == 0 else self.ms / TICK_MS
+
+    @property
+    def step(self):
+        """The longest time in milliseconds that every change of the animation falls on."""
+        return math.gcd(TICK_MS, *(f.ms for f in self.frames))
 
     def frame_at(self, tick):
+        return self.moment(tick)[0]
+
+    def moment(self, tick):
+        """The frame at a tick, and how much of it has passed, from 0 to 1."""
         if not self.frames:
-            return -1
-        tick = tick % self.ticks if self.loop else min(tick, self.ticks - 1)
+            return -1, 0.0
+        time = round(tick * TICK_MS)
+        time = time % self.ms if self.loop else min(time, self.ms - 1)
         for index, frame in enumerate(self.frames):
-            tick -= frame.ticks
-            if tick < 0:
-                return index
-        return len(self.frames) - 1
+            if time < frame.ms:
+                return index, time / frame.ms
+            time -= frame.ms
+
+    def placements(self, tick, direction):
+        """What the frame at a tick draws. With smooth, sprites slide to their place in the next frame."""
+        index, passed = self.moment(tick)
+        row = self.frames[index].dirs[0 if self.single else direction]
+        if not self.smooth or (index + 1 == len(self.frames) and not self.loop):
+            return row
+        following, seen, moved = {}, {}, []
+        for token, x, y in self.frames[(index + 1) % len(self.frames)].dirs[0 if self.single else direction]:
+            following.setdefault(token, []).append((x, y))
+        for token, x, y in row:
+            nth = seen[token] = seen.get(token, -1) + 1
+            to = following.get(token, [])
+            to = to[nth] if nth < len(to) else (x, y)
+            moved.append((token, round(x + (to[0] - x) * passed), round(y + (to[1] - y) * passed)))
+        return moved
 
     def sources(self):
-        """Every part, attribute and parameter that the gani can take, in order of first use."""
+        """Every part, attribute and parameter that the animation can take, in order of first use."""
         found = {}
         for sprite in self.sprites.values():
             if re.fullmatch(r"(PARAM|ATTR)[1-9]\d*", sprite.source) or sprite.source in PARTS:
-                found[sprite.source] = "image or .gani" if sprite.source.startswith("ATTR") else "image"
+                found[sprite.source] = "image or .apa" if sprite.source.startswith("ATTR") else "image"
         for token in self.sprites_in_use:
             if isinstance(token, str):
                 found[token] = found[token] + " or sprite number" if token in found else "sprite number"
@@ -261,7 +478,7 @@ class Assets:
         self.roots, self.index = [], []
         for root in roots:
             self.add(root)
-        self.images, self.ganis, self.used = {}, {}, {}
+        self.images, self.animations, self.used = {}, {}, {}
 
     def add(self, root):
         root = Path(root)
@@ -281,7 +498,7 @@ class Assets:
         self.index.append(names)
 
     def prefer(self, path):
-        """Search the folder tree that holds this file right after the first folder of the project, so a gani keeps its own server's images."""
+        """Search the folder tree that holds this file right after the first folder of the project, so an animation keeps its own server's images."""
         place = 1 if self.roots and DEFAULT_ROOTS and self.roots[0] == DEFAULT_ROOTS[0] else 0
         for i, root in enumerate(self.roots):
             if i > place and Path(path).resolve().is_relative_to(root.resolve()):
@@ -295,18 +512,15 @@ class Assets:
         name = name.replace("\\", "/").rsplit("/", 1)[-1].lower()
         return next((names[name] for names in self.index if name in names), None)
 
-    def gani(self, name):
-        if name.lower().endswith(".gani"):
-            path, name = self.find(name), name[:-5]
-        else:
-            path = self.find(name + ".gani")
+    def animation(self, name):
+        path = name if os.path.isfile(name) else next(filter(None, (self.find(bare(name) + e) for e in ANI_EXTS)), None)
         if not path:
-            warn(f"animation not found: {name}.gani")
+            warn(f"animation not found: {bare(name)}{ANI_EXTS[0]}")
             return None
-        if path not in self.ganis:
-            self.ganis[path] = Gani(path)
+        if path not in self.animations:
+            self.animations[path] = Animation(path, self.find)
             self.used[os.path.basename(path)] = path
-        return self.ganis[path]
+        return self.animations[path]
 
     def image(self, name):
         """List of (RGBA image, milliseconds): one entry, or one per frame of an animated image."""
@@ -341,7 +555,7 @@ class Assets:
 
 
 class Look:
-    """What the object that plays the gani wears: parts, attributes and the five body colours."""
+    """What the object that plays the animation wears: parts, attributes and the five body colours."""
 
     def __init__(self):
         self.parts, self.attrs, self.colors = {"SPRITES": "sprites.png", "PICS": "pics1.png"}, {}, None
@@ -359,49 +573,48 @@ class Look:
 class Player:
     def __init__(self, assets, look, params):
         self.assets, self.look, self.params = assets, look, params
-        self.total = 1  # grows with the length of every worn gani and animated image that is met
+        self.total = 1  # grows with the length of every worn animation and animated image that is met
         self.shadow = True
 
-    def commands(self, gani, tick, direction):
+    def commands(self, animation, tick, direction):
         """Everything drawn at a tick, back to front: (layer, image name, image frame, sprite, x, y, antialias, body colours)."""
         out = []
-        self.play(gani, self.look, self.params, tick, direction, 0, 0, 0, out, ())
+        self.play(animation, self.look, self.params, tick, direction, 0, 0, 0, out, ())
         return sorted(out, key=lambda c: c[0])
 
-    def play(self, gani, look, params, tick, direction, x, y, layer, out, parents):
+    def play(self, animation, look, params, tick, direction, x, y, layer, out, parents):
         if len(parents) > MAX_DEPTH:
-            return warn("worn ganis are nested too deeply")
-        if gani.has_script:
-            warn(f"{gani.name}: has a SCRIPT block; what the script draws (showimg...) is not rendered")
-        parents = parents + (gani.name,)
-        if gani.movie:
-            return self.play_movie(gani, look, params, tick, direction, x, y, layer, out, parents)
-        index = gani.frame_at(tick)
+            return warn("worn animations are nested too deeply")
+        if animation.has_script:
+            warn(f"{animation.name}: has a script; what the script draws (showimg...) is not rendered")
+        parents = parents + (animation.name,)
+        if animation.movie:
+            return self.play_movie(animation, look, params, tick, direction, x, y, layer, out, parents)
+        index = animation.frame_at(tick)
         if index < 0:
-            return warn(f"{gani.name}: has no frames")
-        lines = gani.frames[index].dirs
-        for token, dx, dy in lines[0 if gani.single else direction]:
-            self.place(gani, token, look, params, tick, direction, x + dx, y + dy, layer, out, parents)
+            return warn(f"{animation.name}: has no frames")
+        for token, dx, dy in animation.placements(tick, direction):
+            self.place(animation, token, look, params, tick, direction, x + dx, y + dy, layer, out, parents)
 
-    def place(self, gani, token, look, params, tick, direction, x, y, layer, out, parents, chain=()):
+    def place(self, animation, token, look, params, tick, direction, x, y, layer, out, parents, chain=()):
         if isinstance(token, str):
             token = read_int(look.value(token, params))
-        if token not in gani.sprites or token in chain or (token == 0 and not self.shadow):
+        if token not in animation.sprites or token in chain or (token == 0 and not self.shadow):
             return
-        sprite, chain = gani.sprites[token], chain + (token,)
+        sprite, chain = animation.sprites[token], chain + (token,)
         args = (look, params, tick, direction)
         for attached, dx, dy in reversed(sprite.below):
-            self.place(gani, attached, *args, x + dx, y + dy, layer, out, parents, chain)
-        self.draw(gani, sprite, *args, x, y, layer, out, parents)
+            self.place(animation, attached, *args, x + dx, y + dy, layer, out, parents, chain)
+        self.draw(animation, sprite, *args, x, y, layer, out, parents)
         for attached, dx, dy in sprite.above:
-            self.place(gani, attached, *args, x + dx, y + dy, layer, out, parents, chain)
+            self.place(animation, attached, *args, x + dx, y + dy, layer, out, parents, chain)
 
-    def draw(self, gani, sprite, look, params, tick, direction, x, y, layer, out, parents):
+    def draw(self, animation, sprite, look, params, tick, direction, x, y, layer, out, parents):
         name = look.value(sprite.source, params)
         if re.fullmatch(r"(PARAM|ATTR)\d+", sprite.source):
             child_name, *child_params = [p.strip() for p in name.split(",")]
-            if sprite.source.startswith("ATTR") and child_name.lower().endswith(".gani"):
-                child = self.assets.gani(child_name)
+            if sprite.source.startswith("ATTR") and is_animation(child_name):
+                child = self.assets.animation(child_name)
                 if child and child.name not in parents:
                     self.total = max(self.total, child.ticks)
                     numbered = {i: p for i, p in enumerate(child_params, 1)}
@@ -420,17 +633,17 @@ class Player:
         if len(frames) > 1:
             cycle = sum(ms for _, ms in frames)
             self.total = max(self.total, math.ceil(cycle / TICK_MS))
-            time = tick * TICK_MS % cycle
+            time = round(tick * TICK_MS) % cycle
             while time >= frames[index][1]:
                 time -= frames[index][1]
                 index += 1
         body = look.colors if sprite.source == "BODY" else None
-        out.append((layer, name, index, sprite, x, y, gani.antialias, body))
+        out.append((layer, name, index, sprite, x, y, animation.antialias, body))
 
-    def play_movie(self, gani, look, params, tick, direction, x, y, layer, out, parents):
-        tick = tick % gani.ticks if gani.loop else min(tick, gani.ticks - 1)
+    def play_movie(self, animation, look, params, tick, direction, x, y, layer, out, parents):
+        tick = tick % animation.ticks if animation.loop else min(tick, animation.ticks - 1)
         placed = []
-        for order, actor in enumerate(gani.actors):
+        for order, actor in enumerate(animation.actors):
             state, started = {}, 0
             for time, values in actor["keys"]:
                 if time <= tick:
@@ -446,7 +659,7 @@ class Player:
             if kind == "SPRITE" and "sprite #" in state:
                 token = state["sprite #"]
                 token = token if re.fullmatch(r"(PARAM|ATTR)[1-9]\d*", token) else read_int(token)
-                self.place(gani, token, look, params, tick, direction, *at, out, parents)
+                self.place(animation, token, look, params, tick, direction, *at, out, parents)
             elif kind == "CHAR":
                 actor_look = copy.deepcopy(look)
                 if state.get("playerlook", "false").lower() != "true":
@@ -455,12 +668,12 @@ class Player:
                         actor_look.parts[part] = state.get(part.lower(), "")
                     actor_look.attrs = {int(k[4:]): v for k, v in state.items() if re.fullmatch(r"attr\d+", k)}
                 numbered = {int(k[5:]): v for k, v in state.items() if re.fullmatch(r"param\d+", k)}
-                child = self.assets.gani(state.get("ani") or "idle")
+                child = self.assets.animation(state.get("ani") or "idle")
                 if child and child.name not in parents:
                     self.play(child, actor_look, numbered, tick - started, read_int(state.get("dir", "2")) % 4,
                               *at, out, parents)
             elif kind == "TEXT":
-                warn(f"{gani.name}: movie TEXT actors are not rendered")
+                warn(f"{animation.name}: movie TEXT actors are not rendered")
 
     @staticmethod
     def between(keys, key, tick):
@@ -474,35 +687,35 @@ class Player:
         (t0, v0), (t1, v1) = before[-1], after[0]
         return v0 + (v1 - v0) * (tick - t0) / (t1 - t0)
 
-    def turns(self, gani, depth=0):
-        """True when the picture depends on the direction, also through a worn gani."""
-        if gani.movie:
+    def turns(self, animation, depth=0):
+        """True when the picture depends on the direction, also through a worn animation."""
+        if animation.movie:
             return False
-        if not gani.single:
+        if not animation.single:
             return True
-        names = [self.look.value(s.source, {}) for s in gani.sprites.values() if s.source.startswith("ATTR")]
-        children = [self.assets.gani(n.split(",")[0].strip()) for n in names if ".gani" in n.lower()]
-        return depth < MAX_DEPTH and any(c and c.name != gani.name and self.turns(c, depth + 1) for c in children)
+        names = [self.look.value(s.source, {}) for s in animation.sprites.values() if s.source.startswith("ATTR")]
+        children = [self.assets.animation(n.split(",")[0].strip()) for n in names if is_animation(n.split(",")[0].strip())]
+        return depth < MAX_DEPTH and any(c and c.name != animation.name and self.turns(c, depth + 1) for c in children)
 
-    def timeline(self, gani, direction, gani_frames_only):
-        """[(tick, ticks, gani frame, draw commands)]: a new entry whenever the gani frame or the picture changes."""
-        entries, tick, last = [], 0, None
-        self.total = gani.ticks
+    def timeline(self, animation, direction, own_frames):
+        """[(tick, ticks, animation frame, draw commands)]: a new entry whenever the animation frame or the picture changes."""
+        entries, tick, last, step = [], 0, None, animation.step / TICK_MS
+        self.total = animation.ticks
         while tick < self.total:
-            index = -1 if gani.movie else gani.frame_at(tick)
-            commands = self.commands(gani, tick, direction)
-            if gani_frames_only:
-                self.total = gani.ticks
-            elif gani.loop and gani.ticks:
-                self.total = math.ceil(self.total / gani.ticks) * gani.ticks
+            index = -1 if animation.movie else animation.frame_at(tick)
+            commands = self.commands(animation, tick, direction)
+            if own_frames:
+                self.total = animation.ticks
+            elif animation.loop and animation.ticks:
+                self.total = math.ceil(self.total / animation.ticks) * animation.ticks
             self.total = min(self.total, self.limit)
-            key = index if gani_frames_only and index >= 0 else (index, commands)
+            key = index if own_frames and index >= 0 else (index, commands)
             if entries and key == last:
-                entries[-1][1] += 1
+                entries[-1][1] += step
             else:
-                entries.append([tick, 1, index, commands])
+                entries.append([tick, step, index, commands])
                 last = key
-            tick += 1
+            tick += step
         return entries
 
 
@@ -666,23 +879,23 @@ def save_sheet(path, rows):
     sheet.save(path)
 
 
-def render(gani, assets, look, params, args):
+def render(animation, assets, look, params, args):
     player, painter = Player(assets, look, params), Painter(assets)
     player.shadow, player.limit = not args.no_shadow, args.max_ticks
-    if not gani.movie and not gani.frames:
-        sys.exit(f"{gani.name}: the file has no frames"
-                 + (", its SCRIPT block draws everything.\n" if gani.has_script else ".\n") + "\n".join(warnings))
-    turning = player.turns(gani)
+    if not animation.movie and not animation.frames:
+        sys.exit(f"{animation.name}: the file has no frames"
+                 + (", its script draws everything.\n" if animation.has_script else ".\n") + "\n".join(warnings))
+    turning = player.turns(animation)
     chosen = [d for d in range(4) if DIRS[d] in args.dirs] if turning else [2]
-    timelines = {d: player.timeline(gani, d, args.gani_frames) for d in chosen}
+    timelines = {d: player.timeline(animation, d, args.own_frames) for d in chosen}
     if player.total >= args.max_ticks:
         warn(f"stopped at {args.max_ticks} ticks (--max-ticks)")
     # One box for all directions and frames, so every picture lines up with the others.
     box = union([painter.bounds(entry[3]) for line in timelines.values() for entry in line])
     if not box:
-        sys.exit(f"{gani.name}: nothing to draw with these parameters. Try --info.\n" + "\n".join(warnings))
+        sys.exit(f"{animation.name}: nothing to draw with these parameters. Try --info.\n" + "\n".join(warnings))
 
-    folder = Path(args.out) / gani.name if args.out else Path("gani_frames") / gani.name
+    folder = Path(args.out) / animation.name if args.out else Path("animation_frames") / animation.name
     clean(folder)
     folder.mkdir(parents=True, exist_ok=True)
     files, directions, rows = [], {}, []
@@ -696,48 +909,50 @@ def render(gani, assets, look, params, args):
             image.save(folder / name)
             images.append(image)
             files.append(name)
-            entry = {"file": name, "tick": tick, "ms": ticks * TICK_MS}
+            entry = {"file": name, "at": round(tick * TICK_MS), "ms": round(ticks * TICK_MS)}
             if index >= 0:
-                entry["gani_frame"] = index
-                if gani.frames[index].sounds:
-                    entry["sounds"] = gani.frames[index].sounds
+                entry["frame"] = index
+                if animation.frames[index].sounds:
+                    entry["sounds"] = animation.frames[index].sounds
+                if animation.frames[index].marks:
+                    entry["marks"] = animation.frames[index].marks
             listed.append(entry)
         directions[label or "all"] = listed
         rows.append(images)
         if args.gif:
-            name = f"{label or gani.name}.gif"
-            save_gif(folder / name, images, [e["ms"] for e in listed], gani.loop)
+            name = f"{label or animation.name}.gif"
+            save_gif(folder / name, images, [e["ms"] for e in listed], animation.loop)
             files.append(name)
     if args.sheet:
         save_sheet(folder / "sheet.png", rows)
         files.append("sheet.png")
     manifest = {
-        "gani": str(gani.path), "size": [(box[2] - box[0]) * args.scale, (box[3] - box[1]) * args.scale],
+        "animation": str(animation.path), "size": [(box[2] - box[0]) * args.scale, (box[3] - box[1]) * args.scale],
         "scale": args.scale,
         "origin": [-box[0] * args.scale, -box[1] * args.scale],
-        "loop": gani.loop, "continuous": gani.continuous, "single_direction": gani.single,
-        "setbackto": gani.setbackto, "parts": look.parts,
+        "loop": animation.loop, "continuous": animation.continuous, "single_direction": animation.single,
+        "smooth": animation.smooth, "next": animation.next, "parts": look.parts,
         "attr": look.attrs, "param": params, "images": assets.used,
         "directions": directions, "warnings": warnings, "files": files,
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), "utf-8")
-    print(f"{gani.name}: {', '.join(f'{k} {len(v)}' for k, v in directions.items())} frame(s), "
+    print(f"{animation.name}: {', '.join(f'{k} {len(v)}' for k, v in directions.items())} frame(s), "
           f"{manifest['size'][0]}x{manifest['size'][1]} px -> {folder.resolve()}")
 
 
-def show_info(gani):
-    kind = "movie" if gani.movie else "1 direction" if gani.single else "4 directions"
-    flags = [n for n, on in (("LOOP", gani.loop), ("CONTINUOUS", gani.continuous), ("ANTIALIAS", gani.antialias),
-                             ("ROTATEPROJECTILE", gani.rotate_projectile), ("SCRIPT", gani.has_script)) if on]
-    print(f"{gani.name}  ({gani.path})")
-    count = f"{gani.ticks} ticks" if gani.movie else f"{len(gani.frames)} frames"
-    print(f"  {kind}, {count}, {gani.ticks * TICK_MS} ms  {' '.join(flags)}"
-          + (f"  SETBACKTO {gani.setbackto}" if gani.setbackto else ""))
+def show_info(animation):
+    kind = "movie" if animation.movie else "1 direction" if animation.single else "4 directions"
+    flags = [n for n, on in (("loop", animation.loop), ("continuous", animation.continuous), ("antialias", animation.antialias), ("smooth", animation.smooth),
+                             ("rotateprojectile", animation.rotate_projectile), ("script", animation.has_script)) if on]
+    print(f"{animation.name}  ({animation.path})")
+    count = f"{animation.ticks} ticks" if animation.movie else f"{len(animation.frames)} frames"
+    print(f"  {kind}, {count}, {animation.ms} ms  {' '.join(flags)}"
+          + (f"  next {animation.next}" if animation.next else ""))
     print("  Accepts:")
-    for source, kind in gani.sources().items():
-        default = gani.defaults.get(source) or {"SPRITES": "sprites.png", "PICS": "pics1.png"}.get(source)
+    for source, kind in animation.sources().items():
+        default = animation.defaults.get(source) or {"SPRITES": "sprites.png", "PICS": "pics1.png"}.get(source)
         print(f"    --{source.lower():<9} {kind}" + (f"  (default {default})" if default else ""))
-    fixed = sorted({s.source for s in gani.sprites.values()
+    fixed = sorted({s.source for s in animation.sprites.values()
                     if s.source not in PARTS and not re.fullmatch(r"(PARAM|ATTR)\d+", s.source)})
     if fixed:
         print("  Fixed images: " + ", ".join(fixed))
@@ -772,19 +987,19 @@ def main():
         i += 1
 
     cli = argparse.ArgumentParser(
-        description="Render ganis to PNG frames, one folder per direction.", allow_abbrev=False,
+        description="Render animations to PNG frames, one folder per direction.", allow_abbrev=False,
         epilog="Also --attr1 .. --attr255 and --param1 .. --param30. Use 'none' as a value to leave a part out.")
-    cli.add_argument("gani", nargs="+", help="gani names or paths; * and ? work on the names of all folders")
+    cli.add_argument("animation", nargs="+", help="animation names or paths; * and ? work on the names of all folders")
     for part in PARTS:
         cli.add_argument("--" + part.lower(), metavar="IMAGE")
     cli.add_argument("--colors", metavar="C,C,C,C,C", help="skin,coat,sleeves,shoes,belt of a classic body image")
     cli.add_argument("--no-defaults", action="store_true",
-                     help="do not fill missing parts from the DEFAULT lines; show exactly what the client would")
-    cli.add_argument("--info", action="store_true", help="only list what the gani accepts")
-    cli.add_argument("--out", metavar="FOLDER", help="where the <gani> folder goes (default: gani_frames)")
+                     help="do not fill missing parts from the default lines; show exactly what the client would")
+    cli.add_argument("--info", action="store_true", help="only list what the animation accepts")
+    cli.add_argument("--out", metavar="FOLDER", help="where the <animation> folder goes (default: animation_frames)")
     cli.add_argument("--dirs", default=",".join(DIRS), help="for example down,left")
-    cli.add_argument("--gani-frames", action="store_true",
-                     help="exactly one picture per frame of the gani, also when a worn gani or a GIF changes in between")
+    cli.add_argument("--own-frames", action="store_true",
+                     help="exactly one picture per frame of the animation, also when a worn animation or a GIF changes in between")
     cli.add_argument("--gif", action="store_true", help="also save an animated preview per direction")
     cli.add_argument("--sheet", action="store_true", help="also save sheet.png: a row per direction")
     cli.add_argument("--scale", type=int, default=1, help="enlarge the pixels, for example 4")
@@ -802,12 +1017,12 @@ def main():
 
     assets = Assets([*args.root, *DEFAULT_ROOTS])
     names = []
-    for name in args.gani:
+    for name in args.animation:
         if any(c in name for c in "*?"):
-            pattern = re.escape(name.lower().removesuffix(".gani")).replace(r"\*", ".*").replace(r"\?", ".")
-            matches = sorted({f for index in assets.index for f in index if re.fullmatch(pattern + r"\.gani", f)})
+            pattern = re.escape(bare(name.lower())).replace(r"\*", ".*").replace(r"\?", ".")
+            matches = sorted({bare(f) for index in assets.index for f in index if is_animation(f) and re.fullmatch(pattern, bare(f))})
             if not matches:
-                cli.error(f"no gani matches {name}")
+                cli.error(f"no animation matches {name}")
             names += matches
         else:
             names.append(name)
@@ -815,21 +1030,21 @@ def main():
     failed, order = False, (list(assets.roots), list(assets.index))
     for name in names:
         warnings.clear()
-        assets.used, assets.images, assets.ganis = {}, {}, {}
-        gani = assets.gani(name)
-        if not gani:
+        assets.used, assets.images, assets.animations = {}, {}, {}
+        animation = assets.animation(name)
+        if not animation:
             print(warnings[0], file=sys.stderr)
             failed = True
             continue
         if args.info:
-            show_info(gani)
+            show_info(animation)
         else:
             if not args.root:
                 assets.roots, assets.index = list(order[0]), list(order[1])
-                assets.prefer(gani.path)
+                assets.prefer(animation.path)
             look, params = Look(), {}
             if not args.no_defaults:
-                for key, value in gani.defaults.items():
+                for key, value in animation.defaults.items():
                     found = re.fullmatch(r"(ATTR|PARAM)(\d+)", key)
                     if found:
                         (look.attrs if found[1] == "ATTR" else params)[int(found[2])] = value
@@ -845,7 +1060,7 @@ def main():
                 parts = args.colors.split(",")
                 look.colors = tuple(parse_color(c.strip()) if c.strip() else None for c in parts[:5])
             try:
-                render(gani, assets, look, params, args)
+                render(animation, assets, look, params, args)
             except SystemExit as error:
                 print(error, file=sys.stderr)
                 failed = True

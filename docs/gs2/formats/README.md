@@ -20,7 +20,7 @@ is in the [GS2 overview](../README.md).
 | Tiled levels | `.tmx` | [NW levels](nw-levels.md#tiled-tmx-levels) | Tiled editor XML maps, read by the server for tooling and levels beyond 64 x 64. |
 | Gmap | `.gmap` (header `GRMAP001`) | [Gmaps](gmap.md) | A grid of levels joined into one seamless world: keys, `LEVELNAMES`, generated names, coordinates, server options. |
 | Translations | `.po` | [Translations](../reference/translations.md) | The texts of the game in another language, gettext format. |
-| Animations | `.gani` | [Gani animations](gani.md) | Animation files: frames, sprites, sounds and script hooks. |
+| Older animations | `.gani` | [Older animations](older-animations.md) | What came before `.apa`; the client still reads it. |
 
 ## Rules that hold for all of them
 
@@ -44,10 +44,10 @@ is in the [GS2 overview](../README.md).
 <server>/
   config/serveroptions.txt      options, including  gmaps = world,town
   config/foldersconfig.txt      which folders the server finds files in
-  levels/                       the main folder: levels, .gmap files, images, ganis ...
+  levels/                       the main folder: levels, .gmap files, images, anis ...
     onlinestartlocal.nw
     levels/                     levels (*.nw, *.graal) and maps (*.gmap)
-    images/ ganis/ sounds/ ...
+    images/ anis/ sounds/ ...
     translations/               translations (*.po); needs its own line in foldersconfig.txt
 ```
 
