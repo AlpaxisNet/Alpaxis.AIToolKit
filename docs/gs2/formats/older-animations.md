@@ -611,8 +611,8 @@ The script's events are the object events of the client script engine (`playeren
 script's NPC (verified for the call path). Which of these events a given host raises is described in the player and NPC docs; the
 list above is the engine's table, not a promise that every one fires for every host.
 
-- There is **no "animation ended" event** and no per-frame event for animations (the names `onAniStepChanged` and the like are internal,
-  not script events; [Events reference](../reference/events-reference.md) lists `onAnimationEnd` only for GUI controls).
+- There is **no "animation ended" event**. For a moment in the middle, an `.apa` animation can have an `event` line
+  ([`onAniEvent`](../reference/level-scripting.md#onanieventevent), client side); the older format has nothing like it. [Events reference](../reference/events-reference.md) lists `onAnimationEnd` only for GUI controls.
   Use `SETBACKTO` for chaining, and a script `timeout` for timed work inside an animation.
 - Timers: GS1 `timeout = 0.05;` and `if (timeout) {...}`; GS2 `setTimer(seconds)` and `onTimeout()`
   ([Timeouts and looping](../basics/timeouts.md)). An animation script that animates (a flame, a light) normally re-arms its timer in every
@@ -650,7 +650,7 @@ plays the animation **without** its script. After fixing, saving the file reload
    feeds these lines to the same scanner, so a `SETBACKTO` given by the server **replaces** the one read from a local copy.
    (That the 195 packet is delivered to the scanner is unverified; the client has a handler that does exactly this for its own
    animation-data packet.)
-4. The client stores the compiled script (encrypted) as `weblevels/ganis/<name>.code` in its user folder and reuses it on the next run
+4. The client stores the compiled script (encrypted) in a `scripts/` folder of its download folder and reuses it on the next run
    if the checksum still matches.
 
 A client older than 4.0211 does not receive pushed animation scripts (11.3).
