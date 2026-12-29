@@ -10,7 +10,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_config import DEFAULT_ROOTS, place, tiledef_settings  # noqa: E402
-from render_gani import Assets  # noqa: E402
+from render_animation import Assets  # noqa: E402
 
 SIDE, TILE = 64, 16
 EMPTY, NOTHING = 0x7FF, -1  # empty place of layer 0, and of the layers above

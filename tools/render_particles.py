@@ -12,8 +12,8 @@ from pathlib import Path
 import numpy
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-import render_gani
-from render_gani import DEFAULT_ROOTS, Assets, Look, Painter, Player, blend_mode, clean, save_gif, save_sheet
+import render_animation
+from render_animation import DEFAULT_ROOTS, Assets, Look, Painter, Player, blend_mode, clean, save_gif, save_sheet
 
 TICK = 0.05
 START = 1000.0  # any time that is not 0
@@ -43,15 +43,15 @@ def missing(kind, assets):
     """The name of the file that this particle type needs and that was not found, or nothing."""
     if shows(kind) == "ani":
         name = kind["ani"].split(",")[0].strip()
-        return "" if assets.gani(name) else name
+        return "" if assets.animation(name) else name
     return kind.get("image") or "(no image)" if shows(kind) == "image" and not assets.image(kind.get("image", "")) else ""
 
 
-def look_for(gani, own=True):
-    """The look of the owner, here the preview images of the gani, or the client's plain look."""
+def look_for(animation, own=True):
+    """The look of the owner, here the preview images of the animation, or the client's plain look."""
     look = Look()
     if own:
-        for part, value in gani.defaults.items():
+        for part, value in animation.defaults.items():
             if re.fullmatch(r"ATTR\d+", part):
                 look.attrs.setdefault(int(part[4:]), value)
             else:
@@ -67,36 +67,36 @@ PLAIN_COLORS = ((255, 173, 107), (206, 24, 41), (0, 0, 0), (206, 24, 41), (0, 0,
 
 
 class Worn:
-    """The gani of a particle type. Every particle plays it from its own first frame."""
+    """The animation of a particle type. Every particle plays it from its own first frame."""
 
     def __init__(self, kind, assets):
         name, *params = [p.strip() for p in kind["ani"].split(",")]
-        self.gani, self.assets, self.dir, self.own = assets.gani(name), assets, int(kind["dir"]) % 4, kind["playerlook"]
+        self.animation, self.assets, self.dir, self.own = assets.animation(name), assets, int(kind["dir"]) % 4, kind["playerlook"]
         self.params, self.painter, self.seen = dict(enumerate(params, 1)), Painter(assets), {}
 
     def at(self, age):
-        """The draw commands after this many ticks, and the middle that the gani turns around."""
-        gani, chain = self.gani, 0
-        while gani.setbackto and not gani.loop and age >= gani.ticks and chain < 5:
-            after = self.assets.gani(gani.setbackto)
+        """The draw commands after this many ticks, and the middle that the animation turns around."""
+        animation, chain = self.animation, 0
+        while animation.next and not animation.loop and age >= animation.ticks and chain < 5:
+            after = self.assets.animation(animation.next)
             if not after:
                 break
-            age, gani, chain = age - gani.ticks, after, chain + 1
-        if gani.ticks:
-            age = age % gani.ticks if gani.loop else min(age, gani.ticks - 1)
-        # Worn ganis and animated images may be longer than the gani itself; they are cut at its end here.
-        key = (gani.name, age)
+            age, animation, chain = age - animation.ticks, after, chain + 1
+        if animation.ticks:
+            age = age % animation.ticks if animation.loop else min(age, animation.ticks - 1)
+        # Worn animations and animated images may be longer than the animation itself; they are cut at its end here.
+        key = (animation.name, age)
         if key not in self.seen:
-            player = Player(self.assets, look_for(gani, self.own), self.params)
-            self.seen[key] = (player.commands(gani, age, self.dir), self.middle(gani))
+            player = Player(self.assets, look_for(animation, self.own), self.params)
+            self.seen[key] = (player.commands(animation, age, self.dir), self.middle(animation))
         return self.seen[key]
 
     @staticmethod
-    def middle(gani):
+    def middle(animation):
         boxes = []
 
         def add(number, x, y, depth=0):
-            sprite = gani.sprites.get(number)
+            sprite = animation.sprites.get(number)
             width, height = sprite.rect[2:] if sprite else (32, 32)
             grow = (sprite.zoom - 1) / 2 if sprite else 0
             left, top = int(x - width * grow), int(y - height * grow)
@@ -104,7 +104,7 @@ class Worn:
             for attached, dx, dy in (sprite.above + sprite.below if sprite and depth < 6 else []):
                 add(attached, x + dx, y + dy, depth + 1)
 
-        for line in ([] if gani.movie else [line for frame in gani.frames for line in frame.dirs]):
+        for line in ([] if animation.movie else [line for frame in animation.frames for line in frame.dirs]):
             for number, x, y in line:
                 add(number, x, y)
         if not boxes:
@@ -224,9 +224,9 @@ class Emitter:
         if self.batch and first["partw"] > 0 and first["parth"] > 0:
             note("partx, party, partw and parth do nothing with one particle type: the whole image is drawn. "
                  "Set uniqueparticle = true to use them")
-        self.ganis = shows(first) == "ani"
-        if not self.ganis and any(shows(k) == "ani" for k in self.kinds):
-            note("a gani is only drawn when the first particle type is a gani too")
+        self.animations = shows(first) == "ani"
+        if not self.animations and any(shows(k) == "ani" for k in self.kinds):
+            note("an animation is only drawn when the first particle type is an animation too")
         if self.set["nrofparticles"] < 1:
             note("nrofparticles is 0 by default: nothing is emitted until it is set")
         self.mods = {name: [Modifier(row) for row in spec.get(name, [])] for name in MODIFIERS}
@@ -248,12 +248,12 @@ class Emitter:
             offset = self.set["emissionoffset"]
             base = (0, 0, 0) if self.set["attachposition"] else at
             particle.x, particle.y, particle.z = (b + o * factor for b, o in zip(base, [*offset, 0][:3]))
-            # The client uses dead particles again. A gani only shows in such a particle: a new one has no owner
-            # yet when the gani is copied into it (TParticle.InitFromType), so nothing is made.
+            # The client uses dead particles again. An animation only shows in such a particle: a new one has no owner
+            # yet when the animation is copied into it (TParticle.InitFromType), so nothing is made.
             particle.fresh = not self.dead
             self.dead -= not particle.fresh
             if particle.fresh and shows(particle.kind) == "ani":
-                note("a gani particle is invisible until the emitter has a dead particle to use again. Set \"warmup\" "
+                note("an animation particle is invisible until the emitter has a dead particle to use again. Set \"warmup\" "
                      "to the most particles alive at once: the GS2 code then lets that many die first")
             particle.born = now
             particle.states = [m.begin(now, self.rng) for m in self.mods["local"]]
@@ -342,7 +342,7 @@ class Emitter:
             if what == "text":
                 self.write(canvas, assets, x, y, p)
             elif what == "ani":
-                if self.ganis and p.alpha > 0 and not p.fresh:
+                if self.animations and p.alpha > 0 and not p.fresh:
                     self.play(canvas, x, y, p, mode)
             else:
                 image, (left, top, width, height) = moment(assets.image(p.kind["image"]), ms), (
@@ -580,7 +580,7 @@ def emitter_script(spec, index):
         kinds = spec["particles"]
         types = [f"emitter.particles[{i}]" for i in range(len(kinds))] if len(kinds) > 1 else ["emitter.particle"]
         settings = {**EMITTER, **spec.get("emitter", {})}
-        rows.append("  // A gani only shows in a particle that is used again, so let some die first.")
+        rows.append("  // An animation only shows in a particle that is used again, so let some die first.")
         rows.append("  emitter.emitautomatically = false;")
         rows.append(f"  emitter.nrofparticles = {int(spec['warmup'])};")
         rows += [f"  {name}.lifetime = 0.05;" for name in types]
@@ -631,7 +631,7 @@ def simulate(spec, assets, seconds=None, seed=1, background=None):
         back = Image.new("RGB", size)
         with Image.open(assets.find(ground) or ground) as image:
             back.paste(image.convert("RGB"))
-    render_gani.warnings.clear()
+    render_animation.warnings.clear()
     base, images = numpy.asarray(back, dtype=numpy.float32) / 255, []
     for source, *_ in sources:
         source.begin(START)
@@ -642,7 +642,7 @@ def simulate(spec, assets, seconds=None, seed=1, background=None):
             source.tick(at, START + tick * TICK, tick in bursts)
             source.draw(canvas, assets, at, (0, 0), tick * 50)
         images.append(Image.fromarray(numpy.rint(canvas * 255).astype(numpy.uint8), "RGB").convert("RGBA"))
-    for text in render_gani.warnings:
+    for text in render_animation.warnings:
         note(text)
     return images, [s[0] for s in sources]
 

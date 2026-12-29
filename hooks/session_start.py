@@ -22,7 +22,7 @@ def looks_like_it(base, seconds=3):
         below[:] = [] if depth >= 3 else [d for d in below if d.lower() not in SKIP and not d.startswith(".")]
         for file in files:
             kind = os.path.splitext(file)[1].lower()
-            if kind in (".gs2", ".gmap", ".gani", ".apx", ".apm", ".apa", ".apt"):
+            if kind in (".gs2", ".gmap", ".gani", ".apx", ".apm", ".apa", ".apt", ".a3d"):
                 return True
             if kind in (".txt", ".gs", ".nw", ""):  # scripts are often saved as .txt
                 try:

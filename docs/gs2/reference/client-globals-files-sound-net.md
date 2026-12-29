@@ -49,7 +49,7 @@ The functions below belong to the microphone and the other players' voices; the 
 | `isimgpixeltransparent(name, x, y)` | Is the pixel transparent. | boolean |
 | `isimgrectangletransparent(name, x, y, w, h)` | Is **every** pixel of the rectangle transparent. | boolean |
 | `preloadimage(name, keep)` | Loads the image now. With `keep` the image stays loaded until `freeallresources()`. | none |
-| `preloadanimation(name)` | Loads a gani and its sprite images (those named directly, not by parameter) and keeps them. Nothing if the gani does not exist. | none |
+| `preloadanimation(name)` | Loads an animation and its sprite images (those named directly, not by parameter) and keeps them. Nothing if the animation does not exist. | none |
 | `resetimageanimation(name)` | Sets a GIF/MNG back to its first frame. | none |
 | `freefileresources(name)` | Frees the image and the sound effect of that name. | none |
 | `freeallresources()` | Frees all loaded images and sounds. | none |

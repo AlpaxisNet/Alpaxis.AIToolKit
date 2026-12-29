@@ -3,7 +3,7 @@ This is an Alpaxis project, and the Alpaxis AI ToolKit is installed. For work on
 - GS2 scripts, weapons, classes, NPCs, GUIs, triggers, script errors: `alpaxis-kit:gs2-scripting`
 - Levels and maps (.nw, .gmap, .apx, .apm), tiles in a level, collision, links: `alpaxis-kit:alpaxis-levels`
 - Tilesets, pics1, addtiledef, tile types: `alpaxis-kit:alpaxis-tilesets`
-- Animations (.gani, .apa): `alpaxis-kit:alpaxis-ganis`
+- Animations (.apa): `alpaxis-kit:alpaxis-animations`
 - Particles, emitters, visual effects: `alpaxis-kit:alpaxis-particles`
 - A server that still uses the old names (`graalversion`, `GraalControl`): `alpaxis-kit:alpaxis-convert-names`
 

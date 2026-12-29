@@ -24,7 +24,7 @@ If the `rc_*` tools are missing or do not answer, say that the Remote Control ha
 
 When the answer says `truncated`, search again by kind or by `names`. Scripts that could not be read go into the report.
 
-Level NPCs and ganis are files: search them with `rc_search_files` and the same query (`folder` from `rc_list_files`, `pattern` `*.nw` and `*.gani`).
+Level NPCs and animations are files: search them with `rc_search_files` and the same query (`folder` from `rc_list_files`, `pattern` `*.apx`, `*.apa`, `*.nw` and `*.gani`).
 
 ## 3. Show, and ask once
 
@@ -32,7 +32,7 @@ Give the user the list: script, line, old text. Long list: the number for each s
 
 ## 4. Change
 
-For each script `rc_write_script` with `kind`, `name` (an NPC: `id`), `create: false`, `verify: true` and `edits`. For a level or gani `rc_write_file` with `path`, `create: false` and `edits`.
+For each script `rc_write_script` with `kind`, `name` (an NPC: `id`), `create: false`, `verify: true` and `edits`. For a level or animation `rc_write_file` with `path`, `create: false` and `edits`.
 
 | Old | New |
 | --- | --- |

@@ -7,7 +7,7 @@ It should stay separate from server-specific documentation. Do not document the 
 ## Sections
 
 - [Basics](basics/) - Core syntax, variables, functions, logic, strings, math, input/output, timers, and client/server basics.
-- [Alpaxis 3D development](3d/README.md) - the scene manifest, the object tree, camera and input, world queries, sky and shaders, controls and editors, multiplayer.
+- [Alpaxis 3D development](3d/README.md) - `.a3d` maps and their scripts, [on one page](3d/maps-in-short.md) and in detail; scenes, the object tree, camera, world queries, sky and shaders, editors.
 - [Good practice](good-practice.md) - Coding conventions for writing predictable GS2, such as always declaring `temp.` scope.
 - [HTTP requests](basics/http-requests.md) - `requestcurl`, `TCURLRequest`, headers, and response handling.
 - [GUI controls and layout patterns](reference/gui-controls.md) - Controls, responsive layouts, scrollable tables and cards, tabs, and interactions.
@@ -24,9 +24,9 @@ It should stay separate from server-specific documentation. Do not document the 
 - [Discord bots](reference/discord-bots.md) - `TDiscordBot` on the server: slash commands, messages, buttons, forms, polls, roles and moderation, with examples.
 - [Kingdoms](reference/kingdoms.md) - Members, ranks, rights, allies and enemies of kingdoms or guilds kept by the server.
 - [Tile layers](reference/tile-layers.md) and [Login globals](reference/login-globals.md) - Layers drawn over the players and `player.z2`; replacing the standard windows and adding to the F8 menu.
-- [Shaders and lights](reference/client-shaders.md), [ParticleSystem](reference/particle-system.md), [GuiHtmlCtrl](reference/gui-html-ctrl.md) and [Gamepads](reference/gamepads.md) - Alpaxis client additions: pixel shaders and lighting, particles and weather, HTML and CSS pages, gamepad input.
+- [Shaders and lights](reference/client-shaders.md), [ParticleSystem](reference/particle-system.md), [GuiHtmlCtrl](reference/gui-html-ctrl.md) , [Gamepads](reference/gamepads.md) and [Mouse capture](reference/mouse-capture.md) - Alpaxis client additions: pixel shaders and lighting, particles and weather, HTML and CSS pages, gamepad input, a captured mouse.
 - [Names that changed in client 7.022](reference/renamed-names.md) - `gameversion`, `GameControl`, `$pref::game::*` and the others.
 - [Level scripting](reference/level-scripting.md) - Named spots, areas, zones, marks on the map, music, light and weather of `.apx` levels, points and events of `.apa` animations.
 - [What client scripts may not do](reference/client-restrictions.md) - Links, files and web requests since client 7.038.
-- [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt` and `.apu`, and the older `.nw` levels, `.gmap` files and `.gani` animations, with recipes to author them by hand or tool.
+- [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt`, `.apu` and `.a3d`, and the older `.nw` levels and `.gmap` files, with recipes to author them by hand or tool.
 - [Reference](reference/) - API references, events, GUI controls and layout patterns, GUI profiles and styling, particle engine, advanced features, and the machine-readable definitions database.

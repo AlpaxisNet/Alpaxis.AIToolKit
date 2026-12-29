@@ -1,7 +1,7 @@
 ---
 name: alpaxis-particles
 description: >-
-  ONLY for Alpaxis projects. Design, preview and debug particle effects in GS2 (showimg/findimg emitters): smoke, fire, magic, hits, auras, rain, damage numbers. In an Alpaxis project, use it whenever the user wants a visual effect, mentions emitter, particle, addlocalmodifier or showimg effects, asks why particles do not show, or wants to see the effect of a script or gani. Do NOT use it for particles or effects of any other engine, game, website or app.
+  ONLY for Alpaxis projects. Design, preview and debug particle effects in GS2 (showimg/findimg emitters): smoke, fire, magic, hits, auras, rain, damage numbers. In an Alpaxis project, use it whenever the user wants a visual effect, mentions emitter, particle, addlocalmodifier or showimg effects, asks why particles do not show, or wants to see the effect of a script or animation. Do NOT use it for particles or effects of any other engine, game, website or app.
 ---
 
 # Particles
@@ -24,7 +24,7 @@ The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). The
 
 ## Make an effect
 
-1. Start from an example in `tools/examples/`: `demo_smoke.json` (image), `demo_damage.json` (text), `demo_gani_particles.json` (gani).
+1. Start from an example in `tools/examples/`: `demo_smoke.json` (image), `demo_damage.json` (text), `demo_animation_particles.json`.
 2. Run `python tools/render_particles.py effect.json --out build/effect` and open `sheet.png`, twelve moments in one picture.
 3. Judge shape, density, timing and fade, change the recipe, run again. An effect needs a readable start and a soft end; let `alpha` go to 0 before the lifetime ends.
 4. Take `emitter.gs2` as the code. For where to put it and how to clean it up, use the `gs2-scripting` skill.
@@ -35,7 +35,7 @@ The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). The
 python tools/read_particles.py path/to/script.gs2 --player
 ```
 
-It accepts a gani name too (`--params`), and `--call "onHit(2)"` when a function starts the effect. Its notes name every property that does nothing in the client; that is usually the bug.
+It accepts an animation name too (`--params`), and `--call "onHit(2)"` when a function starts the effect. Its notes name every property that does nothing in the client; that is usually the bug.
 
 ## Things that go wrong
 
@@ -43,7 +43,7 @@ It accepts a gani name too (`--params`), and `--call "onHit(2)"` when a function
 - `speed` is 1 by default, so a still particle needs `speed = 0`.
 - `attachtoowner`, `attachoffset` and `layer` belong to the image, not to `emitter`. On the emitter they do nothing.
 - In a `range` modifier, `multiply` does nothing and `add` counts for each second. Prefer `replace`.
-- A gani in a particle is invisible the first time. The recipe word `"warmup"` writes the workaround into the code.
+- An animation in a particle is invisible the first time. The recipe word `"warmup"` writes the workaround into the code.
 - Images grow around their centre. To centre one: `emissionoffset = {-width / 32, -height / 32, 0}`.
 
 All words: `docs/tools/particles.md`. All properties: `docs/gs2/reference/particle-engine.md`.

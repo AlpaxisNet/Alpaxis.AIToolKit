@@ -94,6 +94,8 @@ Limits: text images ignore the blend mode, and an image cannot show another 3D o
 | Event | Raised on | Parameters |
 | --- | --- | --- |
 | `onGame3DLoginStep` | the script universe | the step (phase): 2 when the ghost download begins; 6 is the useful 3D-view-entry hook |
+| `on3DEnabled` | the client weapons, the NPCs around the player and the script universe | (client 7.043) |
+| `on3DDisabled` | the same | the reason, empty after `disable3d()` (client 7.043) |
 | `onGhostAlwaysStarted` | the server connection | the object count |
 | `onGhostAlwaysObjectReceived` | the server connection and the script universe | |
 | `onRCChat` | the script universe | message |

@@ -221,8 +221,8 @@
     "params": ["str", "str"],
     "returns": "void",
     "scope": "global",
-    "description": "TServerPlayer.setani(str, str) - Sets the player's animation to the specified animation name. The second parameter is an optional parameter that can be accessed in the gani via PARAM1, PARAM2, etc., and can be used to pass data like image filenames to display icons or other visual elements.",
-    "example": "// Set animation with parameter for icon display\nsetani(\"chest_item\", \"mega_rupee.png\");\n// In the gani, PARAM1 would contain \"mega_rupee.png\" and can be used to display the icon\n\n// Set basic animation without parameters\nsetani(\"walk\", \"\");\n\n// Serverside - set another player's animation\nwith (findplayer(\"accountname\")) {\n    setani(\"idle\", \"\");\n}"
+    "description": "TServerPlayer.setani(str, str) - Sets the player's animation to the specified animation name. The second parameter is an optional parameter that can be accessed in the animation via PARAM1, PARAM2, etc., and can be used to pass data like image filenames to display icons or other visual elements.",
+    "example": "// Set animation with parameter for icon display\nsetani(\"chest_item\", \"mega_rupee.png\");\n// In the animation, PARAM1 would contain \"mega_rupee.png\" and can be used to display the icon\n\n// Set basic animation without parameters\nsetani(\"walk\", \"\");\n\n// Serverside - set another player's animation\nwith (findplayer(\"accountname\")) {\n    setani(\"idle\", \"\");\n}"
   },
   "setbody": {
     "name": "setbody",
@@ -15621,7 +15621,7 @@
     "params": ["client", "scriptname", "version"],
     "returns": "void",
     "scope": "serverside",
-    "description": "Event triggered when sending want gani script to client",
+    "description": "Event triggered when sending want animation script to client",
     "example": "",
     "type": ""
   },
@@ -17011,8 +17011,8 @@
     "scope": "serverside",
     "type": ""
   },
-  "onGaniStepChanged": {
-    "name": "onGaniStepChanged",
+  "onAniStepChanged": {
+    "name": "onAniStepChanged",
     "params": [],
     "returns": "void",
     "description": "Called when the animation step changes",
@@ -17743,7 +17743,7 @@
     "params": ["Name"],
     "returns": "void",
     "scope": "clientside",
-    "description": "This is basicly a wrapper around TShowImg for displaying all kind of Alpaxis content inside the GUI, including animations (ganis) and particle effects.\n\nNote: like with normal GUI controls the content of this control might be clipped at the control border, so use width and height to resize the control, and offsetx and offsety to shift the content so that animations or particles are not drawn half.\n\nVariables\nAll variables from TShowImg are available for this control as well. Additional variables:\n\nName\tType\tDescription\noffsetx\tinteger\tdisplay offset for 'showimg' inside the control\noffsety\tinteger\tdisplay offset for 'showimg' inside the control\nshowimg\tobject\tthe actual TShowImg object which contains all the logic",
+    "description": "This is basicly a wrapper around TShowImg for displaying all kind of Alpaxis content inside the GUI, including animations and particle effects.\n\nNote: like with normal GUI controls the content of this control might be clipped at the control border, so use width and height to resize the control, and offsetx and offsety to shift the content so that animations or particles are not drawn half.\n\nVariables\nAll variables from TShowImg are available for this control as well. Additional variables:\n\nName\tType\tDescription\noffsetx\tinteger\tdisplay offset for 'showimg' inside the control\noffsety\tinteger\tdisplay offset for 'showimg' inside the control\nshowimg\tobject\tthe actual TShowImg object which contains all the logic",
     "example": "new GuiShowImgCtrl(\"Test_ShowImg\") {\n  x = 10;\n  y = 10;\n  width = 60;\n  height = 60;\n  ani = \"walk\";\n}"
   },
   "Adventure_getInstallationPath": {
@@ -18223,5 +18223,1133 @@
     "scope": "clientside",
     "description": "Shader function: how much light i lets through its picture at a place. Since client 7.038.",
     "example": "temp.f *= lightimage(temp.p, temp.i);"
+  },
+  "add3d": {
+    "name": "add3d",
+    "type": "function",
+    "params": [
+      "file",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a model to the 3D map of the script's level or player and returns it: add3d(file, x, y, z), in meters. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addball3d": {
+    "name": "addball3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a ball to the 3D map of the script's level or player and returns it: addball3d(x, y, z, sizex, sizey, sizez), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addbox3d": {
+    "name": "addbox3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a box to the 3D map of the script's level or player and returns it: addbox3d(x, y, z, sizex, sizey, sizez), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addcylinder3d": {
+    "name": "addcylinder3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a cylinder to the 3D map of the script's level or player and returns it: addcylinder3d(x, y, z, sizex, sizey, sizez), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addcone3d": {
+    "name": "addcone3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a cone to the 3D map of the script's level or player and returns it: addcone3d(x, y, z, sizex, sizey, sizez), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addwedge3d": {
+    "name": "addwedge3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a ramp that rises to +Y to the 3D map of the script's level or player and returns it: addwedge3d(x, y, z, sizex, sizey, sizez), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "addplane3d": {
+    "name": "addplane3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a flat piece to the 3D map of the script's level or player and returns it: addplane3d(x, y, z, sizex, sizey), in meters around its middle. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "adddecal3d": {
+    "name": "adddecal3d",
+    "type": "function",
+    "params": [
+      "picture",
+      "x",
+      "y",
+      "z",
+      "size",
+      "normalx",
+      "normaly",
+      "normalz"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Puts a picture on the surfaces around a place of the 3D map and returns it: adddecal3d(picture, x, y, z, size, normalx, normaly, normalz). The normal is that of the surface, as ray3d gives it; without one the picture lies on the ground. In client scripts for that player only. Client 7.043, GameServer 1.0.167.",
+    "example": ""
+  },
+  "getblock3d": {
+    "name": "getblock3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "string",
+    "scope": "serverside",
+    "description": "3D maps. Returns the kind of the block at a place of the 3D map, empty for air: getblock3d(blocks, x, y, z), with the name of the blocks line of the map. Client 7.043.",
+    "example": ""
+  },
+  "setblock3d": {
+    "name": "setblock3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "x",
+      "y",
+      "z",
+      "kind"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. Puts a block of a kind at a place of the 3D map, or takes it away with an empty kind; returns whether something changed: setblock3d(blocks, x, y, z, kind). Client 7.043.",
+    "example": ""
+  },
+  "fillblocks3d": {
+    "name": "fillblocks3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "kind"
+    ],
+    "returns": "int",
+    "scope": "serverside",
+    "description": "3D maps. Fills all blocks between two corners in the 3D map with a kind, or takes them away with an empty one; returns how many changed, -1 for a kind the map does not have. Client 7.043.",
+    "example": ""
+  },
+  "shapeblocks3d": {
+    "name": "shapeblocks3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "x",
+      "y",
+      "z",
+      "radius",
+      "amount",
+      "kind"
+    ],
+    "returns": "int",
+    "scope": "serverside",
+    "description": "3D maps. Digs (amount below 0) or raises (above 0) the ground of the 3D map in a ball: shapeblocks3d(blocks, x, y, z, radius, amount, kind). An amount of 1 or -1 does it at once, a smaller one little by little on smooth ground; returns how many blocks changed. Client 7.043.",
+    "example": ""
+  },
+  "blockground3d": {
+    "name": "blockground3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "x",
+      "y"
+    ],
+    "returns": "float",
+    "scope": "serverside",
+    "description": "3D maps. Returns the height of the highest block at a place of the 3D map, or null: blockground3d(blocks, x, y). Client 7.043.",
+    "example": ""
+  },
+  "saveblocks3d": {
+    "name": "saveblocks3d",
+    "type": "function",
+    "params": [
+      "blocks"
+    ],
+    "returns": "string",
+    "scope": "serverside",
+    "description": "3D maps. Returns what scripts changed on the blocks of the 3D map, as text for loadblocks3d. Client 7.043.",
+    "example": ""
+  },
+  "loadblocks3d": {
+    "name": "loadblocks3d",
+    "type": "function",
+    "params": [
+      "blocks",
+      "text"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. Brings back the changes of a text of saveblocks3d; returns false when it is damaged. Client 7.043.",
+    "example": ""
+  },
+  "noise3d": {
+    "name": "noise3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "seed"
+    ],
+    "returns": "float",
+    "scope": "serverside",
+    "description": "3D maps. Returns smooth noise from 0 to 1, always the same for the same place and seed: noise3d(x, y, z, seed). It changes from one whole number to the next. Client 7.043.",
+    "example": ""
+  },
+  "findarea3d": {
+    "name": "findarea3d",
+    "type": "function",
+    "params": [
+      "area"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. Returns the area (name, x, y, z, sizex, sizey, sizez) of the 3D map of the script's level or player with a name, or null; z is its floor. Client 7.043.",
+    "example": ""
+  },
+  "findspot3d": {
+    "name": "findspot3d",
+    "type": "function",
+    "params": [
+      "spot"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. Returns the spot (name, x, y, z, turn) of the 3D map of the script's level or player with a name, or null. Client 7.043.",
+    "example": ""
+  },
+  "group3d": {
+    "name": "group3d",
+    "type": "function",
+    "params": [
+      "group"
+    ],
+    "returns": "array",
+    "scope": "serverside",
+    "description": "3D maps. Returns the parts of a group of the 3D map of the script's level or player, those of the groups inside of it included. Client 7.043.",
+    "example": ""
+  },
+  "joint3d": {
+    "name": "joint3d",
+    "type": "function",
+    "params": [
+      "kind",
+      "one",
+      "other",
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz"
+    ],
+    "returns": "int",
+    "scope": "serverside",
+    "description": "3D maps. Joins two solid parts of the 3D map, one of them with a mass, where they are now: weld, hinge (x, y, z and its axis), ball (x, y, z), rope or spring (from x, y, z on the first to the other three on the second). Returns the joint's number, 0 when that is not possible. Client 7.043.",
+    "example": ""
+  },
+  "ragdoll3d": {
+    "name": "ragdoll3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "turn",
+      "group",
+      "character"
+    ],
+    "returns": "array",
+    "scope": "serverside",
+    "description": "3D maps. Adds a figure to the 3D map that falls over and returns the list of its parts, the chest first: ragdoll3d(x, y, z, turn, group, character), the place of its feet; it looks like that character of the map, the first one when left out. Client 7.043. Also player: Lets the player fall over in the 3D map until player.stand3d(); returns the chest of the falling figure, which can be pushed, or null.",
+    "example": ""
+  },
+  "unjoint3d": {
+    "name": "unjoint3d",
+    "type": "function",
+    "params": [
+      "joint"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. Takes a joint of the 3D map away, given by its number or name. Client 7.043.",
+    "example": ""
+  },
+  "motor3d": {
+    "name": "motor3d",
+    "type": "function",
+    "params": [
+      "joint",
+      "speed",
+      "force"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. Drives a hinge of the 3D map, given by its number or name: degrees a second, and how strong (1000 when left out, 0 lets it turn freely). Client 7.043.",
+    "example": ""
+  },
+  "burst3d": {
+    "name": "burst3d",
+    "type": "function",
+    "params": [
+      "kind",
+      "x",
+      "y",
+      "z",
+      "size",
+      "color"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "3D maps. Lets particles fly off from a place in the 3D map once, for everybody there: fire, smoke, sparks, magic, bubbles, leaves, snow or rain. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "shake3d": {
+    "name": "shake3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "power",
+      "seconds",
+      "radius"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. Shakes the camera of everybody in the 3D map, the more the nearer they are: shake3d(x, y, z, power, seconds, radius). A power of 1 is a heavy explosion; it takes 0.5 seconds and is felt 30 meters far when nothing else is given. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "playsound3d": {
+    "name": "playsound3d",
+    "type": "function",
+    "params": [
+      "file",
+      "x",
+      "y",
+      "z",
+      "radius",
+      "volume"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. Lets everybody in the 3D map hear a .wav file once, as loud as they are near: heard 30 meters far when no radius is given. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "save3d": {
+    "name": "save3d",
+    "type": "function",
+    "params": [
+      "group"
+    ],
+    "returns": "string",
+    "scope": "serverside",
+    "description": "3D maps. Returns the parts of a group of the 3D map, or all of them, as text for load3d; without classes and scripts. Client 7.043.",
+    "example": ""
+  },
+  "load3d": {
+    "name": "load3d",
+    "type": "function",
+    "params": [
+      "text",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "array",
+    "scope": "serverside",
+    "description": "3D maps. Adds the parts of a text of save3d to the 3D map, moved by x, y and z, and returns them; null when the text is damaged. Client 7.043.",
+    "example": ""
+  },
+  "look3d": {
+    "name": "look3d",
+    "type": "function",
+    "params": [
+      "setting",
+      "value"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Returns a value of the light and the sky of the 3D map, or changes it for everybody there: sunangle, sunturn, suncolor, sunpower, ambient, fog, fogstart, fogend, skycolor, horizon, clouds, rain, snow, wind, windturn, lightning, saturation, contrast, brightness, tint, fov, sky, glow, creases, cutaway, cutawayedge or cutawaycolor. An empty value brings back that of the map. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "shader3d": {
+    "name": "shader3d",
+    "type": "function",
+    "params": [
+      "shader",
+      "setting",
+      "value"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. Returns a value of a shader of the 3D map, or changes it for everybody there: shader3d(shader, name, value), a number or an array of up to four numbers. A value has as many numbers as in the map; null when there is no such shader or value. Client 7.043.",
+    "example": ""
+  },
+  "timeofday3d": {
+    "name": "timeofday3d",
+    "type": "function",
+    "params": [
+      "hour"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "3D maps. Gives the 3D map the light of an hour from 0 to 24, with the moon at night. Client 7.043.",
+    "example": ""
+  },
+  "ground3d": {
+    "name": "ground3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "belowz"
+    ],
+    "returns": "float",
+    "scope": "serverside",
+    "description": "3D maps. Returns the height of the highest solid part of the 3D map at a place, or of the highest below z; null when there is none. Client 7.043.",
+    "example": ""
+  },
+  "path3d": {
+    "name": "path3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "swims"
+    ],
+    "returns": "array",
+    "scope": "serverside",
+    "description": "3D maps. Returns the corners of the way over the ground between two places of the 3D map for the feet of somebody who walks and swims, as a list of objects with x, y and z; null when there is none. With false for swims it stays out of deep water. Client 7.043.",
+    "example": ""
+  },
+  "ray3d": {
+    "name": "ray3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Returns the first solid part of the 3D map on the line between two places, as an object with part, x, y, z, normalx, normaly, normalz and distance; null when nothing is in the way. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "find3d": {
+    "name": "find3d",
+    "type": "function",
+    "params": [
+      "part"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Returns the part of the 3D map of the script's level or player with a name, or null. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "near3d": {
+    "name": "near3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "radius"
+    ],
+    "returns": "array",
+    "scope": "global",
+    "description": "3D maps. Returns the parts of the 3D map of the script's level or player whose place is within a distance in meters, the nearest first. In client scripts for that player only. Client 7.043.",
+    "example": ""
+  },
+  "place3d": {
+    "name": "place3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns where the player is in a 3D map, an object with x, y, z and turn; null elsewhere. Client 7.043.",
+    "example": ""
+  },
+  "warp3d": {
+    "name": "warp3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "turn"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Puts the player somewhere in the 3D map: player.warp3d(x, y, z, turn). Client 7.043.",
+    "example": ""
+  },
+  "sit3d": {
+    "name": "sit3d",
+    "type": "function",
+    "params": [
+      "part",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Lets the player sit on a part of the 3D map, at a place seen from the middle of the part or on its top: player.sit3d(part, x, y, z). The first one on a part with drive drives it. Client 7.043.",
+    "example": ""
+  },
+  "stand3d": {
+    "name": "stand3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Lets the player stand up from a part of the 3D map; returns whether the player sat. Client 7.043.",
+    "example": ""
+  },
+  "build3d": {
+    "name": "build3d",
+    "type": "function",
+    "params": [
+      "group"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Lets the player move, turn, size and delete the parts of a group of the 3D map with the mouse, or all parts without one: player.build3d(\"house_\" @ player.account). Client 7.043.",
+    "example": ""
+  },
+  "endbuild3d": {
+    "name": "endbuild3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Ends building in the 3D map; returns whether the player built. Client 7.043.",
+    "example": ""
+  },
+  "chosen3d": {
+    "name": "chosen3d",
+    "type": "function",
+    "params": [
+      "part"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns the part a player who builds has chosen, or null; with a part it chooses that one. Client 7.043.",
+    "example": ""
+  },
+  "crouch3d": {
+    "name": "crouch3d",
+    "type": "function",
+    "params": [
+      "allowed"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Whether the player can crouch in a 3D map: player.crouch3d(false) forbids it, player.crouch3d(true) allows it; without a value as the map says. Client 7.043, GameServer 1.0.167.",
+    "example": ""
+  },
+  "crouches3d": {
+    "name": "crouches3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns whether the player crouches in a 3D map. Client 7.043, GameServer 1.0.167.",
+    "example": ""
+  },
+  "fly3d": {
+    "name": "fly3d",
+    "type": "function",
+    "params": [
+      "flies"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Lets the player fly in a 3D map, up with Space and down with C: player.fly3d(true); player.fly3d(false) ends it. Client 7.043, GameServer 1.0.168.",
+    "example": ""
+  },
+  "flies3d": {
+    "name": "flies3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns whether the player flies in a 3D map. Client 7.043, GameServer 1.0.168.",
+    "example": ""
+  },
+  "fell3d": {
+    "name": "fell3d",
+    "type": "function",
+    "params": [],
+    "returns": "float",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns how many meters deep the player fell before the last landing in a 3D map; for onPlayerLands3d. Client 7.043, GameServer 1.0.168.",
+    "example": ""
+  },
+  "seat3d": {
+    "name": "seat3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns the part of the 3D map the player sits on, or null. Client 7.043.",
+    "example": ""
+  },
+  "push3d": {
+    "name": "push3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Adds to the player's speed in a 3D map, in meters a second: player.push3d(0, 0, 12) throws the player up. part: Adds to the speed of a part with a mass, in meters a second. Client 7.043.",
+    "example": ""
+  },
+  "walk3d": {
+    "name": "walk3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "speed",
+      "animation",
+      "swims"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: How the player walks in a 3D map: player.walk3d(speed, jump, fallspeed); without a value as the map says. part: Lets the part walk to a place, around walls, up slopes and stairs and, when the way around is long, through deep water: part.walk3d(x, y, z, speed, animation, swims). The speed is 2 meters a second when left out, the animation of the model plays on the way, its \"swim\" in deep water; with false for swims it stays out of it. Returns false when there is no way; the part gets onWalkEnds3d(arrived) at the end. Client 7.043.",
+    "example": ""
+  },
+  "animate3d": {
+    "name": "animate3d",
+    "type": "function",
+    "params": [
+      "animation",
+      "loops"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "3D maps. player: Lets the player's character play an animation of its model in a 3D map, once or over and over, until the player moves: player.animate3d(\"Wave\", true). Everybody sees it. part: Lets the model of the part play one of its animations once and then go on with its own: part.animate3d(\"attack\"). Returns false when it has no such animation; the part gets onAnimationEnds3d(animation) at the end. Client 7.043.",
+    "example": ""
+  },
+  "swing3d": {
+    "name": "swing3d",
+    "type": "function",
+    "params": [
+      "seconds"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Lets the right arm of the player's character swing once in a 3D map, also while the player walks: player.swing3d(seconds), 0.35 when left out. Everybody sees it, with every model that has an arm. Client 7.043.",
+    "example": ""
+  },
+  "camera3d": {
+    "name": "camera3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "seconds"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: Leads the player's camera in a 3D map to a place, looking at another: player.camera3d(x, y, z, tox, toy, toz, seconds); player.camera3d(seconds) brings it back. Client 7.043.",
+    "example": ""
+  },
+  "aim3d": {
+    "name": "aim3d",
+    "type": "function",
+    "params": [
+      "reach"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: Returns what the player aims at in a 3D map: an object with x, y, z, distance, fromx, fromy, fromz, normalx, normaly, normalz (the way the side hit faces) and part or player, neither when nothing is within reach (100 meters when left out): player.aim3d(reach). Client 7.043.",
+    "example": ""
+  },
+  "view3d": {
+    "name": "view3d",
+    "type": "function",
+    "params": [
+      "view"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: How the player sees a 3D map: player.view3d(\"first\") from the eyes of the character, where the mouse turns the view, player.view3d(\"free\") from behind it; without a value as the map says. Client 7.043.",
+    "example": ""
+  },
+  "move3d": {
+    "name": "move3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "seconds",
+      "ease"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. part: Moves the part to a place, over some seconds when they are given: part.move3d(x, y, z, seconds, ease). ease is in, out, smooth, bounce or spring; without it the speed stays the same. Client 7.043.",
+    "example": ""
+  },
+  "turn3d": {
+    "name": "turn3d",
+    "type": "function",
+    "params": [
+      "turnx",
+      "turny",
+      "turnz",
+      "seconds",
+      "ease"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. part: Turns the part to three angles in degrees, over some seconds when they are given: part.turn3d(turnx, turny, turnz, seconds, ease). ease is in, out, smooth, bounce or spring; without it the speed stays the same. Client 7.043.",
+    "example": ""
+  },
+  "lookat3d": {
+    "name": "lookat3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "seconds",
+      "ease"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. part: Turns the front of the part (+Y) to a place, over some seconds when they are given: part.lookat3d(x, y, z, seconds, ease). ease is in, out, smooth, bounce or spring; without it the speed stays the same. Client 7.043, GameServer 1.0.165.",
+    "example": ""
+  },
+  "clone3d": {
+    "name": "clone3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. part: Adds a part that is like this one, with its script and class but without its name, and returns it: part.clone3d(x, y, z), at the same place without them; null when the map is full. Client 7.043, GameServer 1.0.165.",
+    "example": ""
+  },
+  "stopwalk3d": {
+    "name": "stopwalk3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: Lets the part stand still where it is on its way; returns whether it walked. Client 7.043.",
+    "example": ""
+  },
+  "attach3d": {
+    "name": "attach3d",
+    "type": "function",
+    "params": [
+      "holder",
+      "x",
+      "y",
+      "z",
+      "turnx",
+      "turny",
+      "turnz",
+      "bone"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "3D maps. part: Hangs the part on a player or on another part of the map, with a place and a turn seen from there: part.attach3d(holder, x, y, z, turnx, turny, turnz, bone). The bone of a player is right_hand when left out, left_hand, head or chest; returns false when that is not possible. Client 7.043.",
+    "example": ""
+  },
+  "detach3d": {
+    "name": "detach3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: Leaves the part that hangs on something where it is; returns whether it hung on something. Client 7.043.",
+    "example": ""
+  },
+  "resize3d": {
+    "name": "resize3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. part: Gives the part a size: one number for all axes, or three. Client 7.043.",
+    "example": ""
+  },
+  "holder3d": {
+    "name": "holder3d",
+    "type": "variable",
+    "params": [],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. part: The player or the part this part hangs on, or null. Client 7.043.",
+    "example": ""
+  },
+  "walks3d": {
+    "name": "walks3d",
+    "type": "variable",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: Whether the part is on its way after walk3d. Client 7.043.",
+    "example": ""
+  },
+  "mouse3d": {
+    "name": "mouse3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. The part at the mouse pointer: part, x, y, z, distance; null for none. Client 7.043.",
+    "example": ""
+  },
+  "toscreen3d": {
+    "name": "toscreen3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. Where a place of the map is in the view: x and y in pixels and distance; null behind the camera. Client 7.043.",
+    "example": ""
+  },
+  "lookmouse3d": {
+    "name": "lookmouse3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Gives the mouse back to the first person view after a window was open; false in other views. Client 7.043.",
+    "example": ""
+  },
+  "enable3d": {
+    "name": "enable3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "Switches to the 3D view of the server; true when the switch begins, then on3DEnabled or on3DDisabled(reason) runs. On the server player.enable3d(scene) sends a player into a 3D map. Client 7.043.",
+    "example": ""
+  },
+  "disable3d": {
+    "name": "disable3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "Switches back to the 2D view; false on a 3D server. On the server player.disable3d() does it for a player. Client 7.043.",
+    "example": ""
+  },
+  "capturemouse": {
+    "name": "capturemouse",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "Hides the pointer, keeps it in the window and sends its moves to this object as onMouseCaptureMove(dx, dy). Client 7.043.",
+    "example": ""
+  },
+  "releasemouse": {
+    "name": "releasemouse",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Ends the capture of capturemouse; the pointer comes back. Client 7.043.",
+    "example": ""
+  },
+  "ismousecaptured": {
+    "name": "ismousecaptured",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "Whether the mouse is captured now. Client 7.043.",
+    "example": ""
+  },
+  "hidemouse": {
+    "name": "hidemouse",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Hides the pointer over the window and changes nothing else. Client 7.043.",
+    "example": ""
+  },
+  "showmouse": {
+    "name": "showmouse",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Shows the pointer again after hidemouse. Client 7.043.",
+    "example": ""
+  },
+  "onMouseCaptureMove": {
+    "name": "onMouseCaptureMove",
+    "type": "function",
+    "params": [
+      "dx",
+      "dy"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: the captured mouse moved, in pixels since the last frame; dx to the right, dy down. Client 7.043.",
+    "example": ""
+  },
+  "onMouseCaptureEnds": {
+    "name": "onMouseCaptureEnds",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: the capture ended without releasemouse(), for example by Escape. Client 7.043.",
+    "example": ""
+  },
+  "on3DEnabled": {
+    "name": "on3DEnabled",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: the client shows the 3D view now. Client 7.043.",
+    "example": ""
+  },
+  "on3DDisabled": {
+    "name": "on3DDisabled",
+    "type": "function",
+    "params": [
+      "reason"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: the 3D view ended; the reason is empty after disable3d(). Client 7.043.",
+    "example": ""
+  },
+  "getrefreshrates": {
+    "name": "getrefreshrates",
+    "type": "function",
+    "params": [],
+    "returns": "array",
+    "scope": "clientside",
+    "description": "The refresh rates of the monitor at the full screen size, lowest first; empty where the rate cannot be chosen. Client 7.043.",
+    "example": ""
+  },
+  "onClick3d": {
+    "name": "onClick3d",
+    "type": "function",
+    "params": [
+      "part",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "Event of 3D maps: a player clicked the part (server, on the part, without parameters); in a client script the player clicked a part, with the place. Client 7.043.",
+    "example": ""
+  },
+  "onPrompt3d": {
+    "name": "onPrompt3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player used the prompt of the part, by key or tap. Client 7.043.",
+    "example": ""
+  },
+  "onPlayerTouchs3d": {
+    "name": "onPlayerTouchs3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player began to touch the part. Client 7.043.",
+    "example": ""
+  },
+  "onPlayerEnter3d": {
+    "name": "onPlayerEnter3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player went into the part, which has solid=no. Client 7.043.",
+    "example": ""
+  },
+  "onPlayerLeave3d": {
+    "name": "onPlayerLeave3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player went out of the part, which has solid=no. Client 7.043.",
+    "example": ""
+  },
+  "onStand3d": {
+    "name": "onStand3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player stood up from the part. Client 7.043.",
+    "example": ""
+  },
+  "onCollide3d": {
+    "name": "onCollide3d",
+    "type": "function",
+    "params": [
+      "other",
+      "speed"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: the part began to touch another one, and one of the two has a mass; speed in meters a second. Client 7.043.",
+    "example": ""
+  },
+  "onWalkEnds3d": {
+    "name": "onWalkEnds3d",
+    "type": "function",
+    "params": [
+      "arrived"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: the walk of the part ended; arrived is false when something was in the way. Client 7.043.",
+    "example": ""
+  },
+  "onAnimationEnds3d": {
+    "name": "onAnimationEnds3d",
+    "type": "function",
+    "params": [
+      "animation"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: an animation that animate3d began on the part ended. Client 7.043.",
+    "example": ""
+  },
+  "onPlayerJumps3d": {
+    "name": "onPlayerJumps3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player jumped. Client 7.043, GameServer 1.0.168.",
+    "example": ""
+  },
+  "onPlayerLands3d": {
+    "name": "onPlayerLands3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player came down on the ground; player.fell3d() says how deep. Client 7.043, GameServer 1.0.168.",
+    "example": ""
+  },
+  "onPlayerClicks3d": {
+    "name": "onPlayerClicks3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: a player clicked in the map, also into the air. Client 7.043.",
+    "example": ""
   }
 }

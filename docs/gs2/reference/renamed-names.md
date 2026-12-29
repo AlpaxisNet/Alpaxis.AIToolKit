@@ -33,7 +33,7 @@ function onCreated() {
 
 ## Convert a server
 
-Run `/alpaxis-convert-names` in Claude Code (`$alpaxis-convert-names` in Codex) with the Alpaxis Remote Control open and its MCP on. It searches all weapons, classes and NPCs of the connected server, and level and gani files, shows where the old names are, and changes them there after your yes. The Remote Control keeps a backup of every script it overwrites.
+Run `/alpaxis-convert-names` in Claude Code (`$alpaxis-convert-names` in Codex) with the Alpaxis Remote Control open and its MCP on. It searches all weapons, classes and NPCs of the connected server, and level and animation files, shows where the old names are, and changes them there after your yes. The Remote Control keeps a backup of every script it overwrites.
 
 Do it when the players have client 7.022 or newer: older clients do not know the new names.
 

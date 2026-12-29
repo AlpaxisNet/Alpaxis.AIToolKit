@@ -4,13 +4,13 @@
     "name": "Alpaxis"
   },
   "metadata": {
-    "description": "GS2 documentation, skills and local tools for levels, tilesets, ganis and particles of Alpaxis servers."
+    "description": "GS2 documentation, skills and local tools for levels, tilesets, animations and particles of Alpaxis servers."
   },
   "plugins": [
     {
       "name": "alpaxis-kit",
       "source": "./",
-      "description": "GS2 documentation, skills and local tools for levels, tilesets, ganis and particles of Alpaxis servers."
+      "description": "GS2 documentation, skills and local tools for levels, tilesets, animations and particles of Alpaxis servers."
     }
   ]
 }

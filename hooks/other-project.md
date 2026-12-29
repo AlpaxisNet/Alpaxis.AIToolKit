@@ -2,5 +2,5 @@ The Alpaxis AI ToolKit is installed, but this folder is NOT an Alpaxis project. 
 
 Only two things change that:
 
-- The user says Alpaxis or GS2 by name in this conversation, or runs `/alpaxis-ai-kit-init`. Then load the matching skill first (`gs2-scripting`, `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-ganis`, `alpaxis-particles` or `alpaxis-ai-kit-init`).
+- The user says Alpaxis or GS2 by name in this conversation, or runs `/alpaxis-ai-kit-init`. Then load the matching skill first (`gs2-scripting`, `alpaxis-levels`, `alpaxis-tilesets`, `alpaxis-animations`, `alpaxis-particles` or `alpaxis-ai-kit-init`).
 - You come across a script with a `//#CLIENTSIDE` line, and the project has no `alpaxiskit.json`. Then ask the user once if this is an Alpaxis project. If yes, run `python "__KIT__/tools/init_kit.py"` in the main folder of the project, which writes `alpaxiskit.json`, and use the skills from then on.

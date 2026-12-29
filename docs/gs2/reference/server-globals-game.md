@@ -68,7 +68,7 @@ These forward to the `level` member. Parameters are those of the member, see [se
 | `putexplosion(radius, x, y)` | none | Explosion at a position. |
 | `putexplosion2(power, radius, x, y)` | none | Explosion with a power. |
 | `putnpc2(x, y, script)` | NPC | Puts a new NPC with that script and returns it. |
-| `shoot(x, y, z, angle, zangle, speed, gani, params...)` | none | Shoots a projectile. Extra parameters follow `setshootparams`. |
+| `shoot(x, y, z, angle, zangle, speed, animation, params...)` | none | Shoots a projectile. Extra parameters follow `setshootparams`. |
 | `triggeraction(x, y, action, params...)` | none | Triggers an action at a position. |
 | `hitobjects(power, x, y)` | none | Hits whatever is at the position as the script's NPC (power in hearts); players' clients there are hurt. |
 | `savelevel(name)` | none | Saves a level by name to its file at once. |

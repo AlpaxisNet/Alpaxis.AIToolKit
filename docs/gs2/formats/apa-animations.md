@@ -1,6 +1,6 @@
 # Animations (.apa)
 
-The text format for animations, with what a `.gani` cannot hold: hit boxes, points, events, smooth movement, sprites shared between animations and frames of any length. Client 7.031 or newer, and the server release that belongs to it. The rules for the first line, values, quotes and blocks are the same in [all Alpaxis formats](alpaxis-formats.md#rules-for-all-of-them).
+The text format for animations, with what the older format cannot hold: hit boxes, points, events, smooth movement, sprites shared between animations and frames of any length. Client 7.031 or newer, and the server release that belongs to it. The rules for the first line, values, quotes and blocks are the same in [all Alpaxis formats](alpaxis-formats.md#rules-for-all-of-them).
 
 - [The file](#the-file)
 - [Sprites](#sprites)
@@ -70,7 +70,7 @@ Positions and sizes of sprites are in pixels.
 | `stretchx`, `stretchy` | size in one direction | 1 |
 | `rotate` | turned by this angle in radians | 0 |
 | `color=red,green,blue,alpha` | tint, each from 0 to 1 | 1,1,1,1 |
-| `mode` | how the picture is mixed with what is behind it, the number of `EFFECTMODE` in a `.gani` | 0 |
+| `mode` | how the picture is mixed with what is behind it, 0 to 3: 0 adds light when alpha is between 0 and 1, 1 normal, 2 darkens, 3 adds and covers | 0 |
 
 The image is a file name or a word for something the player or NPC wears: `BODY`, `HEAD`, `SHIELD`, `SWORD`, `HORSE`, `ATTRn`, `PARAMn` (with a number, such as `ATTR1`), `SPRITES` (the standard sheet `sprites.png`) or `PICS` (the tileset). When two sprites have the same number, the first counts.
 
@@ -91,7 +91,7 @@ end
 - Only sprites are taken, together with what is attached to them. Attached sprites are looked up in the animation that uses them, so an own sprite replaces an attached one too.
 - Frames, defaults and the script stay behind, and so do the `use` lines of the other file: it goes one step deep.
 - The client downloads the other file as well. When that file changes, every animation that uses it is loaded again.
-- A `.gani` cannot be used. The client names the line in its console and skips it.
+- An animation in the older format cannot be used. The client names the line in its console and skips it.
 
 ## Frames
 
@@ -127,7 +127,7 @@ end
 
 - Each target is hit once while the animation plays. An animation that loops can hit it again in every round.
 - An animation without a `body` box can be hit in the usual place, `at=8,16 size=32,32`. When some of its frames have one, the frames without it cannot be hit by boxes: that is how a dodge or a roll works.
-- An animation without boxes that hit, and every `.gani`, hits as it always did.
+- An animation without boxes that hit, and every one in the older format, hits as it always did.
 - A frame that is chosen by its number (`setani("slash[2]", "")`) stands still and does not hit.
 - Boxes do not slide with `smooth`.
 
@@ -173,4 +173,4 @@ actor CHAR hero:
 end
 ```
 
-The kinds are `CHAR`, `SPRITE`, `SOUND` and `TEXT`. A row is the tick and then the settings that change there, divided by commas, as in the `FRAME` lines of a `.gani` movie.
+The kinds are `CHAR`, `SPRITE`, `SOUND` and `TEXT`. A row is the tick and then the settings that change there, divided by commas, as in the `FRAME` lines of a movie in the [older format](older-animations.md#12-movies-movie-blocks).

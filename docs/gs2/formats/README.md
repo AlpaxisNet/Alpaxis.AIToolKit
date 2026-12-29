@@ -8,18 +8,19 @@ is in the [GS2 overview](../README.md).
 
 | Format | Files | Page | What it is |
 |--------|-------|------|------------|
-| **Alpaxis formats** | `.apx` `.apa` `.apm` `.apt` `.apu` | [The Alpaxis formats](alpaxis-formats.md) | What the five newer text formats share: rules, names, how files are found, converting. Client 7.031 and newer. |
+| **Alpaxis formats** | `.apx` `.apa` `.apm` `.apt` `.apu` `.a3d` | [The Alpaxis formats](alpaxis-formats.md) | What the six newer text formats share: rules, names, how files are found, converting. Client 7.031 and newer. |
 | Levels | `.apx` (`APXLEVEL 1`) | [Levels (.apx)](apx-levels.md) | Layers, links, signs, NPCs, named spots and areas, music, light, weather, any size, several tilesets. The format to author for new levels. |
 | Animations | `.apa` (`APXANI 1`) | [Animations (.apa)](apa-animations.md) | Frames of any length, hit boxes, points, events, smooth movement, shared sprites. |
 | Maps | `.apm` (`APXMAP 1`) | [Maps (.apm)](apm-maps.md) | Levels joined into one world, with zones, floors and marks. |
 | Tilesets | `.apt` (`APXTILES 1`) | [Tileset files (.apt)](apt-tilesets.md) | What every tile of a picture does: walls, water, speed, animation, things that break. |
+| 3D maps | `.a3d` (`APXWORLD 1`) | [3D maps (.a3d)](a3d-maps.md) | Models, shapes, land, lights, characters and scripts of a world in 3D. Client 7.043 and newer. |
 | Update packages | `.apu` (`APXPACKAGE 1`) | [Update packages](../reference/update-packages.md#the-apu-file) | Files that players' clients fetch ahead. |
 | NW level | `.nw` (header `GLEVNW01`) | [NW levels](nw-levels.md) | The text level format: a 64 x 64 tile board (2 characters per tile), links, signs, chests, baddies and NPCs with their scripts. The [tools](../../tools/README.md) of this kit read and write it. |
 | Binary levels | `.graal` (`GR-V1.05`), `.zelda` (`Z3-V1.04`) | [NW levels](nw-levels.md#binary-graal-and-zelda) | The classic binary level formats: layout of header, packed tiles, links, baddies, NPCs, chests and signs. |
 | Tiled levels | `.tmx` | [NW levels](nw-levels.md#tiled-tmx-levels) | Tiled editor XML maps, read by the server for tooling and levels beyond 64 x 64. |
 | Gmap | `.gmap` (header `GRMAP001`) | [Gmaps](gmap.md) | A grid of levels joined into one seamless world: keys, `LEVELNAMES`, generated names, coordinates, server options. |
 | Translations | `.po` | [Translations](../reference/translations.md) | The texts of the game in another language, gettext format. |
-| Animations | `.gani` | [Gani animations](gani.md) | Animation files: frames, sprites, sounds and script hooks. |
+| Older animations | `.gani` | [Older animations](older-animations.md) | What came before `.apa`; the client still reads it. |
 
 ## Rules that hold for all of them
 
@@ -43,10 +44,10 @@ is in the [GS2 overview](../README.md).
 <server>/
   config/serveroptions.txt      options, including  gmaps = world,town
   config/foldersconfig.txt      which folders the server finds files in
-  levels/                       the main folder: levels, .gmap files, images, ganis ...
+  levels/                       the main folder: levels, .gmap files, images, anis ...
     onlinestartlocal.nw
     levels/                     levels (*.nw, *.graal) and maps (*.gmap)
-    images/ ganis/ sounds/ ...
+    images/ anis/ sounds/ ...
     translations/               translations (*.po); needs its own line in foldersconfig.txt
 ```
 

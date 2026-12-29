@@ -25,10 +25,10 @@ Useful rules for the position:
 
 - Use `attachoffset` to place the emitter relative to the owner when the whole effect should follow a player, NPC, projectile, or buff target.
 - `attachtoowner`, `attachoffset` and `layer` belong to the image from `showimg` or `findimg`, not to the emitter. Written as `emitter.attachtoowner` they do nothing; inside `with (emitter)` they do not reach the emitter either. Set them outside that block. `attachposition` is the emitter's own.
-- A particle can show a gani (`ani`, `dir`, `playerlook`) or a text (`text`, `font`, `style`, `textshadow`) instead of an `image`. The last one that is set counts, so `image = ""` after `text` shows nothing.
+- A particle can show an animation (`ani`, `dir`, `playerlook`) or a text (`text`, `font`, `style`, `textshadow`) instead of an `image`. The last one that is set counts, so `image = ""` after `text` shows nothing.
 - With one particle type that shows an image, the client always draws the whole image. `partx`, `party`, `partw` and `parth` only work with `uniqueparticle = true` or with several particle types.
-- A gani particle is only drawn when the first particle type (`particles[0]`) is a gani.
-- **A gani particle is invisible the first time** (seen in the game). The client copies the gani into a new particle before the particle has an owner, so nothing is made; only a dead particle that is used again shows it. Let as many particles as will be alive at once die first:
+- An animation particle is only drawn when the first particle type (`particles[0]`) is an animation.
+- **An animation particle is invisible the first time** (seen in the game). The client copies the animation into a new particle before the particle has an owner, so nothing is made; only a dead particle that is used again shows it. Let as many particles as will be alive at once die first:
 
   ```gs2
   emitter.emitautomatically = false;
@@ -42,7 +42,7 @@ Useful rules for the position:
   ```
 - Use `emissionoffset` to place particle spawns relative to the emitter anchor.
 - Keep base `zoom` modest for body-attached auras, then use `addlocalmodifier("range", ..., "zoom", ...)` for pulsing or fading.
-- Avoid absolute `player.x` / `player.y` positioning inside reusable buff or target ganis. When that gani is played on another object, the effect can appear offset from the target.
+- Avoid absolute `player.x` / `player.y` positioning inside reusable buff or target animations. When that animation is played on another object, the effect can appear offset from the target.
 
 For centered body effects, a common pattern is to attach the image to its owner and compensate the sprite origin:
 
@@ -154,7 +154,7 @@ with (findimg(200)) {
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `image` | string | Image filename |
-| `ani` | string | Gani filename |
+| `ani` | string | Animation filename |
 | `alpha` | float | Transparency (0 = invisible, 1 = opaque) |
 | `zoom` | float | Zoom factor |
 | `rotation` | float | Image rotation (radians) |
@@ -328,7 +328,7 @@ Layer controls whether particles draw below, around, or above characters:
 - Keep `firstinfront = false` for under-player auras and ground effects.
 - Use `firstinfront = true` sparingly for hit sparks, cuts, and front-facing flashes.
 
-If a gani has both image-level `layer` and particle-level `layer`, keep them consistent unless you intentionally want separate background and foreground particle passes.
+If an animation has both image-level `layer` and particle-level `layer`, keep them consistent unless you intentionally want separate background and foreground particle passes.
 
 ## Attached Aura Pattern
 
@@ -423,11 +423,11 @@ SCRIPTEND
 
 ## Zoom and Offset Checklist
 
-Before finalizing a particle gani:
+Before finalizing a particle animation:
 
 - Check the base image dimensions and expected anchor.
 - Decide whether the effect is under-player, around-body, or above-target before setting layers.
 - Set `attachoffset` first with a modest particle `zoom`.
 - Add `emissionoffset` to center the spawn area around the owner.
 - Only then add `zoom`, `stretchx`, and `stretchy` modifiers. They do not move the centre.
-- For reusable buff/debuff ganis, avoid hard-coded `player.x` / `player.y`; use owner attachment instead.
+- For reusable buff/debuff animations, avoid hard-coded `player.x` / `player.y`; use owner attachment instead.

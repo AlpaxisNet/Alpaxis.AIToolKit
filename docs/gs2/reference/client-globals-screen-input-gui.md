@@ -103,6 +103,8 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `mousewheeldelta` | integer | Wheel steps of the last wheel event. |
 | `selectedweapon`, `selectedsword` | integer, read and write | Position in the weapon list of the weapon in the first and second slot; `-1` when none. Writing an out-of-range position changes nothing. |
 
+To turn a view with the mouse, or to hide the pointer, see [mouse capture](mouse-capture.md) (client 7.043).
+
 ## Screen and window
 
 | Name | Behaviour |
@@ -113,10 +115,11 @@ Read-only unless the table says otherwise. "Game" variants (`mousebuttons`, `lef
 | `safeleft`, `safetop`, `saferight`, `safebottom` (variables) | Since client 7.035. Pixels at each edge that a notch or a system bar covers, in the pixels of `screenwidth`; 0 on computers and in the browser. `GameControl.onResize` is raised when they change, also at the same size. |
 | `isfullscreenmode()` | Is the window full screen. |
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
+| `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor at the size of `$pref::video::fullscreenmode`, lowest first; empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
 | `supportsopenglshader()` | Can OpenGL shaders be used. `1` on the web and Android too since client 7.029 (before that `0`, although shaders ran). |
-| `isapplicationactive`, `isopengl`, `isgame3d`, `isgameplugin` (variables) | Window active / OpenGL window / connected to a 3D server / running inside a parent window. |
+| `isapplicationactive`, `isopengl`, `isgame3d`, `isgameplugin` (variables) | Window active / OpenGL window / showing the 3D view / running inside a parent window. |
 | `getmemoryusage()` | Working set of the process in bytes. |
 | `getplayerlisticons()` | Array of the names of the status icons of the player list. |
 | `setcursor2(image)` | Picture of the mouse cursor of the main canvas. |

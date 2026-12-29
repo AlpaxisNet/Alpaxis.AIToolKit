@@ -219,24 +219,23 @@ function onTimeout() {
 
 ## Names of animations
 
-From client 7.031 and the server release that belongs to it. Every function and property that takes the name of an animation takes it with the ending of either format or without one: `setani`, `showani`, `showani2`, `replaceani`, `setcharani`, `.ani` and all others. These three lines do the same:
+From client 7.031 and the server release that belongs to it. Every function and property that takes the name of an animation takes it with its ending or without one: `setani`, `showani`, `showani2`, `replaceani`, `setcharani`, `.ani` and all others. These two lines do the same:
 
 ```gs2
 setani("walk", "");
 setani("walk.apa", "");
-setani("walk.gani", "");
 ```
 
-- The animation is played from `walk.apa`. Only when there is no such file, it is played from `walk.gani`.
-- `player.ani` reads as the bare name, `walk`. On the server a name written with `.gani` reads back as it was written.
-- Text that may also name a picture needs an ending, and both are alike: `player.attr[1] = "sparkle.apa,3"` and `"sparkle.gani,3"`.
+- The animation is played from `walk.apa`. How files in the older format are found is in [The Alpaxis formats](../formats/alpaxis-formats.md#animations).
+- `player.ani` reads as the bare name, `walk`.
+- Text that may also name a picture needs the ending: `player.attr[1] = "sparkle.apa,3"`.
 - Levels and maps are always named with their own ending: `town.apx` and `town.nw` are two levels.
 
 The formats `.apx`, `.apa`, `.apm` and `.apt` are described in [The Alpaxis formats](../formats/alpaxis-formats.md).
 
 ## Animations: points and events
 
-Client side. Points and events of [`.apa` animations](../formats/apa-animations.md#frames). A `.gani` has neither.
+Client side. Points and events of [`.apa` animations](../formats/apa-animations.md#frames).
 
 ### anipoint(name)
 
