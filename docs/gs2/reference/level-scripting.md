@@ -9,6 +9,7 @@ What server and client scripts can do with [`.apx` levels](../formats/apx-levels
 - [Areas of a level](#areas-of-a-level)
 - [Markers of a level](#markers-of-a-level)
 - [Named NPCs](#named-npcs)
+- [Roads and walls](#roads-and-walls)
 - [Tileset files](#tileset-files)
 - [Tile layers](#tile-layers)
 - [Names of animations](#names-of-animations)
@@ -201,6 +202,10 @@ function onOpenGate() {
 - On a map it looks in the levels that are loaded, and the first one with such an NPC counts. `findlevel("town.apx").findnpc("guard")` asks one level.
 - The function `findnpc(name)` without a level finds database NPCs only.
 - In the NPC's own script `this.name` is the name from the file.
+
+## Roads and walls
+
+From client 7.045 and GameServer 1.0.179. `level.findstructure(name)`, `level.structures`, `level.structureat(x, y, z)`, `level.heightat(x, y, z)`, `level.isblockedat(x, y, z)` and `player.structure` read the roads, bridges and walls of a level or map on both sides. The server can also change, add and remove them. See [Roads and walls in scripts](roads-and-walls.md).
 
 ## Tileset files
 

@@ -16,6 +16,7 @@ A level can have several layers of tiles, drawn one over the other. Scripts reac
 | `z` | read, write | Moves the drawn layer up by this many tiles. A layer above `0` no longer blocks movement or light, and neither do the layers after it. It does **not** change the draw order. |
 | `z2` | read, write | Above `0` the layer is drawn **over the players and NPCs**, but under names, chat and images shown over the player. Its tiles stay where they are and stop neither movement nor light, except for a player with the same `z2` (below). |
 | `red`, `green`, `blue`, `alpha` | read, write | Colour and opacity, `0` to `1`. |
+| `shader` | read, write | A [shader](client-shaders.md#tile-layers) the tiles are drawn with. From client 7.045. |
 | `offset` | read, write | `x`, `y` and `z` as one text. |
 | `layerindex` | read | The layer's number. |
 | `tiles[x, y]` | read, write | The tile number at a position (**x first**). |

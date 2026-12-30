@@ -17,6 +17,8 @@ What the server (NPC-Server) offers is in [server globals](server-globals.md); t
 | [Voice chat](voice-chat.md) | microphone preferences, `setmicrokeypressed`, `getmicrogain`, `mutevoice`, voice recognition (`setvoicewords`, `onVoiceWord`); the server side (`player.voicerange`, `onStartedTalking`, options) |
 | [Mouse capture](mouse-capture.md) | `capturemouse`, `hidemouse`, `onMouseCaptureMove` (client 7.043) |
 | [3D maps](../3d/map-clientside.md) | `find3d`, `addbox3d`, `toscreen3d`, `look3d` and the others (client 7.043) |
+| [3D: own character, other players, shared values](../3d/map-client-character.md) and [screens, cameras](../3d/map-client-screens.md) | `body3d`, `camera3d`, `players3d`, `share3d`, `signal3d`, `showgui3d`, `addcamera3d` (from client 7.045) |
+| [Camera shots](camera-shots.md) | `playcamerashots`, `setcamerabars`, `shakecamera` (from client 7.045) |
 | [Events](client-globals-events.md) | universe events (`onPlayerLogin`...), object events (`onKeyPressed`, `onWasHit`...), named events, exact arguments |
 | [Client objects](client-objects.md) | NPC members (`showimg`, `move`, `setshape`), `TGaniObject`, `TServerPlayer`, `TPlayer`, `TServerLevel`, `TShowImg` |
 

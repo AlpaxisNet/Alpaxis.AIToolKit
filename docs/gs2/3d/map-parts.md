@@ -2,7 +2,7 @@
 
 Server scripts add, find, move, change and delete the parts of a [3D map](../formats/a3d-maps.md) while players are in it, and everybody in the map sees every change. Needs client 7.043 or newer and a GameServer that has it; see [versions](README.md#versions).
 
-All of it is **server side**. Scripts after `//#CLIENTSIDE` have [functions of their own](map-clientside.md) for what only their player sees. Players, things in the hand, vehicles and building: [Players in 3D maps](map-players.md). Blocks, physics, joints and ragdolls: [Land and physics](map-land-and-physics.md). The short version of all of them: [3D maps on one page](maps-in-short.md).
+All of it is **server side**. Scripts after `//#CLIENTSIDE` have [functions of their own](map-clientside.md) for what only their player sees. Players, things in the hand, vehicles and building: [Players in 3D maps](map-players.md). Blocks, physics, joints and ragdolls: [Land and physics](map-land-and-physics.md). Shapes that scripts build: [Meshes](map-meshes.md). The short version of all of them: [3D maps on one page](maps-in-short.md).
 
 ## Contents
 
@@ -175,6 +175,27 @@ if (temp.hit != null) addbox3d(0, 5, temp.hit.z + 0.5, 1);
 - A line that begins inside of a part does not meet that part.
 - Of models only `.glb` files are met: their `col_` meshes, or everything when they have none.
 
+### sweepball3d(x, y, z, tox, toy, toz, radius, group)
+
+From client 7.045 and the GameServer that belongs to it.
+
+Moves a ball in thought from one place to another and gives the first solid part it meets, or `null` when nothing is in the way: for thrown things, thick shots and whether something has room. The result has `part`; `x`, `y`, `z`, where the middle of the ball is then; `hitx`, `hity`, `hitz`, where it touches; `normalx`, `normaly`, `normalz`, the direction the surface faces there; and `distance`, how far the ball came.
+
+```gs2
+temp.hit = sweepball3d(x, y, z + 1, x, y + 20, z + 1, 0.3);
+if (temp.hit != null) burst3d("sparks", temp.hit.hitx, temp.hit.hity, temp.hit.hitz);
+```
+
+- A part the ball is in from the beginning counts too: `distance` and the normal are 0. With the same place twice it tells what is there.
+- With a `group` it goes through all parts [that group goes through](map-land-and-physics.md#groups-that-go-through-each-other); without one every solid part stops it.
+- A way is at most 200 meters long, longer ones end there. A radius or side is from 0.01 to 50 meters. Players are not met, as with `ray3d`.
+
+### sweepbox3d(x, y, z, tox, toy, toz, sizex, sizey, sizez, turnz, group)
+
+From client 7.045 and the GameServer that belongs to it.
+
+The same with a box around its middle, turned by `turnz` degrees. One size counts for all sides. `sweepbox3d(x, y, z + 1, x, y, z + 1, 2, 4, 2) == null` tells whether a car has room there.
+
 ### ground3d(x, y)
 Gives the height of the highest solid part at a place, or `null` when there is none: the place for something that is to stand on [hills](../formats/a3d-maps.md#hills). With a third number it is the highest one below that height, for a floor under a roof.
 
@@ -231,7 +252,7 @@ Changes the light or the sky for everybody in the map, those who come later too.
 | `fog`, `fogstart`, `fogend` | no fog; `0` and `300` meters |
 | `skycolor`, `horizon`, `clouds` | they follow the sun; `0.45` |
 | `rain`, `snow` | `0`: how strongly it rains or snows, up to `3`; not below roofs |
-| `wind`, `windturn` | `0`, `0`: how fast the wind blows rain and snow in meters a second, up to `50`, and where to in degrees |
+| `wind`, `windturn` | `0`, `0`: how fast the wind blows rain, snow, [cloth and hair](#cloth-and-hair) in meters a second, up to `50`, and where to in degrees |
 | `lightning` | `0`: how often lightning lights up the map in a minute, up to `60`; the thunder is a `playsound3d` of yours |
 | `saturation` | `1`: how strong the colors of the picture are; `0` is gray, up to `4` |
 | `contrast` | `1`: how far light and dark are apart, up to `4` |
@@ -241,7 +262,8 @@ Changes the light or the sky for everybody in the map, those who come later too.
 | `sky` | the `sky` of the map: five or six picture files with commas between them, as in the map file |
 | `glow` | `0.6` |
 | `creases` | `1`: how much corners and the ground around things are darkened, on computers only |
-| `cutaway` | how many meters around the line from the camera to the character walls are open; without it only where a wall would push the camera nearer than 2.5 meters, `0` for not at all |
+| `reflections` | `0`: how much metal, polished and wet surfaces reflect the sky, or the pictures of the map's [`reflectat`](../formats/a3d-maps.md#reflections), up to `1` (client 7.045) |
+| `cutaway` | how many meters around the line from the camera to the character walls are open, so that the camera sees through them; `0`, as without it, is not at all and the camera moves in front of the wall |
 | `cutawayedge`, `cutawaycolor` | `0.12`, `#1A1410`: how wide the rim of that hole is, and its color |
 
 ```gs2
@@ -290,6 +312,8 @@ On a part that was deleted, all of them do nothing.
 | `push3d(x, y, z)` | none | Adds to the speed of a part with a mass, in meters a second |
 | `attach3d(holder, x, y, z, turnx, turny, turnz, bone)` | `true` when it hangs | Hangs the part on a player or on another part, see [Things in the hand](map-players.md#things-in-the-hand) |
 | `detach3d()` | `true` when it hung on something | Leaves the part where it is |
+| `give3d(player)` | `true` when the player's client got it | Lets the client of a player move the part, see [Who moves a loose part](map-players.md#who-moves-a-loose-part) |
+| `take3d()` | `true` when a client moved it | Lets the server move the part, for three seconds also when players push it |
 | `destroy()` | `true` when the part was there | Takes the part out of the map |
 | `objecttype()` | `TPart3D` | The kind of object |
 
@@ -337,6 +361,7 @@ A change is sent to everybody at once.
 | `color` | yes | `#RRGGBB`, or `#RRGGBBAA` for a see-through part (`00` cannot be seen, `ff` is solid). A model's own colors are multiplied with it | nothing changes | `part.color = "#4060c080";` |
 | `visible` | yes | whether the part is drawn | | `part.visible = false;` |
 | `solid` | yes | whether the part stops what runs into it, see [Physics](map-land-and-physics.md#physics) | | `part.solid = false;` |
+| `hitgroup` | yes | the [group](map-land-and-physics.md#groups-that-go-through-each-other) by which it stops others or goes through them | `parts` without a change | `part.hitgroup = "doors";` |
 | `light` | yes | how many meters far the part shines, in its own color, also while it moves | `0` for not at all | `part.light = 8;` |
 | `lightpower` | yes | how bright it shines | `1` without a change | `part.lightpower = 2;` |
 | `lightcone` | yes | the cone in degrees in which the part shines, straight down with a turn of 0; it turns with the part | `0`, all around | `part.lightcone = 50;` |
@@ -356,6 +381,9 @@ A change is sent to everybody at once.
 | `label` | yes | a text above the part, seen from up to 40 meters away when nothing hides it | one line of at most 200 characters, `""` for none | `part.label = "Shop";` |
 | `labelcolor` | yes | the color of that text | any other text than `#RRGGBB` changes nothing | `part.labelcolor = "#ffd040";` |
 | `drive`, `drivepower` | yes | top speed of a part that players drive, and how fast it gets faster, see [Seats and vehicles](map-players.md#seats-and-vehicles) | from `0` to `200`; `0` and `8` without a change | `part.drive = 20;` |
+| `driving` | yes | who moves the part while a player drives it, see [Who moves a vehicle](map-players.md#who-moves-a-vehicle) | `driver`, `server` or `unchecked`; empty as the map says | `part.driving = "server";` |
+| `movedby` | yes | who moves the part while it falls, rolls or is pushed and nobody drives it, see [Who moves a loose part](map-players.md#who-moves-a-loose-part) | `player`, `server` or `unchecked`; empty as the map says | `part.movedby = "server";` |
+| `mover` | no | the player whose client moves the part now, `null` while the server does | | `if (part.mover == player) part.color = "#40ff40";` |
 | `steerx`, `steery` | no | what the player who drives the part does: to the right (`steerx`) and ahead (`steery`), for brake lights or the sound of an engine | from `-1` to `1`; `0` without a driver | `if (part.steery < 0) lamp.light = 6;` |
 | `mass` | yes | kilograms; above 0 the part falls and can be pushed, see [Physics](map-land-and-physics.md#physics) | below 0 counts as 0 | `part.mass = 10;` |
 | `speedx`, `speedy`, `speedz` | yes | the speed in meters a second; 0 without a mass | nothing changes without a mass | `part.speedz = 6;` |
@@ -374,6 +402,57 @@ A change is sent to everybody at once.
 - The turns count against the clock, seen from the positive end of the axis: first around X, then Y, then Z, each around the fixed axis of the world. With `turn=0` a model looks along Y.
 - On a deleted part numbers of place and turn are 0, sizes 1, texts empty, the color `#ffffff`, and writing does nothing.
 
+### Parts for chosen players
+
+From client 7.045 and the GameServer that belongs to it.
+
+A part can be there for some players only: the door of a quest, a trail to follow, the marks of a team. The clients of the others never get it, nor its scripts or changes, so nobody can find it with a changed client.
+
+| Function | What it does |
+| --- | --- |
+| `part.hide3d(players)` | hides the part from a player, or from an array of players or accounts; without players from everybody, also those who come later |
+| `part.show3d(players)` | shows it to them; without players to everybody |
+| `part.shown3d(player)` | whether the player gets the part; without a player whether those do of whom no script said something else |
+| `hidegroup3d(group, players)`, `showgroup3d(group, players)` | the same for all parts that are in a group now; they give how many it were |
+
+```gs2
+function onQuestDone() {
+  temp.door = find3d("door");
+  temp.door.hide3d(player);
+  showgroup3d("treasure", player);
+}
+```
+
+- A part with `shown=no` in the map file is hidden from everybody at first.
+- A rule for a player counts until a call without players, also when the player leaves the map and comes back. An account that is not in the map can be named too.
+- What hangs on a hidden part is hidden with it.
+- The player walks through a hidden part, and so does a vehicle the player drives; for all others it is as solid as before. Clicks, prompts, building and `player.aim3d` do not find it. A part that is not solid still gives `onPlayerEnter3d`, so a trap can be hidden from everybody.
+- `ray3d` and `find3d` of the server find all parts. To stop drawing a part that clients may know about, `visible` is enough.
+
+### What clients share
+
+From client 7.045 and the GameServer that belongs to it.
+
+Scripts of the client [share values and signals](map-client-character.md#values-and-signals-for-the-others) with the other players of the map. The server passes them on and can read them. **The client can say anything**: use them for looks and hints, never for money, damage or rights.
+
+| Function | What it does |
+| --- | --- |
+| `player.fromclient3d(name)` | the value the player's own client shares under a name, or `null`; without a name an array of the names |
+| `sharing3d(allowed, names)` | for all clients in the map: `sharing3d(false)` ends sharing, `sharing3d(true, "mood,aim")` allows these names alone, `sharing3d(true)` allows all. Values under other names go at once |
+
+| Event in scripts of the map | When |
+| --- | --- |
+| `onPlayerShares3d(key, value)` | the client of `player` shares something new; `value` is an empty text when it ended |
+| `onPlayerSignals3d(key, value)` | the client of `player` sent a signal |
+
+```gs2
+function onPlayerSignals3d(key, value) {
+  if (key == "wave") this.chat = player.nick @ " waves";
+}
+```
+
+In the `settings` line of the map `share=no` switches it off and `sharenames="mood,aim"` allows these names alone.
+
 ### How an animation ends
 
 A `.glb` file can say what comes after the end of each of its animations, in the `extras` of the animation. It counts for `animation` of a part:
@@ -388,6 +467,33 @@ A `.glb` file can say what comes after the end of each of its animations, in the
 ```
 
 `holds=yes` of the part is stronger than the file, and `animate3d` always plays an animation once. Characters repeat their walk, run and other movements whatever `loop` says.
+
+### Cloth and hair
+
+Bones of capes, hair, hoods, tails and flags swing after the animation, with the movement of the model, the wind and the gravity. A `.glb` file says which in the `extras` of a node. It counts for that bone and all bones below it:
+
+```json
+"nodes": [{ "name": "cape1", "extras": { "spring": { "stiffness": 0.3, "drag": 0.4, "gravity": 0.5, "wind": 1, "radius": 0.03, "collide": true } } }]
+```
+
+| Name | Value |
+|---|---|
+| `stiffness` | `0.3`: how hard the bone goes back to where the animation has it, from 0 to 1 |
+| `drag` | `0.4`: how fast its swinging dies down, from 0 to 1 |
+| `gravity` | `0.5`: its share of the gravity, from 0 to 2 |
+| `wind` | `1`: its share of the wind and of the air it moves through, from 0 to 2 |
+| `radius` | `0.03`: how thick it is where it meets the body, in units of the file, from 0 to 1 |
+| `collide` | `true`: whether it stays outside of the body |
+| `tip` | where the bone ends, as three numbers in its own coordinates; for the last bone of a chain. Without it the bone is as long as the one before it. Counts for this bone only |
+
+- What is left out is as for the bone above, and as in the table for the first one. Numbers outside of the range become the nearest one in it.
+- `"spring": true` takes all values from above or from the table, and `"spring": false` ends the swinging: that bone and those below it only follow.
+- What a player wears with `attach3d`, such as a cape on `chest`, swings with the player and stays outside of the player's body.
+- The wind is that of `look3d`, in gusts. How deep a bone lies in the body while the model stands stays allowed, so hair on a head is not pushed off it.
+- Every client works the swinging out for itself. Rays, clicks and players meet a part without an animation as it is in the file.
+- At most 128 bones of a model swing, on the 32 models nearest to the camera. The others follow their animation.
+
+Swinging needs client 7.045 or newer; older ones show these models without it.
 
 ## Values of your own
 

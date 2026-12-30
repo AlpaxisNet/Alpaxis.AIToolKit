@@ -139,11 +139,38 @@ Sets one CSS property in the element's `style` attribute, for example `setstyle(
 
 ### embedcommand(id, command)
 
-Sends `mute`, `unmute`, `play` or `pause` to the `iframe` (a YouTube player) or `video` with the id, which runs it without loading the page again. Returns false when the element shows no page. Use it for buttons of your own when the player's controls are hidden (`data-controls="0"`), instead of changing attributes, which loads the page again.
+Sends a command to the `iframe` (a YouTube player) or `video` with the id, which runs it without loading the page again. Returns false when the element shows no page yet.
+
+| Command | |
+| --- | --- |
+| `mute`, `unmute` | the sound off and on; `unmute` also plays |
+| `play`, `pause` | |
+| `seek 90` | goes to a place, here 90 seconds from the start (client 7.045 or newer) |
+| `sync 90` | plays and stays where a film is that is at 90 seconds now: the player goes there again when it is more than a second off, also after slow loading, and counts from the start again in a film that repeats (client 7.045 or newer). `pause` ends it |
+| `sync off` | the player goes its own way again |
+
+With `sync` everybody sees the same moment: the server keeps when the film began and tells each client how far it is, see [Screens in 3D](../3d/map-clientside.md). A command given while the page still loads counts once it is there.
+
+ Use it for buttons of your own when the player's controls are hidden (`data-controls="0"`), instead of changing attributes, which loads the page again.
+
+### embedposition(id), embedlength(id)
+
+Where the player of the `iframe` (YouTube) or `video` with the id is and how long its film is, in seconds; 0 as long as the page has not told it. The page tells it twice a second (client 7.045 or newer). For a time line of your own, put both in an `<input type="range">` and send `seek` or `sync` when it is dragged:
+
+```gs2
+function onTimeout() {
+  Player.setattr("line", "max", Player.embedlength("film"));
+  Player.setattr("line", "value", Player.embedposition("film"));
+  setTimer(0.5);
+}
+function Player.onHtmlInput(id, value) {
+  if (id == "line") Player.embedcommand("film", "seek" SPC value);
+}
+```
 
 ### popup(x, y)
 
-Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. A click outside it or Escape closes it. For a menu that may reach past its window, put the control in a [popup window](gui-controls.md#popup-windows).
+Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. From client 7.045 a control that has no parent yet goes into the view of the game that is shown, 2D or 3D; before, it stayed invisible on a 3D map. A click outside it or Escape closes it. For a menu that may reach past its window, put the control in a [popup window](gui-controls.md#popup-windows).
 
 An element of a popup with `data-submenu="Name"` opens the GuiHtmlCtrl called `Name` as a submenu beside it when the mouse or the arrow keys reach it (on the left when there is no room on the right), and closes it when they move to another element. A click outside every menu closes them all; a click on the menu that opened a submenu closes only the submenu. `closepopup()` on a menu also closes its submenus. Any control's `onRightMouseDown` can open one, which makes HTML context menus:
 
@@ -400,11 +427,12 @@ Player.html = "<div class='box' data-drag>Music</div>"
 | `data-minimal="1"` | Less YouTube branding and no annotations |
 | `data-keys="page"` | Keeps YouTube's keyboard shortcuts on; otherwise they are off |
 | `data-cc="1"` | Lets the player show captions; otherwise they are switched off as the player starts, whatever the viewer's YouTube setting |
-| `data-ingame="1"` | The game draws the page itself, in its place on the control (Windows; elsewhere it stays a window over the game for now). It is then part of the level: what is drawn over the control covers it, and with `layer` and `order` it takes the level's lighting and lies under rain. It shows as a picture of the page, refreshed many times a second, and takes no mouse; use `embedcommand` to control it |
+| `data-ingame="1"` | The game draws the page itself, in its place on the control (on the web only a `video` whose site allows it with `Access-Control-Allow-Origin`; anything else stays over the game there). It is then part of the level: what is drawn over the control covers it, and with `layer` and `order` it takes the level's lighting and lies under rain. It shows as a picture of the page, refreshed many times a second, and takes no mouse; use `embedcommand` to control it |
 | `data-interactive="0"` | The page ignores the mouse, so the player's bar, buttons and hover title never show; for a screen that only plays (also works on a `video` and any other `iframe`) |
 - The size is the `width` and `height` attributes, or the CSS `width` and `height`; without them it is 300 by 150 pixels.
-- The system's own web engine shows them. On Windows that is WebView2, which comes with Windows; on the web it is the browser; on Android it is the system WebView; on Linux it is WebKitGTK, which has to be installed.
+- The system's own web engine shows them. On Windows that is WebView2, which comes with Windows; on the web it is the browser; on Android it is the system WebView; on Linux it is WebKitGTK, which has to be installed; on macOS it is WebKit, which comes with the system.
 - They are drawn over the game in their place on the page, and move with the control. They are not drawn through the control's `shader`, and other controls cannot cover them.
+- On a [screen of a 3D map](../3d/map-client-screens.md#videos-and-web-pages) they are part of the map, without `data-ingame`: the game draws them on the screen, they get quieter with the distance, and clicks reach them.
 - The page lives only while its control is shown. Hiding or destroying the control, or changing the element's source, ends it; showing it again loads it again from the start.
 - Players can turn them off in the options (`$pref::Scripting::webembeds`, on by default; only the login server's scripts can change it). Then an `iframe` or `video` is an empty dark box.
 

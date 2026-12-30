@@ -95,6 +95,8 @@ String properties are cropped to 223 characters by default. `x`/`y` on a gmap NP
 | `lay()`, `take()`, `take2(index)` | lay down / pick up carried objects |
 | `carryobject(...)`, `throwcarry(...)` | carry / throw |
 
+Patrolling, wandering, following, fleeing and noticing players without a timer of your own (`patrolpath`, `wanderaround`, `followtarget`, `fleefrom`, `walktoplace`, `watchplayers`): [NPCs that walk by themselves](npc-behaviour.md), from the GameServer that belongs to client 7.045.
+
 ## Timers, events and calls
 
 | Function | Behaviour |

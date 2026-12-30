@@ -46,6 +46,7 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `color` | `#ffffff` | what the colors of the part are multiplied with |
 | `visible` | `yes` | `no` hides the part |
 | `solid` | `yes` | `no` lets everything pass through |
+| `hitgroup` | `parts` | the group by which the part stops others or goes through them, see [Groups that go through each other](../3d/map-land-and-physics.md#groups-that-go-through-each-other) |
 | `light` | `0` | how many meters far the part shines, in its own color; it works on parts that move too |
 | `lightpower` | `1` | how bright it shines |
 | `lightcone` | `0` | the cone in degrees in which it shines, down with a turn of 0; `0` is all around |
@@ -55,6 +56,7 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `particlesize` | `1` | how many times the usual size |
 | `trail` | `0` | how many seconds the band behind the part stays while it moves, up to 10 |
 | `trailcolor` | the color of the part | the color of that band |
+| `shown` | `yes` | `no` hides the part from all players until a script [shows it to some](../3d/map-parts.md#parts-for-chosen-players); clients do not get it |
 | `cutaway` | `yes` | `no` keeps the part whole when the map has `cutaway=` in its `settings` |
 | `sound` | none | a `.wav` file the part plays over and over; it gets louder the nearer the player is |
 | `soundradius` | `20` | how many meters far the sound is heard |
@@ -63,6 +65,8 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `prompt`, `promptkey`, `promptreach` | none, `E`, `3` | what a player near the part can do with it, one line of at most 60 characters, the key for it (a letter or a digit) and from how many meters away; its script gets `onPrompt3d()` |
 | `mass` | `0` | kilograms; above 0 the part falls and can be pushed, see [Physics](../3d/map-land-and-physics.md#physics) |
 | `drive`, `drivepower` | `0`, `8` | for a part with a mass that players drive: its top speed in meters a second, and how fast it gets faster, in meters a second each second; see [Seats and vehicles](../3d/map-players.md#seats-and-vehicles) |
+| `driving` | as the map says | who moves the part while a player drives it: `driver`, `server` or `unchecked`; see [Who moves a vehicle](../3d/map-players.md#who-moves-a-vehicle) |
+| `movedby` | as the map says | who moves a part with a mass that nobody drives: `player`, `server` or `unchecked`; see [Who moves a loose part](../3d/map-players.md#who-moves-a-loose-part) |
 | `material` | none, a model has its own | what the part is made of; on a model it lies over the pictures of the model: `wood`, `brick`, `grass`, `metal`, `glass`, `neon` or `water`, which nobody stands on without a `solid=yes`: in a box or cylinder of it that is deeper than 1.2 meters players swim, and parts lighter than water float; `color` still colors it, and bricks and planks keep their size however large the part is |
 | `picture` | none | a `.png` file on every side of the part; its see-through places are holes, so a `plane` with one is a poster, a sign or a stain on a wall |
 | `picturesize` | `0` | how many meters the picture covers before it begins again, for floors and walls; `0` puts it once over every side |
@@ -135,7 +139,7 @@ end
 box window at=0,8,2 size=3,0.3,3 shader=glasswall
 ```
 
-`shade` gives the color of a point, and `bend`, which can be left out, moves the points of the part. Other named values are what the functions read as `this.`: one number, or up to four with commas. `image=file.png` is a picture for `imagetexel(uv)`, and with `lit=no` the parameter `color` is the bare color without light. A shader with a mistake is left out: the part is drawn as usual, and the server tells the staff who edit scripts the shader, the line in its block and the reason. What the functions can use: [Shaders on parts of 3D maps](../reference/client-shaders.md#parts-of-3d-maps).
+`shade` gives the color of a point, and `bend`, which can be left out, moves the points of the part. Other named values are what the functions read as `this.`: one number, or up to four with commas. `image=file.png` is a picture for `imagetexel(uv)`, `image2` to `image4` are more of them, `imagemode=hard,repeat` (and `imagemode2` to `imagemode4`) says [how they are read](../reference/client-shaders.md#imagetexel), and with `lit=no` the parameter `color` is the bare color without light. A shader with a mistake is left out: the part is drawn as usual, and the server tells the staff who edit scripts the shader, the line in its block and the reason. Both can call other functions of the block. With `file=water.apshader` they come from a [shader file](apshader-files.md) instead and no block follows; the named values then replace those the file begins with. What the functions can use: [Shaders on parts of 3D maps](../reference/client-shaders.md#parts-of-3d-maps).
 
 ## Trees, bushes and rocks
 Four models belong to the client, so a map needs no files for them: `*tree.glb` (5.4 meters high), `*pine.glb` (5.5), `*bush.glb` (1) and `*rock.glb` (0.9). They stand on the ground at `at`.
@@ -166,6 +170,44 @@ A `character` is a model players walk around with, and its first value is its na
 
 `settings player=hero.glb` is the short form of a single character without other values.
 
+### Bodies
+
+From client 7.045 and the GameServer that belongs to it.
+
+A character does not have to be a person. A car, a dragon, a spider, a ball or a bird says what its body is like on the same line:
+
+```
+character car file=car.glb body=own speed=20 sprint=1.8 jumpheight=0 crouches=no swims=no weight=900
+character spider file=spider.glb body=own height=0.8 maxslope=80
+character slime file=*ball.glb moves=roll speed=4 jumpheight=3
+character dragon file=dragon.glb body=own flies=yes flyspeed=18 bank=40 idle=Rest fly=Glide head=skull chest=spine2
+```
+
+Without any of these values a character is the usual figure: 1.8 meters high and 0.35 to each side, whatever its model looks like.
+
+| Named value | Without it | Meaning |
+| --- | --- | --- |
+| `body` | `own` when one of `radius`, `bodyheight`, `stepheight`, `maxslope`, `eyes`, `feet`, `wheels`, `moves`, `lean` or `bank` is there | `own`: what is left out is read from the model, its size, eyes, feet and wheels. `usual`: it is that of the usual figure |
+| `radius`, `bodyheight` | from the model | the upright capsule that walls stop, in meters; the height is at least twice the radius. A model with hips and two legs is as slim as the usual figure of its height |
+| `stepheight` | a quarter of the height | the highest step it climbs |
+| `maxslope` | `50` | the steepest ground it stands on, in degrees up to 89 |
+| `eyes` | the `head` of the model, else near the top | how high it sees and aims from, in meters |
+| `crouchheight` | two thirds of the height | how high it is while it crouches |
+| `speed`, `sprint`, `jumpheight`, `fallspeed`, `flyspeed`, `crouches`, `flies` | as the map says | how it goes: the settings of the map for this character alone |
+| `swims` | `yes` | `no`: water does not carry it, it walks on the ground below |
+| `weight` | `70` | how many kilograms it weighs on what it stands on |
+| `moves` | `wheels` or `feet` when the model has those and no animation for walking, else `none` | what moves without an animation. `feet`: they stay on the ground and step by themselves, any number of them. `wheels`: they turn with the way, the front ones into curves. `roll`: the whole body rolls. `none`: nothing |
+| `feet` | nodes named after a foot, paw or hoof, else the ends of what is called a leg | the nodes that are feet, as in `feet=foot1,foot2,foot3`; each bends with the two nodes above it |
+| `wheels` | nodes named after a wheel or tire | the nodes that are wheels |
+| `lean` | `1` with wheels or more than two feet, else `0` | how much of a slope the body leans into, from 0 to 1 |
+| `bank` | `0` | how many degrees it leans into curves at most, up to 80 |
+
+- `speed`, `sprint`, `jumpheight`, `fallspeed`, `flyspeed`, `crouches`, `crouchheight`, `flies`, `swims` and `weight` alone leave the rest of the shape as it is.
+- A body of its own whose model goes below its origin, as one made around its middle, is raised onto the ground.
+- Names of nodes with a space need quotation marks around the whole list.
+- What hangs on a bone that the model does not have hangs where it would be on a figure of that height.
+- Scripts change all values but `file` for one player with [`player.body3d`](../3d/map-players.md#bodies).
+
 ## Materials of a model
 
 ```
@@ -180,17 +222,34 @@ model car file=car.glb at=3,0,0 materials="Body:#c02020;Glass:#a0d0ff60;Sign:sig
 
 The `color` of the part is multiplied with all of them.
 
+## Reflections
+
+With `reflections` metal, polished and wet surfaces show what is around them, since client 7.045: `0` is not at all and `1` as clearly as they can. A rough surface shows it blurred, a very rough one not.
+
+```
+settings title="Car hall" reflections=0.8 reflectat=12,-4,1.8
+```
+
+- Without `reflectat` they show the sky: its colors, the glow around the sun and the clouds. It is the drawn sky, also in a map with pictures of its own for the sky; there `reflectat` is better.
+- `reflectat` is a place, and the surfaces show what is seen from it in all directions: walls, lamps, other parts, the pictures of the sky. Put it in the middle of the room, about as high as the eyes. The farther a surface is from it, the less its reflection fits.
+- The six pictures are 128 pixels wide. After that one of them is taken again every half second, so what moves shows up to three seconds late; for a character on a wet floor use `mirror`.
+- A map without `reflections` costs nothing. With it each pixel costs a little more, and with `reflectat` the map is drawn two more times a second, small.
+- Parts with a shader do not reflect, nor does what `mirror` draws upside down. Where the graphics card cannot draw into a picture, the sky is shown instead.
+
+Scripts change how strong it is with [`look3d("reflections", 0.4)`](../3d/map-parts.md#look3dname-value); the place stays that of the map.
+
 ## Other elements
 
 | Element | Named values |
 | --- | --- |
-| `settings` | `title`; `fov`, the view across in degrees; `ambient`, the light everywhere, `#737373` without one; `fog`, the color of the fog, which begins `fogstart` meters away (0) and hides everything from `fogend` meters on (300); `glow`, how much the brightest places shine onto what is around them (`0.6`, `0` for not at all); `creases`, how much corners and the ground around things are darkened (`1`, `0` for not at all; computers only); for the sky of a map without a `sky` line `skycolor`, its color above, `horizon`, its color at the horizon (the fog's with a `fog`), and `clouds`, how much of it they cover (`0.45`, from `0` to `1`); `rain`, `snow`, `wind`, `windturn` and `lightning`, the [weather](../3d/map-parts.md#look3dname-value), none without them; `saturation`, `contrast`, `brightness` and `tint`, the [colors of the finished picture](../3d/map-parts.md#look3dname-value); `fly=yes` and `flyspeed`, whether and how fast players [fly](../3d/map-parts.md); `cutaway`, how many meters around the line from the camera to the character walls are open, so that the camera sees through them instead of moving in front of them (`0`, not at all), with `cutawayedge` (`0.12`), the width of its rim, and `cutawaycolor` (`#1A1410`); `mirror`, the height of a wet road or a polished floor: players and all parts with a `mass`, with what hangs on them, are drawn a second time upside down below it (none), and are seen where the ground is see-through; `gravity`, `9.81` without one; how players walk, see [Players](../3d/map-players.md#players) |
+| `settings` | `title`; `fov`, the view across in degrees; `ambient`, the light everywhere, `#737373` without one; `fog`, the color of the fog, which begins `fogstart` meters away (0) and hides everything from `fogend` meters on (300); `glow`, how much the brightest places shine onto what is around them (`0.6`, `0` for not at all); `creases`, how much corners and the ground around things are darkened (`1`, `0` for not at all; computers only); for the sky of a map without a `sky` line `skycolor`, its color above, `horizon`, its color at the horizon (the fog's with a `fog`), and `clouds`, how much of it they cover (`0.45`, from `0` to `1`); `rain`, `snow`, `wind`, `windturn` and `lightning`, the [weather](../3d/map-parts.md#look3dname-value), none without them; `saturation`, `contrast`, `brightness` and `tint`, the [colors of the finished picture](../3d/map-parts.md#look3dname-value); `fly=yes` and `flyspeed`, whether and how fast players [fly](../3d/map-parts.md); `cutaway`, how many meters around the line from the camera to the character walls are open, so that the camera sees through them instead of moving in front of them (`0`, not at all), with `cutawayedge` (`0.12`), the width of its rim, and `cutawaycolor` (`#1A1410`); `mirror`, the height of a wet road or a polished floor: players and all parts with a `mass`, with what hangs on them, are drawn a second time upside down below it (none), and are seen where the ground is see-through; `gravity`, `9.81` without one; `reflections` and `reflectat`, what metal and wet surfaces [reflect](#reflections); `driving`, [who moves the vehicles](../3d/map-players.md#who-moves-a-vehicle), `driver` without one; `movedby`, [who moves the loose parts](../3d/map-players.md#who-moves-a-loose-part), `player` without one; `rewind`, how many seconds back at most a [shot](../3d/map-players.md#shots) counts where the player saw the target (`0.25`, from `0` for not at all to `1`); how players walk, see [Players](../3d/map-players.md#players) |
 | `sun` | `angle`, its height in degrees (`45`); `turn`, the side it stands on, `0` is along Y; `color`; `power` (`1`); `shadows=no` for none |
 | `light` | `at`; `kind`, `point` or `spot`; `color`; `radius`, how far it reaches (`10`); `power` (`1`); for a spot `turn`, which shines straight down without one, and `angle`, its whole cone in degrees (`45`), and `shadows=yes` when what is in the cone throws shadows (the two nearest such lights do). The eight strongest lights near a part count for it |
 | `sky` | none; five or six pictures as values: back (-Y), right (+X), front (+Y), left (-X), up and down, each as it is seen from inside. The lower edge of up joins the upper edge of front, the upper edge of down its lower edge |
 | `joint` | `one` and `other`, the names of two solid parts, one of which has a mass; `kind`: `weld` (without one), `hinge`, `ball`, `rope` or `spring`; `at`, where it holds; `axis` of a hinge (`0,0,1`); `to`, the other end of a rope or spring, on the part `other`; `motor`, degrees a second, and `force`, how strong it is, for a hinge that turns by itself. See [Joints](../3d/map-land-and-physics.md#joints) |
 | `spot` | `at` and `turn`: a named place. Players arrive at the one called `start`, else at the first one. `turn=0` looks along Y |
 | `area` | `at`, the middle of its floor, and `size`: a named space |
+| `nohit` | none; two groups as values, such as `nohit players doors`, that go through each other; at most 256 lines. See [Groups that go through each other](../3d/map-land-and-physics.md#groups-that-go-through-each-other) |
 
 ## GLB models
 

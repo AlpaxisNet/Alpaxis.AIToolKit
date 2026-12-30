@@ -22,7 +22,7 @@ Do not write the tile rows of a `BOARD` by hand. They are base64 numbers that no
 
 The tools need Python 3.10 with Pillow and numpy (`tools/requirements.txt`). They find game files through an `alpaxiskit.json` in the project or a folder above it; without one, only `world/`, `levels/` and the client folders are searched. If the project has none, write one first: a wrong or missing root gives "not found" errors, and a wrong tileset gives a map that looks like noise. The format is in `docs/tools/README.md`.
 
-The tools read and write `.nw` and `.gmap`. An `.apx` level or `.apm` map is plain text with other elements: read `docs/gs2/formats/apx-levels.md` or `apm-maps.md` before you edit one, change only the elements you need, and copy tile rows from existing levels instead of inventing them. Do not run the tools on these files. When a new level needs spots, areas, zones, weather or a size of its own, it has to be `.apx`: build the `.nw` here and tell the user to convert it in the level editor.
+The tools read and write `.nw` and `.gmap`. An `.apx` level or `.apm` map is plain text with other elements: read `docs/gs2/formats/apx-levels.md` or `apm-maps.md` before you edit one, change only the elements you need, and copy tile rows from existing levels instead of inventing them. Do not run the tools on these files. When a new level needs spots, areas, zones, weather, roads, walls or hills (both from client 7.045) or a size of its own, it has to be `.apx`: build the `.nw` here and tell the user to convert it in the level editor.
 
 ## Workflow
 

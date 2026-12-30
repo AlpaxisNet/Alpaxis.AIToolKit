@@ -10,8 +10,8 @@ Where a behaviour has not been confirmed, the page says so.
 | --- | --- |
 | [`docs/gs2/basics`](docs/gs2/basics) | The language, step by step: variables, functions, logic, strings, math, timers, input, HTTP requests, server side and client side, the Remote Control. |
 | [`docs/gs2/reference`](docs/gs2/reference) | The look-up pages: every server and client function, variable, event and object member with its exact parameters; what the compiler accepts and rejects; how the engine really behaves at runtime; GUI controls and profiles; shaders, lights, particle systems, HTML controls, gamepads and voice chat. |
-| [`docs/gs2/3d`](docs/gs2/3d) | Alpaxis 3D: `.a3d` maps with parts, players, land, physics and client effects; scenes, the object tree, camera, world queries, sky and sun, editors. |
-| [`docs/gs2/formats`](docs/gs2/formats) | File formats: the Alpaxis formats `.apx`, `.apa`, `.apm`, `.apt`, `.apu` and `.a3d`, and the older ones that the client still reads, with recipes to write them by hand or with a tool. |
+| [`docs/gs2/3d`](docs/gs2/3d) | Alpaxis 3D: `.a3d` maps with parts, players, land, physics, meshes, client effects, screens and cameras; scenes, the object tree, camera, world queries, sky and sun, editors. |
+| [`docs/gs2/formats`](docs/gs2/formats) | File formats: the Alpaxis formats `.apx`, `.apa`, `.apm`, `.apt`, `.apu`, `.a3d` and `.apshader`, and the older ones that the client still reads, with recipes to write them by hand or with a tool. |
 | [`tools`](tools) and [`docs/tools`](docs/tools/README.md) | Python tools and their manual: draw, check and build levels, gmaps, tilesets, animations and particles. |
 | [`skills`](skills) | Skills for AI assistants, one for each kind of work. |
 | [`hooks`](hooks) | What makes Claude Code use the skills in Alpaxis projects, and only there. |

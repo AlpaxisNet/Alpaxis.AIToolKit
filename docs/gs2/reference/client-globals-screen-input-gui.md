@@ -115,7 +115,7 @@ To turn a view with the mouse, or to hide the pointer, see [mouse capture](mouse
 | `safeleft`, `safetop`, `saferight`, `safebottom` (variables) | Since client 7.035. Pixels at each edge that a notch or a system bar covers, in the pixels of `screenwidth`; 0 on computers and in the browser. `GameControl.onResize` is raised when they change, also at the same size. |
 | `isfullscreenmode()` | Is the window full screen. |
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
-| `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor at the size of `$pref::video::fullscreenmode`, lowest first; empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
+| `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor, lowest first (before client 7.045 only those at the size of `$pref::video::fullscreenmode`); empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
 | `supportsopenglshader()` | Can OpenGL shaders be used. `1` on the web and Android too since client 7.029 (before that `0`, although shaders ran). |
@@ -155,7 +155,7 @@ A text may start with `font@style@` fields: `"Arial@b@Hello"`. The font is the f
 
 | Function | Behaviour |
 | --- | --- |
-| `addcontrol(ctrl)` | Adds a control that has **no parent yet** to the game view (or, for an external window, to the main canvas). A control with a modal profile takes the keyboard focus. Ignored for anything that is not an unattached GUI control. |
+| `addcontrol(ctrl)` | Adds a control that has **no parent yet** to the game view (or, for an external window, to the main canvas). From client 7.045 that is the view that is shown, 2D or 3D; before, a script on a 3D map has to call `GameControl3D.addcontrol(ctrl)`, which still works. A control with a modal profile takes the keyboard focus. Ignored for anything that is not an unattached GUI control. |
 | `pushdialog(ctrl)` | Shows the control as a dialog on its canvas (the main canvas if it has none). Raises `onDialogPush` on it. |
 | `popdialog()` | Removes the top dialog of **every** canvas. Raises `onDialogPop`. |
 | `setcontentcontrol(ctrl)` | Replaces the main GUI control of the control's canvas (the main canvas if it has none). |

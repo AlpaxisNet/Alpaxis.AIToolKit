@@ -155,7 +155,7 @@ temp.g = -2 ^ 2;            // 4
   (`-7 % 3` is `2`, `7 % -3` is `-2`).
 - `^` is `pow`; a result that is not a number (negative base with fractional exponent) is `0`.
 - Unary `-` negates the number value; `+` is ignored; `!x` is `1` when `x` is zero, else `0`.
-- `++` and `--` change a variable by `1`; the prefix form gives the new value, the postfix form the old one. They work on array elements and members.
+- `++` and `--` change a variable by `1`; the prefix form gives the new value, the postfix form the old one. They work on array elements and members. On built-in properties of an object, such as `body3d().x++`, they work from client 7.045 and the GameServer that belongs to it; before that write `x += 1`.
 - Compound assignments `+= -= *= /= ^= %= @= |= &= <<= >>=` are `a = a op b` with the left side read once; `|=` and `&=` are bitwise.
 - At compile time the compiler folds `+ - * / % ^ & | xor << >>` between number literals (and `pi`), except `/` and `%` with a zero right side. `2 + 3` becomes `5`.
 - **Rounding.** There is no compiler builtin for `floor`, `ceil` or `round`; on Alpaxis the names return `0` with no error. Use `int()`; see

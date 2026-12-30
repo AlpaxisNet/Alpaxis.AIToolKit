@@ -5088,7 +5088,7 @@
     "name": "setvalue",
     "params": ["int", "int"],
     "returns": "void",
-    "description": "GuiBitmapCtrl.setvalue(int, int) - sets the offset of the image (horizontal and vertical)",
+    "description": "GuiBitmapCtrl.setvalue(int, int) - sets the offset of the image (horizontal and vertical) Road or wall of an .apx level or .apm map (server, GameServer 1.0.179): setvalue(name, value) changes a value by its name in the file.",
     "example": "setvalue(param1, param2);",
     "scope": "clientside",
     "type": ""
@@ -18659,7 +18659,7 @@
     ],
     "returns": "object",
     "scope": "global",
-    "description": "3D maps. Returns a value of the light and the sky of the 3D map, or changes it for everybody there: sunangle, sunturn, suncolor, sunpower, ambient, fog, fogstart, fogend, skycolor, horizon, clouds, rain, snow, wind, windturn, lightning, saturation, contrast, brightness, tint, fov, sky, glow, creases, cutaway, cutawayedge or cutawaycolor. An empty value brings back that of the map. In client scripts for that player only. Client 7.043.",
+    "description": "3D maps. Returns a value of the light and the sky of the 3D map, or changes it for everybody there: sunangle, sunturn, suncolor, sunpower, ambient, fog, fogstart, fogend, skycolor, horizon, clouds, rain, snow, wind, windturn, lightning, saturation, contrast, brightness, tint, fov, sky, glow, creases, cutaway, cutawayedge or cutawaycolor. An empty value brings back that of the map. In client scripts for that player only. Client 7.043. reflections from client 7.045.",
     "example": ""
   },
   "shader3d": {
@@ -18762,8 +18762,8 @@
     "type": "function",
     "params": [],
     "returns": "object",
-    "scope": "serverside",
-    "description": "3D maps. player: Returns where the player is in a 3D map, an object with x, y, z and turn; null elsewhere. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Returns where the player is in a 3D map, an object with x, y, z and turn; null elsewhere. Client 7.043. From client 7.045 body3d().place3d(x, y, z, turn) and camera3d().place3d(x, y, z) in client scripts, and mesh.place3d(x, y, z, turnx, turny, turnz, size).",
     "example": ""
   },
   "warp3d": {
@@ -18790,8 +18790,8 @@
       "z"
     ],
     "returns": "boolean",
-    "scope": "serverside",
-    "description": "3D maps. player: Lets the player sit on a part of the 3D map, at a place seen from the middle of the part or on its top: player.sit3d(part, x, y, z). The first one on a part with drive drives it. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Lets the player sit on a part of the 3D map, at a place seen from the middle of the part or on its top: player.sit3d(part, x, y, z). The first one on a part with drive drives it. Client 7.043. In client scripts from 7.045: sit3d(part, x, y, z) on an own part.",
     "example": ""
   },
   "stand3d": {
@@ -18799,8 +18799,8 @@
     "type": "function",
     "params": [],
     "returns": "boolean",
-    "scope": "serverside",
-    "description": "3D maps. player: Lets the player stand up from a part of the 3D map; returns whether the player sat. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Lets the player stand up from a part of the 3D map; returns whether the player sat. Client 7.043. In client scripts from 7.045: stand3d() from an own part.",
     "example": ""
   },
   "build3d": {
@@ -18888,8 +18888,8 @@
     "type": "function",
     "params": [],
     "returns": "object",
-    "scope": "serverside",
-    "description": "3D maps. player: Returns the part of the 3D map the player sits on, or null. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Returns the part of the 3D map the player sits on, or null. Client 7.043. In client scripts from 7.045: seat3d(), the part the own player sits on.",
     "example": ""
   },
   "push3d": {
@@ -18901,8 +18901,8 @@
       "z"
     ],
     "returns": "boolean",
-    "scope": "serverside",
-    "description": "3D maps. player: Adds to the player's speed in a 3D map, in meters a second: player.push3d(0, 0, 12) throws the player up. part: Adds to the speed of a part with a mass, in meters a second. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Adds to the player's speed in a 3D map, in meters a second: player.push3d(0, 0, 12) throws the player up. part: Adds to the speed of a part with a mass, in meters a second. Client 7.043. From client 7.045 also body3d().push3d(x, y, z) in client scripts and mesh.push3d(x, y, z, radius, movex, movey, movez).",
     "example": ""
   },
   "walk3d": {
@@ -18917,8 +18917,8 @@
       "swims"
     ],
     "returns": "boolean",
-    "scope": "serverside",
-    "description": "3D maps. player: How the player walks in a 3D map: player.walk3d(speed, jump, fallspeed); without a value as the map says. part: Lets the part walk to a place, around walls, up slopes and stairs and, when the way around is long, through deep water: part.walk3d(x, y, z, speed, animation, swims). The speed is 2 meters a second when left out, the animation of the model plays on the way, its \"swim\" in deep water; with false for swims it stays out of it. Returns false when there is no way; the part gets onWalkEnds3d(arrived) at the end. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: How the player walks in a 3D map: player.walk3d(speed, jump, fallspeed); without a value as the map says. part: Lets the part walk to a place, around walls, up slopes and stairs and, when the way around is long, through deep water: part.walk3d(x, y, z, speed, animation, swims). The speed is 2 meters a second when left out, the animation of the model plays on the way, its \"swim\" in deep water; with false for swims it stays out of it. Returns false when there is no way; the part gets onWalkEnds3d(arrived) at the end. Client 7.043. From client 7.045 body3d().walk3d(x, y, jumps) in client scripts.",
     "example": ""
   },
   "animate3d": {
@@ -18957,8 +18957,8 @@
       "seconds"
     ],
     "returns": "boolean",
-    "scope": "serverside",
-    "description": "3D maps. player: Leads the player's camera in a 3D map to a place, looking at another: player.camera3d(x, y, z, tox, toy, toz, seconds); player.camera3d(seconds) brings it back. Client 7.043.",
+    "scope": "global",
+    "description": "3D maps. player: Leads the player's camera in a 3D map to a place, looking at another: player.camera3d(x, y, z, tox, toy, toz, seconds); player.camera3d(seconds) brings it back. Client 7.043. In client scripts from 7.045: camera3d() is the camera of the own character, or null.",
     "example": ""
   },
   "aim3d": {
@@ -19038,7 +19038,7 @@
     ],
     "returns": "object",
     "scope": "global",
-    "description": "3D maps. part: Adds a part that is like this one, with its script and class but without its name, and returns it: part.clone3d(x, y, z), at the same place without them; null when the map is full. Client 7.043, GameServer 1.0.165.",
+    "description": "3D maps. part: Adds a part that is like this one, with its script and class but without its name, and returns it: part.clone3d(x, y, z), at the same place without them; null when the map is full. Client 7.043, GameServer 1.0.165. mesh.clone3d() gives a new mesh that is the same (client 7.045, GameServer 1.0.173).",
     "example": ""
   },
   "stopwalk3d": {
@@ -19370,6 +19370,1411 @@
     "returns": "void",
     "scope": "serverside",
     "description": "Event of 3D maps: a player clicked in the map, also into the air. Client 7.043.",
+    "example": ""
+  },
+  "patrolpath": {
+    "name": "patrolpath",
+    "type": "function",
+    "params": [
+      "points",
+      "mode"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC or the part of a 3D map walk from point to point: {{x, y, wait}, ...}, on a 3D map {x, y, z, wait}; mode is loop, back or once. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "wanderaround": {
+    "name": "wanderaround",
+    "type": "function",
+    "params": [
+      "radius"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC walk around the place where it is, with pauses. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "followtarget": {
+    "name": "followtarget",
+    "type": "function",
+    "params": [
+      "target"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC go after a player or an NPC; this.followdistance and this.followrange. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "fleefrom": {
+    "name": "fleefrom",
+    "type": "function",
+    "params": [
+      "target"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC keep away from a player or an NPC; this.fleedistance. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "walktoplace": {
+    "name": "walktoplace",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC walk to a place around what blocks; z only on a 3D map. onWalkArrives or onWalkStuck follows. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "stopwalking": {
+    "name": "stopwalking",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Ends the walking of the NPC where it is; true when there was something to end. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "watchplayers": {
+    "name": "watchplayers",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Lets the NPC notice players in this.sightrange and this.sightangle: onPlayerNoticed, onPlayerLost. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "stopwatching": {
+    "name": "stopwatching",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Ends watchplayers. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onWalkArrives": {
+    "name": "onWalkArrives",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event: the NPC is at the place, at a point of its patrol, or close enough to its target; z on a 3D map. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onWalkStuck": {
+    "name": "onWalkStuck",
+    "type": "function",
+    "params": [
+      "x",
+      "y"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event: there is no way to that place. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onTargetLost": {
+    "name": "onTargetLost",
+    "type": "function",
+    "params": [
+      "target"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event: the target left the level or is beyond this.followrange. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onPlayerNoticed": {
+    "name": "onPlayerNoticed",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of watchplayers: a player is in range and angle, without a wall between. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onPlayerLost": {
+    "name": "onPlayerLost",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of watchplayers: a noticed player is out of sight for 1.5 seconds, or gone. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "askai": {
+    "name": "askai",
+    "type": "function",
+    "params": [
+      "lines"
+    ],
+    "returns": "number",
+    "scope": "serverside",
+    "description": "Sends a conversation, a list of {role, text}, to the AI service of config/adminconfig.txt and returns the number of the request; onAiAnswer brings the answer. Needs the script feature http on a server hosted by the network. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "onAiAnswer": {
+    "name": "onAiAnswer",
+    "type": "function",
+    "params": [
+      "request",
+      "answer",
+      "problem"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of askai: the answer, or an empty one and why there is none in problem. From the GameServer that belongs to client 7.045.",
+    "example": ""
+  },
+  "playcamerashots": {
+    "name": "playcamerashots",
+    "type": "function",
+    "params": [
+      "shots"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Plays a list of camera shots, each {place, zoom, seconds, easing, hold}; place is {x, y}, a player or an NPC. Events onCameraShot and onCameraShotsEnd. From client 7.045.",
+    "example": ""
+  },
+  "skipcamerashot": {
+    "name": "skipcamerashot",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Goes on with the next camera shot, or back to the player after the last one. From client 7.045.",
+    "example": ""
+  },
+  "holdcamerashots": {
+    "name": "holdcamerashots",
+    "type": "function",
+    "params": [
+      "on"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Stops the time of the camera shots, or lets it go on. From client 7.045.",
+    "example": ""
+  },
+  "stopcamerashots": {
+    "name": "stopcamerashots",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Ends the camera shots; the camera goes back to the player. From client 7.045.",
+    "example": ""
+  },
+  "getcamerashot": {
+    "name": "getcamerashot",
+    "type": "function",
+    "params": [],
+    "returns": "number",
+    "scope": "clientside",
+    "description": "The number of the camera shot, from 0; -1 when none plays. From client 7.045.",
+    "example": ""
+  },
+  "setcamerabars": {
+    "name": "setcamerabars",
+    "type": "function",
+    "params": [
+      "height",
+      "seconds"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Moves black bars in at the top and bottom; height is the share of the view each covers, up to 0.5, and 0 moves them out. From client 7.045.",
+    "example": ""
+  },
+  "shakecamera": {
+    "name": "shakecamera",
+    "type": "function",
+    "params": [
+      "power",
+      "seconds"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Shakes the view, less and less until the time is over; 1 is strong, 5 the most. From client 7.045.",
+    "example": ""
+  },
+  "onCameraShot": {
+    "name": "onCameraShot",
+    "type": "function",
+    "params": [
+      "number"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: a camera shot begins, counted from 0. From client 7.045.",
+    "example": ""
+  },
+  "onCameraShotsEnd": {
+    "name": "onCameraShotsEnd",
+    "type": "function",
+    "params": [
+      "finished"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event: the camera is back at the player; finished is false when the shots were stopped, replaced or ended by a change of level. From client 7.045.",
+    "example": ""
+  },
+  "embedcommand": {
+    "name": "embedcommand",
+    "type": "function",
+    "params": [
+      "id",
+      "command"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "GuiHtmlCtrl: sends mute, unmute, play or pause to the video or iframe with the id; from client 7.045 also \"seek 90\", \"sync 90\" and \"sync off\".",
+    "example": ""
+  },
+  "embedposition": {
+    "name": "embedposition",
+    "type": "function",
+    "params": [
+      "id"
+    ],
+    "returns": "number",
+    "scope": "clientside",
+    "description": "GuiHtmlCtrl: where the video or YouTube player with the id is, in seconds. From client 7.045.",
+    "example": ""
+  },
+  "embedlength": {
+    "name": "embedlength",
+    "type": "function",
+    "params": [
+      "id"
+    ],
+    "returns": "number",
+    "scope": "clientside",
+    "description": "GuiHtmlCtrl: how long the film of the video or YouTube player with the id is, in seconds. From client 7.045.",
+    "example": ""
+  },
+  "findstructure": {
+    "name": "findstructure",
+    "type": "function",
+    "params": [
+      "structure"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.findstructure(name) - The road or wall of the .apx level or .apm map with that name, or null. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "structureat": {
+    "name": "structureat",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "level.structureat(x, y, z) - The road or wall somebody stands on at a place, or null for the ground. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "heightat": {
+    "name": "heightat",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "number",
+    "scope": "global",
+    "description": "level.heightat(x, y, z) - How high over the ground somebody stands there, 0 for the ground. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "isblockedat": {
+    "name": "isblockedat",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "level.isblockedat(x, y, z) - Whether a road, wall, rail, pillar or tile stops somebody there. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "addstructure": {
+    "name": "addstructure",
+    "type": "function",
+    "params": [
+      "kind",
+      "structure",
+      "points"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "level.addstructure(kind, name, points) - Adds a road or wall, points as \"10 5|20 5 3 corner|30 9 3\"; null when the name is taken. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "removestructure": {
+    "name": "removestructure",
+    "type": "function",
+    "params": [
+      "structure"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "level.removestructure(structure) - Takes a road or wall away. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "setpoint": {
+    "name": "setpoint",
+    "type": "function",
+    "params": [
+      "index",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "Road or wall: moves a point of its line; without z it keeps its height. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "setpoints": {
+    "name": "setpoints",
+    "type": "function",
+    "params": [
+      "points"
+    ],
+    "returns": "number",
+    "scope": "serverside",
+    "description": "Road or wall: another line in place of the whole one; gives how many points it has. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "getpoint": {
+    "name": "getpoint",
+    "type": "function",
+    "params": [
+      "index"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "Road or wall: a point of its line as {x, y, z}, from 0; null beyond the last one. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "getvalue": {
+    "name": "getvalue",
+    "type": "function",
+    "params": [
+      "key"
+    ],
+    "returns": "string",
+    "scope": "global",
+    "description": "Road or wall: a value by its name in the file; empty when it is not set. From client 7.045 and GameServer 1.0.179.",
+    "example": ""
+  },
+  "sweepball3d": {
+    "name": "sweepball3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "radius",
+      "group"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Returns the first solid part a ball meets on its way (at most 200 meters): part, x, y, z, hitx, hity, hitz, normalx, normaly, normalz, distance; or null. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "sweepbox3d": {
+    "name": "sweepbox3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "sizex",
+      "sizey",
+      "sizez",
+      "turnz",
+      "group"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. The same as sweepball3d with a box around its middle, turned by turnz degrees. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "hits3d": {
+    "name": "hits3d",
+    "type": "function",
+    "params": [
+      "one",
+      "other",
+      "hits"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "3D maps. Whether two groups for collisions stop each other; with a third value it changes that. In client scripts for that player only. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "newmesh3d": {
+    "name": "newmesh3d",
+    "type": "function",
+    "params": [
+      "data"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. A new mesh that scripts build and change, empty or from the text of mesh.data. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "addmesh3d": {
+    "name": "addmesh3d",
+    "type": "function",
+    "params": [
+      "mesh",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Adds a part that shows a mesh and returns the part. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "tomesh3d": {
+    "name": "tomesh3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. part: turns a place of the map into one of its mesh, an array with three numbers. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setpoints3d": {
+    "name": "setpoints3d",
+    "type": "function",
+    "params": [
+      "points",
+      "first"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: places of points, x, y, z each, from the number first on. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "settriangles3d": {
+    "name": "settriangles3d",
+    "type": "function",
+    "params": [
+      "triangles",
+      "first"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: three numbers of points each, counterclockwise from outside. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setnormals3d": {
+    "name": "setnormals3d",
+    "type": "function",
+    "params": [
+      "normals",
+      "first"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: normals of points, x, y, z each. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setcoords3d": {
+    "name": "setcoords3d",
+    "type": "function",
+    "params": [
+      "coordinates",
+      "first"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: places of points in the pictures, two numbers each. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setcolors3d": {
+    "name": "setcolors3d",
+    "type": "function",
+    "params": [
+      "colors",
+      "first"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: colors of points, red, green, blue and alpha from 0 to 255 each. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setcolor3d": {
+    "name": "setcolor3d",
+    "type": "function",
+    "params": [
+      "color",
+      "first",
+      "count"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: one color for points, without numbers for all. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "setsurface3d": {
+    "name": "setsurface3d",
+    "type": "function",
+    "params": [
+      "surface",
+      "first",
+      "count"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: one surface for triangles, without numbers for all. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "removetriangles3d": {
+    "name": "removetriangles3d",
+    "type": "function",
+    "params": [
+      "first",
+      "count"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: takes triangles away; the numbers of the others stay. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "getpoints3d": {
+    "name": "getpoints3d",
+    "type": "function",
+    "params": [
+      "first",
+      "count"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "Mesh of a 3D map: its points as a flat array. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "gettriangles3d": {
+    "name": "gettriangles3d",
+    "type": "function",
+    "params": [
+      "first",
+      "count"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "Mesh of a 3D map: its triangles as a flat array, -1 for an empty place. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "clear3d": {
+    "name": "clear3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: takes everything out. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "box3d": {
+    "name": "box3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds a box around its middle. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "ball3d": {
+    "name": "ball3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez",
+      "sides"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds a ball, 16 sides when left out. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "cylinder3d": {
+    "name": "cylinder3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "sizex",
+      "sizey",
+      "sizez",
+      "sides",
+      "top"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds a cylinder; top is how wide its upper end is, 0 for a cone. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "extrude3d": {
+    "name": "extrude3d",
+    "type": "function",
+    "params": [
+      "outline",
+      "path",
+      "open"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: draws an outline along a path; with open true the outline is a line, as for a road. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "tube3d": {
+    "name": "tube3d",
+    "type": "function",
+    "params": [
+      "path",
+      "radius",
+      "sides"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds a rope or pipe along a path; 0.05 and 8 when left out. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "revolve3d": {
+    "name": "revolve3d",
+    "type": "function",
+    "params": [
+      "profile",
+      "sides",
+      "angle"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: turns a profile around Z. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "grid3d": {
+    "name": "grid3d",
+    "type": "function",
+    "params": [
+      "heights",
+      "columns",
+      "cell",
+      "bottom"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds a net of heights, row after row; with bottom it is closed down to that height. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "append3d": {
+    "name": "append3d",
+    "type": "function",
+    "params": [
+      "mesh",
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: adds the triangles of another mesh as they are. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "copy3d": {
+    "name": "copy3d",
+    "type": "function",
+    "params": [
+      "mesh"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: makes it the same as another mesh; only what is different is sent. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "cut3d": {
+    "name": "cut3d",
+    "type": "function",
+    "params": [
+      "mesh",
+      "x",
+      "y",
+      "z",
+      "turnx",
+      "turny",
+      "turnz",
+      "size"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: cuts another closed mesh out of it. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "join3d": {
+    "name": "join3d",
+    "type": "function",
+    "params": [
+      "mesh",
+      "x",
+      "y",
+      "z",
+      "turnx",
+      "turny",
+      "turnz",
+      "size"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: makes one shape of both. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "common3d": {
+    "name": "common3d",
+    "type": "function",
+    "params": [
+      "mesh",
+      "x",
+      "y",
+      "z",
+      "turnx",
+      "turny",
+      "turnz",
+      "size"
+    ],
+    "returns": "boolean",
+    "scope": "global",
+    "description": "Mesh of a 3D map: leaves what is in both. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "pieces3d": {
+    "name": "pieces3d",
+    "type": "function",
+    "params": [
+      "count",
+      "seed"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "Mesh of a 3D map: a list of new meshes, the mesh broken like stone; at most 64. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "split3d": {
+    "name": "split3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "global",
+    "description": "Mesh of a 3D map: a list of new meshes, one for each part that hangs on nothing else, the largest first. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "give3d": {
+    "name": "give3d",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: lets the client of a player move the part; true when it got it. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "take3d": {
+    "name": "take3d",
+    "type": "function",
+    "params": [],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: lets the server move the part again, for three seconds also when players push it. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "hide3d": {
+    "name": "hide3d",
+    "type": "function",
+    "params": [
+      "players"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "3D maps. part: hides the part from a player, an account or an array of them; without players from everybody. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "show3d": {
+    "name": "show3d",
+    "type": "function",
+    "params": [
+      "players"
+    ],
+    "returns": "void",
+    "scope": "global",
+    "description": "3D maps. part: shows the part to players again (server). camera.show3d(part, side) shows a camera on a part and returns a screen (client). From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "shown3d": {
+    "name": "shown3d",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. part: whether the player gets the part. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "hidegroup3d": {
+    "name": "hidegroup3d",
+    "type": "function",
+    "params": [
+      "group",
+      "players"
+    ],
+    "returns": "number",
+    "scope": "serverside",
+    "description": "3D maps. hide3d for all parts of a group; gives how many it were. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "showgroup3d": {
+    "name": "showgroup3d",
+    "type": "function",
+    "params": [
+      "group",
+      "players"
+    ],
+    "returns": "number",
+    "scope": "serverside",
+    "description": "3D maps. show3d for all parts of a group; gives how many it were. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "shoot3d": {
+    "name": "shoot3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "tox",
+      "toy",
+      "toz",
+      "radius",
+      "group"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: the first part or other player a shot of the player meets, where the player saw them, with part or player and the values of sweepball3d; or null. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "check3d": {
+    "name": "check3d",
+    "type": "function",
+    "params": [
+      "checks",
+      "speed",
+      "upspeed"
+    ],
+    "returns": "boolean",
+    "scope": "serverside",
+    "description": "3D maps. player: how the server checks where the player goes: false for not at all, or the most meters a second over the ground and upward; without values as usual. From client 7.045 and GameServer 1.0.173.",
+    "example": ""
+  },
+  "body3d": {
+    "name": "body3d",
+    "type": "function",
+    "params": [
+      "key",
+      "value"
+    ],
+    "returns": "object",
+    "scope": "global",
+    "description": "3D maps. Client: body3d() is the own character, or null. Server: player.body3d(name, value) changes a value of the player's character, player.body3d(name) reads it. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "fromclient3d": {
+    "name": "fromclient3d",
+    "type": "function",
+    "params": [
+      "key"
+    ],
+    "returns": "object",
+    "scope": "serverside",
+    "description": "3D maps. player: the value the player's own client shares under a name, or null; without a name an array of the names. Never trust it for money, damage or rights. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "sharing3d": {
+    "name": "sharing3d",
+    "type": "function",
+    "params": [
+      "allowed",
+      "names"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "3D maps. Whether the clients in the map may share values and signals, all or only those with these names. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "onPlayerShares3d": {
+    "name": "onPlayerShares3d",
+    "type": "function",
+    "params": [
+      "key",
+      "value"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: the client of player shares something new; value is an empty text when it ended. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "onPlayerSignals3d": {
+    "name": "onPlayerSignals3d",
+    "type": "function",
+    "params": [
+      "key",
+      "value"
+    ],
+    "returns": "void",
+    "scope": "serverside",
+    "description": "Event of 3D maps: the client of player sent a signal. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "share3d": {
+    "name": "share3d",
+    "type": "function",
+    "params": [
+      "key",
+      "value"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. body3d(): shares a number, a text or a small array with the other players and the server; without a value it ends that. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "signal3d": {
+    "name": "signal3d",
+    "type": "function",
+    "params": [
+      "key",
+      "value"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. body3d(): sends a signal once to players within 60 meters and to the server. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "shared3d": {
+    "name": "shared3d",
+    "type": "function",
+    "params": [
+      "key"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. body3d() or another player: the value shared under a name, or null. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "sharednames3d": {
+    "name": "sharednames3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. body3d() or another player: the names under which there are values, an array. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "onShared3d": {
+    "name": "onShared3d",
+    "type": "function",
+    "params": [
+      "player",
+      "key",
+      "value"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: another player shares something new; value is null when it ended. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "onSignal3d": {
+    "name": "onSignal3d",
+    "type": "function",
+    "params": [
+      "player",
+      "key",
+      "value"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: another player near by sent a signal. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "onShareLimit3d": {
+    "name": "onShareLimit3d",
+    "type": "function",
+    "params": [
+      "key",
+      "reason"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: something was not shared: name, names, value, rate or off. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "players3d": {
+    "name": "players3d",
+    "type": "function",
+    "params": [],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. The characters of the other players, the nearest first. From client 7.045.",
+    "example": ""
+  },
+  "findplayer3d": {
+    "name": "findplayer3d",
+    "type": "function",
+    "params": [
+      "account"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. The character of another player, or null. From client 7.045.",
+    "example": ""
+  },
+  "onPlayerComes3d": {
+    "name": "onPlayerComes3d",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: the character of another player is in the map. From client 7.045.",
+    "example": ""
+  },
+  "onPlayerGoes3d": {
+    "name": "onPlayerGoes3d",
+    "type": "function",
+    "params": [
+      "player"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: the character of another player is gone. From client 7.045.",
+    "example": ""
+  },
+  "onMove3d": {
+    "name": "onMove3d",
+    "type": "function",
+    "params": [
+      "seconds"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: in every picture, before the own character moves. From client 7.045.",
+    "example": ""
+  },
+  "onCamera3d": {
+    "name": "onCamera3d",
+    "type": "function",
+    "params": [
+      "seconds"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "Event of 3D maps: in every picture, after everything moved and before it is drawn. From client 7.045.",
+    "example": ""
+  },
+  "bone3d": {
+    "name": "bone3d",
+    "type": "function",
+    "params": [
+      "bone"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. body3d() or another player: where a bone is now, an object with x, y, z, turnx, turny, turnz, or null. From client 7.045.",
+    "example": ""
+  },
+  "speed3d": {
+    "name": "speed3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. body3d(): sets the speed of the own character in meters a second. From client 7.045.",
+    "example": ""
+  },
+  "up3d": {
+    "name": "up3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. body3d(): says where up is for the own character. From client 7.045 and the GameServer that belongs to it.",
+    "example": ""
+  },
+  "reset3d": {
+    "name": "reset3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. body3d() or camera3d(): everything as the map says. From client 7.045.",
+    "example": ""
+  },
+  "lock3d": {
+    "name": "lock3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. camera3d(): keeps looking at a place. From client 7.045.",
+    "example": ""
+  },
+  "unlock3d": {
+    "name": "unlock3d",
+    "type": "function",
+    "params": [],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. camera3d(): ends lock3d. From client 7.045.",
+    "example": ""
+  },
+  "playlayer3d": {
+    "name": "playlayer3d",
+    "type": "function",
+    "params": [
+      "layer",
+      "animation",
+      "bones",
+      "weight",
+      "fadein",
+      "fadeout",
+      "speed",
+      "end"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. part, body3d() or another player: runs an animation over the others on some bones; end is loop, once or hold. From client 7.045.",
+    "example": ""
+  },
+  "changelayer3d": {
+    "name": "changelayer3d",
+    "type": "function",
+    "params": [
+      "layer",
+      "weight",
+      "seconds",
+      "speed"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Changes the weight and speed of a running layer of animations. From client 7.045.",
+    "example": ""
+  },
+  "stoplayer3d": {
+    "name": "stoplayer3d",
+    "type": "function",
+    "params": [
+      "layer",
+      "seconds"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Ends a layer of animations, all of them for \"\". From client 7.045.",
+    "example": ""
+  },
+  "layer3d": {
+    "name": "layer3d",
+    "type": "function",
+    "params": [
+      "layer"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. What a layer of animations does now: animation, bones, time, length, weight, speed; or null. From client 7.045.",
+    "example": ""
+  },
+  "reach3d": {
+    "name": "reach3d",
+    "type": "function",
+    "params": [
+      "limb",
+      "x",
+      "y",
+      "z",
+      "seconds",
+      "weight"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Bends an arm or leg to a place: left_hand, right_hand, left_foot, right_foot or a node of the model. From client 7.045.",
+    "example": ""
+  },
+  "stopreach3d": {
+    "name": "stopreach3d",
+    "type": "function",
+    "params": [
+      "limb",
+      "seconds"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Ends reach3d, all of them for \"\". From client 7.045.",
+    "example": ""
+  },
+  "gaze3d": {
+    "name": "gaze3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "seconds",
+      "weight",
+      "turn",
+      "tilt",
+      "bone"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Turns the head to a place. From client 7.045.",
+    "example": ""
+  },
+  "stopgaze3d": {
+    "name": "stopgaze3d",
+    "type": "function",
+    "params": [
+      "seconds",
+      "bone"
+    ],
+    "returns": "boolean",
+    "scope": "clientside",
+    "description": "3D maps. Ends gaze3d. From client 7.045.",
+    "example": ""
+  },
+  "showgui3d": {
+    "name": "showgui3d",
+    "type": "function",
+    "params": [
+      "part",
+      "control",
+      "side",
+      "width",
+      "height"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. Shows a GUI control on a side of a part, where it can be clicked and typed in, and returns a screen; null beyond 32 of them. From client 7.045.",
+    "example": ""
+  },
+  "addcamera3d": {
+    "name": "addcamera3d",
+    "type": "function",
+    "params": [
+      "x",
+      "y",
+      "z",
+      "turn",
+      "tilt",
+      "fov"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. Adds a camera; camera.show3d(part, side) or a GuiCamera3DCtrl shows it. At most 8. From client 7.045.",
+    "example": ""
+  },
+  "addmirror3d": {
+    "name": "addmirror3d",
+    "type": "function",
+    "params": [
+      "part",
+      "side"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. Makes a side of a part a mirror and returns its camera. From client 7.045.",
+    "example": ""
+  },
+  "addportal3d": {
+    "name": "addportal3d",
+    "type": "function",
+    "params": [
+      "part",
+      "exit",
+      "side",
+      "exitside"
+    ],
+    "returns": "object",
+    "scope": "clientside",
+    "description": "3D maps. Shows on a side of a part what is before a side of another one, and returns its camera. From client 7.045.",
+    "example": ""
+  },
+  "leaveout3d": {
+    "name": "leaveout3d",
+    "type": "function",
+    "params": [
+      "part",
+      "out"
+    ],
+    "returns": "void",
+    "scope": "clientside",
+    "description": "3D maps. camera: leaves a part out of its picture, or takes it in again. From client 7.045.",
     "example": ""
   }
 }

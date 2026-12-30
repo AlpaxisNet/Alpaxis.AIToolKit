@@ -6,6 +6,7 @@ The text format for levels: tiles in any number of layers, links, signs, chests,
 - [Settings](#settings)
 - [Named spots](#named-spots)
 - [Named areas](#named-areas)
+- [Roads and walls](#roads-and-walls)
 - [Names and classes of NPCs](#names-and-classes-of-npcs)
 - [Notes](#notes)
 - [Markers](#markers)
@@ -13,6 +14,7 @@ The text format for levels: tiles in any number of layers, links, signs, chests,
 - [Turned tiles](#turned-tiles)
 - [Tilesets](#tilesets)
 - [Size](#size)
+- [Ground](#ground)
 - [Names and looks of layers](#names-and-looks-of-layers)
 - [Saving a level](#saving-a-level)
 
@@ -75,8 +77,14 @@ A level is 64 by 64 tiles unless [`size`](#size) says otherwise. Positions are i
 | `baddy` | `x`, `y` with a fraction, `type`, `layer` | `type=0`, `layer=0` |
 | | the block has up to three lines: on sight, when hurt, on attack; an empty line is a verse without text | |
 | `area <name>` | `x`, `y`, `width`, `height` with a fraction, [below](#named-areas) | `width=1`, `height=1` |
+| `road <name>:` | points of a line, and how it looks: a road, bridge, ramp or platform at a height, [below](#roads-and-walls) | on the ground, `width=4` |
+| `wall <name>:` | points of a line, and how it looks: a straight or bent wall, or a plateau, [below](#roads-and-walls) | `width=1`, `height=3` |
 | `npc`, `npc <name>` | `x`, `y` with a fraction, `image`, `class`, `layer`; the block is the script, [below](#names-and-classes-of-npcs) | no name, no image, no class, `layer=0` |
-| `heights:` | nine rows of nine heights, divided by blanks | flat |
+| `heights:` | heights of the ground, one for every 8 tiles, [below](#ground) | flat |
+| `terrain` | `seed`, `base`, `height`, `chaos`, `evenborders`, `levelheight`, `levelchaos`: generated hills, [below](#ground) | flat |
+| `heightmap:`, `seeds:` | the ground every 64 tiles, and a seed for each such part, [below](#ground) | made from `terrain` |
+| `image <file>`, `minimap <file>`, `noautomap`, `tilemap <file>` | pictures of a large level, as in a [map](apm-maps.md) | |
+| `mark <name>` | `x`, `y`, `icon`: a mark on the map screen of a large level | |
 | `note <text>` | `x`, `y`, `layer`: a [note](#notes) for the people who build the level | `layer=0` |
 | `marker <type> [name]` | `x`, `y`, `width`, `height`, `layer` and values of your own: a [marker](#markers) for the scripts of the server | `layer=0`; a point without `width` and `height` |
 
@@ -170,6 +178,115 @@ function onPlayerLeavesArea(area) {
 ```
 
 The events reach the player's weapons and the NPCs of the area's level. `level.findarea("shop")` gives the area, `player.areas` the ones a player is in. The server can move an area, change its size and switch it off, for everyone until the level is loaded again. See [Level scripting](../reference/level-scripting.md#areas-of-a-level).
+
+## Roads and walls
+
+Client 7.045 and GameServer 1.0.179 or newer.
+
+A road is a surface along a line, at any height over the ground. A wall stands along a line. Both can be bent, and both are one element, whatever their shape:
+
+```
+road highway width=6 rails=both pillars=8 top=asphalt.png side=concrete.png:
+	0 20 4
+	24 20 4
+	40 28 4
+end
+road ramp width=5 rails=both filled=yes top=asphalt.png side=concrete.png:
+	24 20 4
+	24 30 2
+	30 38
+end
+wall tower height=5 closed=yes side=bricks.png top=stone.png:
+	50 10
+	58 18
+	50 26
+	42 18
+end
+```
+
+One place can be walked on and under: players on the highway cross above those on the ground, and both are drawn in the right order. The client works out the picture and both sides work out where somebody can walk; the file has only the line.
+
+**Points.** A line of the block is one point: `x y`, then the height over the ground, then what the point has of its own.
+
+| Part | Meaning | Without it |
+| --- | --- | --- |
+| `x y` | Position on the ground in tiles, with a fraction | |
+| a third number | Height over the ground in tiles: of the surface of a road, or of the foot of a wall. Between two points it goes evenly from one to the other, which makes a ramp | 0 |
+| `corner` | The line has a corner here | it is bent smoothly through the point |
+| `width=` | Width here. It goes evenly from point to point | the element's `width` |
+| `height=` | Height of the wall over its foot here | the element's `height` |
+
+- Positions are seen from the corner of the level. What lies beyond the edge of the level is not used there.
+- In a [map](apm-maps.md#elements) (`.apm`) they are seen from the corner of the map, so one road runs over as many levels as it likes. It stands in the map alone, never in the levels. In a level [larger than 64 by 64](#size) they are seen from the corner of that level.
+- A point is drawn and walked on at its position on the ground. As everything with a height it is seen that many tiles further up: a road at `y` 20 and height 4 is seen at 16.
+- A line needs two points. A smooth line is only as good as its points: a circle takes four or more, and a curve should not be narrower than the road is wide.
+- The left and the right side are seen along the line, from the first point to the last.
+
+**Values of both**
+
+| Value | Meaning | Without it |
+| --- | --- | --- |
+| `width` | Width in tiles | 4 for a road, 1 for a wall |
+| `closed` | `yes`: the last point is joined to the first | `no` |
+| `filled` | Of a road, `yes`: its sides go down to the ground. Of a closed wall, `yes`: all inside is as high as the top, a plateau | `no` |
+| `pillars` | How many tiles apart pillars stand: under a road, on the line of a wall | none |
+| `pillarwidth` | Width of a pillar | 1 |
+| `shade` | How much darker sides are that look to the right, and roads that are steep, 0 to 1 | 0.35 |
+| `foot` | How much darker a side is at its foot, 0 to 1 | 0.35 |
+| `shadow` | How dark the shadow on the ground is, 0 (none) to 1 | 0.35 |
+| `visible` | `no`: it is not drawn, but it is there | `yes` |
+| `solid` | `no`: it is only drawn; nobody stands on it or is stopped | `yes` |
+| `walk` | `no`: nobody can stand on it, and a low wall is not stepped onto | `yes` |
+
+**Values of a road**
+
+| Value | Meaning | Without it |
+| --- | --- | --- |
+| `thickness` | How far its side goes down, when it is not `filled` | 0.5 |
+| `rails` | `left`, `right` or `both`: the sides with a rail | `none` |
+| `ends` | `start`, `end` or `both`: the ends with a rail across | `none` |
+| `railheight` | Height of the rails. Below 0.5 they are kerbs, which stop nobody | 0.75 |
+| `railwidth` | Width of the rails, inside the width of the road | 0.5 |
+
+**Values of a wall**
+
+| Value | Meaning | Without it |
+| --- | --- | --- |
+| `height` | Height over its foot in tiles; it is always written | 3 |
+| `pillarrise` | How much higher than the wall its pillars are | 0.5 |
+
+**Pictures.** There are four sides to paint: `top` (the surface of a road, the top of a wall), `side` (what stands upright), `rail` and `pillar`. Each has the same four values, here for `top`:
+
+| Value | Meaning | Without it |
+| --- | --- | --- |
+| `top` | File name of the picture | the colour alone |
+| `toppart` | `left,top,width,height` in pixels: only this part of the picture, such as some tiles of a tileset | the whole picture |
+| `topsize` | `length,height`: how many tiles one picture covers along the line, and up the side. 0 is the usual size | 16 pixels are a tile |
+| `topcolor` | Red, green and blue from 0 to 1, multiplied with the picture, and how solid it is as a fourth | `1,1,1` |
+
+- On a `top` the upper edge of the picture is the left side of the line, and one picture is as wide as the road: the usual length keeps its shape. Along the line it is repeated.
+- On a `side`, `rail` or `pillar` the picture stands on the foot and is repeated along the line and upwards.
+- The upper side of a rail shows the upper edge of its picture, as much of it as `railwidth`. The picture of a rail 0.5 wide and 0.75 high has 8 pixels for it and 12 below.
+- The top of a `filled` wall inside its line has the picture of `top` in rows and columns, as tiles.
+- A picture with see-through parts shows what is behind it.
+
+**Walking**
+
+- Somebody stands on the highest road or wall that is not more than 1 tile over their feet, else on the ground. So whoever comes from the ramp is on the highway, and whoever comes from below is under it.
+- To walk under a road takes 2 tiles from the feet to its underside. A road at height 3 with `thickness=0.5` has room.
+- What is up to 1 tile higher than the feet is stepped onto, also from the side. A wall, a filled road or a road too low to go under stops everybody else, and so do rails. A low wall that must stop has `walk=no`.
+- A slope should not rise more than 1 tile for every 2 tiles of its length.
+- Whoever leaves a road at a side without a rail falls to what is below.
+- Water, walls and other tiles below a road do not count for those on it.
+- Where another road of the same level or map begins within a road, at nearly the same height, the rails are open: a branch or ramp starts in the middle of the road it leaves. Where two roads lie at the same height, the later one is drawn over the earlier. A ramp needs a `width` of at least 4 with two rails.
+- A pillar that would stand on another road is left out.
+- Players are smoothly led along bent walls and rails.
+
+**Limits.** A level or map has up to 4096 roads and walls, one line up to 1024 points. Widths are 0.125 to 64, heights 0 to 100. Of further ones the file keeps the lines, but the game does not use them. Numbers are written with up to 4 decimals.
+
+**Names** are unique within a level or map, in any case of their letters; of two the first counts for scripts. An element without a name is kept and not used. Values and points nobody knows are kept too.
+
+In scripts `level.findstructure("highway")` gives the road or wall, see [Roads and walls](../reference/roads-and-walls.md).
 
 ## Names and classes of NPCs
 
@@ -285,8 +402,38 @@ A small room has no empty space around it, and a long hall needs no map. Width a
 - Links and warps name `hall.apx` and take positions in the whole level: `setlevel2("hall.apx", 100, 20)`. So do its named spots.
 - `level.name` in scripts is `hall.apm`, the map the parts belong to. Their own names are `hall.0-0.apx`, `hall.1-0.apx` and so on, column and row counted from 0. None of these are files. A server that has a real file `hall.apm` plays that one, and `hall.apx` cannot be entered.
 - Positions in scripts are tiles of the whole level. `savelevel` with the name of the level or of a part writes the tiles of all parts into `hall.apx`. Everything else in that file stays as it was.
-- An area can lie over several parts. A roof with `fade=yes` fades in all of them.
-- `heights:` are not used.
+- An area, a road or a wall can lie over several parts. A roof with `fade=yes` fades in all of them.
+- The ground can have [heights](#ground), over the whole level.
+
+## Ground
+
+Heights and hills of its own for a level of any size: client 7.045 and the GameServer that belongs to it. Before that only `heights:` with nine rows of nine numbers counts, in levels on a map.
+
+```
+size 256 128
+terrain seed=7 height=12 chaos=0.5 levelheight=2 levelchaos=0.6
+```
+
+An `.apx` can have all the ground a map has, at any size. One line makes hills:
+
+| Value | Meaning | Default |
+| --- | --- | --- |
+| `seed` | Another number makes other hills | 0 |
+| `base` | The height the hills lie around, in tiles | 0 |
+| `height` | How far the large hills go up and down from it | 0 |
+| `chaos` | How rough the large hills are: near 0 they are smooth, near 1 wild | 0.6 |
+| `evenborders` | `true` keeps the edge of the level at `base` | `false` |
+| `levelheight`, `levelchaos` | The same for the small bumps between them. `levelheight=0` leaves them out | 4, 0.6 |
+
+Heights can also be given one by one:
+
+- `heightmap:` has the height of the ground every 64 tiles, instead of `height` and `chaos`. A level of 256 by 128 has 3 rows of 5 numbers: its size divided by 64, plus one.
+- `seeds:` has a seed for the bumps of every part of 64 by 64 tiles, here 2 rows of 4.
+- `heights:` has a height for every 8 tiles, here 17 rows of 33 numbers. They count as they are, with the bumps of `terrain` between them. Without a `terrain` or `heightmap:` the ground between them is even. They go from -50 to 205.
+- Numbers are divided by blanks or commas. A missing one is 0.
+- Ground below 0 lies under water. For hills without lakes give `base` at least the value of `height`.
+
+A level of up to 64 by 64 tiles gets ground of its own by a `terrain` or `heightmap:`, and the word `terrain` alone is enough. It is then played like a large level and cannot be on a map. With `heights:` alone it takes part in the ground of the map it is on.
 
 ## Names and looks of layers
 
