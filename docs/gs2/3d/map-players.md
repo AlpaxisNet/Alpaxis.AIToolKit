@@ -8,6 +8,8 @@ What players can do in a [3D map](../formats/a3d-maps.md) without a script, and 
 - [Things in the hand](#things-in-the-hand)
 - [Seats and vehicles](#seats-and-vehicles)
 - [Building inside the game](#building-inside-the-game)
+- [Bodies](#bodies)
+- [Shots](#shots)
 
 ## Players
 
@@ -16,7 +18,8 @@ In a 3D map every player has a character that walks, jumps, climbs steps up to 0
 | Key | What it does |
 | --- | --- |
 | arrow keys or `W` `A` `S` `D` | run where the camera looks |
-| `Shift` held | walk slowly |
+| `Shift` held | sprint; before client 7.045 walk slowly |
+| `\`, or `Ctrl` held | walk slowly; `\` turns it on and off. In a browser use `\`, since `Ctrl` with `W` closes the tab |
 | `Space` | jump; in deep water swim up |
 | `C` held | crouch, where the map allows it; dive in deep water; go down while flying |
 | Space twice | begin or end flying, in a map with `fly=yes` |
@@ -32,6 +35,7 @@ These named values of the `settings` line of the map change it:
 | `character` | yes | `no` for a map without characters, in which scripts move the camera |
 | `player` | `*hero.glb`, a figure of the client | a GLB model for all players, in the size of its file with its feet at 0; the short form of one [character](../formats/a3d-maps.md#characters) |
 | `speed` | `6` | meters a second |
+| `sprint` | `1.5` | how many times as fast players are while they hold `Shift`, up to `10`; `1` for no sprinting |
 | `jump` | `1.4` | how high players jump in meters, `0` for not at all |
 | `fallspeed` | `20` | how fast falling gets faster for players; more feels snappier |
 | `crouch` | yes | `no` for a map in which players cannot crouch |
@@ -40,6 +44,9 @@ These named values of the `settings` line of the map change it:
 | `fly` | `no` | `yes` lets every player fly: Space twice begins and ends it |
 | `flyspeed` | `10` | how fast players fly, in meters a second |
 | `checkwalk` | yes | `no` turns off the server's check of how players walk, see below |
+| `driving` | `driver` | who moves the vehicles of the map: `driver`, `server` or `unchecked`, see [Who moves a vehicle](#who-moves-a-vehicle) |
+| `movedby` | `player` | who moves the loose parts of the map: `player`, `server` or `unchecked`, see [Who moves a loose part](#who-moves-a-loose-part) |
+| `rewind` | `0.25` | how many seconds back at most a shot counts where the player saw the target, up to `1`; `0` turns it off, see [Shots](#shots) |
 | `camera` | `5` | how far behind the player the camera begins, `0` for the view from the eyes |
 | `view` | `free` | `first` for a map that players always see from the eyes of their character, see below |
 
@@ -52,7 +59,9 @@ Scripts of the server reach a player through these functions. They give `false` 
 | `player.place3d()` | an object with `x`, `y`, `z` of the feet and `turn` in degrees, `null` when the player is in no 3D map |
 | `player.warp3d(x, y, z, turn)` | puts the player there; without `turn` the camera keeps its direction |
 | `player.push3d(x, y, z)` | adds to the speed in meters a second: `player.push3d(0, 0, 12)` throws the player 3.6 meters high |
+| `player.check3d(checks, speed, upspeed)` | how the server checks where this player goes, for worlds whose client scripts [move the character](map-client-character.md#the-own-character-and-the-camera): `false` for not at all, or the most meters a second over the ground and upward; without values as usual. GameServer 1.0.173 or newer |
 | `player.walk3d(speed, jump, fallspeed)` | how this player walks; `player.walk3d(0, 0)` holds the player, `player.walk3d()` is as the map says again |
+| `player.body3d(name, value)` | changes a value of the player's character for this player alone, see [Bodies](#bodies) |
 | `player.camera3d(x, y, z, tox, toy, toz, seconds)` | leads the camera to a place, looking at another one, over some seconds |
 | `player.camera3d(seconds)` | brings the camera back to the player |
 | `player.view3d("first")` | shows the world from the eyes of the character; `player.view3d("free")` from behind it, `player.view3d()` is as the map says again |
@@ -61,6 +70,8 @@ Scripts of the server reach a player through these functions. They give `false` 
 | `player.fly3d(flies)` | `true` lets this player fly, `false` ends it; it works in every map, also without `fly=yes` |
 | `player.flies3d()` | whether the player flies now |
 | `player.fell3d()` | how many meters deep the player fell before the last landing |
+| `player.shoot3d(x, y, z, tox, toy, toz, radius, group)` | what a shot of this player meets first, a part or another player, see [Shots](#shots) |
+| `player.delay3d` | how many seconds a message needs to this player's client and back, as the server measured it; `0` while it is not known. Read only |
 
 Who crouches fits under things that are too low to stand, and stays down until there is room. Crouching needs GameServer 1.0.167 and client 7.043 or newer.
 
@@ -251,7 +262,55 @@ end
 - The front of a vehicle is its +Y side. It stands on four springs at its corners, 0.4 meters above the ground, so it needs no wheels to drive.
 - Wheels, a roof or a trailer are parts of their own with a mass, held by [joints](map-land-and-physics.md#joints). Wheels only for looks are held with `weld`; keep their lowest point above the ground.
 - Without a driver a vehicle brakes. In deep water it floats or sinks by its mass, and does not drive.
-- The server moves vehicles, so all players see the same, and the driver feels the way to the server and back.
+
+### Who moves a vehicle
+
+From client 7.045 and the GameServer that belongs to it.
+
+The `settings` line of a map says it for all vehicles with `driving=`, and a part for itself with `driving=` or, from a script at any time, with `part.driving`:
+
+| Value | What it does |
+| --- | --- |
+| `driver` | the vehicle moves on the driver's own client at once. The server checks its speed and that it does not go through walls, takes it along in its own physics and shows it to everybody else. This is how it is without a value |
+| `server` | the server moves it, and the driver feels the way to the server and back |
+| `unchecked` | as `driver`, but the server takes every place the client says, for worlds with physics of their own. A changed client can then put the vehicle anywhere |
+
+```
+settings title="Race" driving=driver
+box kart at=0,8,1 size=1.6,3,0.5 mass=600 drive=18
+box tank at=9,8,1 size=3,5,1 mass=9000 drive=8 driving=server
+```
+
+- Scripts and events stay on the server in all three: `onCollide3d`, `onStand3d`, `steerx`, `speedx`, `push3d` and `warp3d` work the same, and vehicles push crates and hit each other.
+- A script that changes the speed or the place of a driven vehicle now and then, as a boost or a ramp does, reaches the driver at once. While a script does that more than about once a second, the server moves the vehicle, until three seconds after the last time.
+- A vehicle that a script moves by itself, with `move3d`, or with `speedx` in a timer from `steerx` and `steery`, is always moved by the server. To let the driver's client move it, give it `drive` and `drivepower` and leave the driving to them.
+- The server also moves a vehicle that a joint holds to something without a mass, and the vehicles of players with a client older than 7.045.
+- A client script can make vehicles for its own player alone, without the server: see [Vehicles of the client](map-clientside.md#vehicles-of-the-client).
+
+### Who moves a loose part
+
+From client 7.045 and the GameServer that belongs to it.
+
+A part with a `mass` that falls, rolls or is pushed, such as a crate, a ball or a barrel, is moved by the client of the player who pushed it last or let it go with `detach3d`. That player sees it move at once. The `settings` line of a map says it for all of them with `movedby=`, and a part for itself with `movedby=` or, from a script at any time, with `part.movedby`:
+
+| Value | What it does |
+| --- | --- |
+| `player` | the part moves on the client of the player at once. The server checks its speed and that it does not go through walls, takes it along in its own physics and shows it to everybody else. This is how it is without a value |
+| `server` | the server moves it, and players feel the way to the server and back |
+| `unchecked` | as `player`, but the server takes every place the client says. A changed client can then put the part anywhere |
+
+```
+settings title="Yard" movedby=player
+ball ball at=0,6,1 size=1 mass=2
+box safe at=4,6,1 size=1,1,1.4 mass=300 movedby=server
+```
+
+- **One player has a part.** Who has it keeps it while touching it and half a second longer. Another player who pushes it gets it after that; until then the server refuses, and the part goes on where the first player has it.
+- The server moves it again when it lies still for half a second, when the player is more than 40 meters away, sits down, leaves the map or sends nothing for a second. A client moves at most 8 parts.
+- `part.mover` is the player who has it. `part.give3d(player)` gives it to a player, also from another one, for a ball that is passed; `part.take3d()` lets the server have it.
+- Scripts and events stay on the server: `onCollide3d`, `onPlayerTouchs3d`, `speedx`, `push3d` and `move3d` work the same. While a script changes a part more than about once a second, the server moves it.
+- The server always moves a part that a joint holds, ragdolls, vehicles without a driver, and what players with an older client push.
+- The client can lie about where a part is, within the limits. A goal, a price or damage is for the server to decide, and a part that decides one is safer with `movedby=server`.
 
 ## Building inside the game
 
@@ -294,3 +353,54 @@ end
 
 - The server checks every change: the part has to be in the group and at most 60 meters away, and no side can be longer than 200 meters.
 - Nothing is saved by itself. [`save3d`](map-parts.md#save3dgroup) gives the text of a group.
+
+## Bodies
+
+From client 7.045 and the GameServer that belongs to it.
+
+Any model can be the character of a player: a car, a dragon, a spider, a ball. What its body is like stands on its [`character` line](../formats/a3d-maps.md#bodies), and `player.character3d` gives it to a player like any other. The server uses the size of that body for what the player runs into, stands on and pushes, for parts that notice players, and for `aim3d`.
+
+`player.body3d(name, value)` changes one value of the character for this player alone; everybody sees it, also who comes later. The names are those of the `character` line but `file`: the size and the eyes, `speed`, `jumpheight`, `flies`, `weight`, the names of animations and bones, `height` and the rest. `player.body3d(name)` gives the value that counts now, `player.body3d(name, "")` brings back that of the map, and another `player.character3d` ends all changes.
+
+```gs2
+function onPlayerTouchs3d() {
+  player.character3d = "slime";
+  player.body3d("height", 3);
+  player.body3d("speed", 9);
+}
+```
+
+- The result is `false` for a name that is none, for a value with `;`, `=` or a quotation mark in it, and when all changes together are longer than 1000 characters. Asking for a name that is none gives `null`.
+- `player.walk3d(speed, jump, fallspeed)` counts more than the character.
+- Feet that step, wheels, rolling and leaning follow from the way the player makes. Nothing of it is sent; every client works it out for the players it shows.
+- `player.swing3d` needs an arm bone, and `player.animate3d` plays any animation of the model.
+
+## Shots
+
+From client 7.045 and the GameServer that belongs to it.
+
+What a player sees is a little old: the messages of the server take time, and other players and parts are drawn on their way between two known places. When the player clicks, the target is somewhere else on the server. So the server keeps where all players and moving parts were during the last second, and tests a shot against the map as that player saw it.
+
+| Function | Where it counts |
+| --- | --- |
+| `player.aim3d(reach)` | always where the player saw the target |
+| `ray3d`, `sweepball3d`, `sweepbox3d` | in `onPlayerClicks3d`, `onClick3d` and `onPrompt3d`, where the player of the event saw the target; everywhere else as the map is now |
+| `player.shoot3d(x, y, z, tox, toy, toz, radius, group)` | always where this player saw the target, for weapons of your own that shoot from a timer or a `triggerserver` |
+
+`player.shoot3d` gives the first thing on the way, or `null`: an object with `part` or `player`, and with the values of [`sweepball3d`](map-parts.md#sweepball3dx-y-z-tox-toy-toz-radius-group). Without a `radius` it is a thin line. With a `group` it goes through the parts and players [that group goes through](map-land-and-physics.md#groups-that-go-through-each-other). A way is at most 200 meters long.
+
+```gs2
+function onPlayerClicks3d() {
+  temp.aim = player.aim3d(1);
+  if (temp.aim == null) return;
+  temp.hit = player.shoot3d(temp.aim.fromx, temp.aim.fromy, temp.aim.fromz,
+    temp.aim.fromx + (temp.aim.x - temp.aim.fromx) * 80, temp.aim.fromy + (temp.aim.y - temp.aim.fromy) * 80, temp.aim.fromz + (temp.aim.z - temp.aim.fromz) * 80, 0.1);
+  if (temp.hit != null && temp.hit.player != null) temp.hit.player.push3d(0, 0, 8);
+}
+```
+
+- The server measures the delay itself and takes nothing the client says about it. It goes back at most 0.25 seconds; `rewind=0.4` in the `settings` of the map allows more, up to 1, and `rewind=0` lets every hit count where the target is now.
+- With a long way back a player can be hit just after going behind a wall. A smaller `rewind` makes that rarer, but then players far away have to aim ahead.
+- A player who was put somewhere, as by `warp3d`, is never hit at the old place. What stands still and what the player's own client moves count where they are.
+- `hits3d` only tells which groups stop each other, so it has no time. A click names the part itself, and the server checks that the place clicked is near the player.
+- A thing that flies for a while, such as a thrown ball, is tested piece by piece with `sweepball3d` in a timer, as the map is then; use `player.shoot3d` for its first piece.

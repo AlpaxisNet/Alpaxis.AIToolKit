@@ -213,6 +213,20 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 | `syncdistancex` | `192` | How far, in tiles across, players and world objects are sent to a player. |
 | `syncdistancey` | `192` | How far, in tiles up and down, players and world objects are sent to a player. |
 
+## Answers from an AI service
+
+From the GameServer that belongs to client 7.045. These lines stand in `config/adminconfig.txt`, not in `serveroptions.txt`, since the key is secret and nobody else may choose where it is sent. Scripts cannot open that file. [`askai`](server-globals-data-network.md#askailines) uses them, and a change counts from the next question on.
+
+| Line | Default | What it does |
+|---|---|---|
+| `ai_address` | none | The full web address of the service, such as `https://example.com/v1/chat/completions`. A server the network hosts reaches public addresses only, another one also a model on its own machine. |
+| `ai_model` | none | The name of the model. |
+| `ai_key` | none | The key, sent as `Authorization: Bearer`. Leave it out for a service without one. |
+| `ai_playerhour` | `30` | The most questions of a player within an hour; questions without a player share one count. `0` allows none. |
+| `ai_atonce` | `4` | The most questions under way at once, up to 32. |
+| `ai_timeout` | `30` | The seconds an answer may take, 1 to 120. |
+| `ai_answersize` | `4000` | The most bytes of an answer a script gets, 100 to 65536; a longer one is cut. |
+
 ## Server listing and network
 
 | Option | Default | What it does |

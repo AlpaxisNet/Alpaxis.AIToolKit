@@ -35,6 +35,11 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | What a client script may not do: links, files, web requests | `docs/gs2/reference/client-restrictions.md` |
 | Texts in several languages, `.po` files | `docs/gs2/reference/translations.md` |
 | Lights, shadows on the ground, pixel shaders | `docs/gs2/reference/client-shaders.md` |
+| `.apshader` files (GLSL), from client 7.045 | `docs/gs2/formats/apshader-files.md` |
+| NPCs that patrol, wander, follow, flee or notice players, from client 7.045 | `docs/gs2/reference/npc-behaviour.md` |
+| Cutscenes: camera shots, bars, shaking, from client 7.045 | `docs/gs2/reference/camera-shots.md` |
+| Roads, bridges and walls at a height, from client 7.045 | `docs/gs2/reference/roads-and-walls.md` |
+| Answers of an AI service: `askai` | `docs/gs2/reference/server-globals-data-network.md`, options in `server-options.md` |
 | Particles | `docs/gs2/reference/particle-engine.md` (emitters), `particle-system.md` (`ParticleSystem`) |
 | Gamepads | `docs/gs2/reference/gamepads.md` |
 | `serveroptions.txt`, folder configuration, folder rights | `docs/gs2/reference/server-options.md`, `server-files.md` |
@@ -58,7 +63,7 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: an animation that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
 - `_("text")` translates only on the client. On the server it returns the text, so send the original text and translate it in the client part.
 - Since client 7.038 `openurl` and links in texts ask the player first, and only one question is open at a time: open a link from a click, not from a timer.
-- 3D maps need client 7.043 and a new GameServer; which name needs which version is in `docs/gs2/3d/README.md`. Ask for the version of the server before you use the newest names. In a client script test `gameversion > 7.0425`, not `>= 7.043`.
+- 3D maps need client 7.043 and a new GameServer; which name needs which version is in `docs/gs2/3d/README.md`. Ask for the version of the server before you use the newest names. In a client script test `gameversion > 7.0425`, not `>= 7.043`. For what is marked "client 7.045" test `gameversion > 7.0445`, and give a way without it when players may have an older client.
 - `town.apx` and `town.nw` are two levels, so name a level with its ending. An animation needs none: `walk` is `walk.apa`.
 - The main folder of a server is `levels/`. A path that starts with `world/` finds nothing any more.
 - Values inside a `new Gui...Profile` block must be literals.

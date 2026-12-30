@@ -140,7 +140,7 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | `$pref::video::shadowquality` | integer | Since client 7.039. Shadows of [lights](client-shaders.md#shadows-on-the-ground): `0` none, `100` (the default) in full. Lower values are faster and coarser; below `50` the simpler shadows of `shadow(place, i)` are off too. |
 | `$pref::video::maxlights` | integer | Since client 7.039. The most lights in view that reach the shaders, `4` to `36` (the default). Suns do not count. |
 | `$pref::video::antialias` | integer | Since client 7.043. Edges of 3D pictures: `0` not smoothed, `1` a fast filter over the picture, `2`, `4` (the default) or `8` samples a pixel. Where samples are not possible (browser, phones) the last three do the same as `1`. Shows at once. |
-| `$pref::video::refreshrate` | integer | Since client 7.043. Refresh rate of the monitor in full screen, in hertz; `0` (the default) leaves it to the system. Counts from the next change to full screen on. A rate that is not in `getrefreshrates()` is ignored. |
+| `$pref::video::refreshrate` | integer | Since client 7.043. Refresh rate of the monitor in full screen, in hertz; `0` (the default) leaves it to the system. Counts from the next change to full screen on. A rate that is not in `getrefreshrates()` is ignored. From client 7.045, when the monitor has a rate at smaller sizes only, Windows keeps the chosen size and sends the monitor the smaller signal; Linux and macOS go to the largest size with that rate. |
 | `$pref::video::sunshadows` | integer | Since client 7.043. Shadows of the sun in 3D maps: `0` none, `1` near the camera, `2` (the default) far ones too. |
 | `$pref::video::glow` | boolean | Since client 7.043. Whether bright places of 3D maps glow (default `true`). |
 | `$pref::video::creases` | boolean | Since client 7.043. Whether corners between things in 3D maps are darkened (default `true`); only computers draw it. |
@@ -151,6 +151,8 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | `$pref::video::fullscreenmode` | text | Full-screen size, same form. |
 | `$pref::video::resolution` | integer | Full-screen bit depth. |
 | `$pref::video::useopengl` | boolean | Switches between OpenGL and Direct3D 9; the window is recreated. |
+
+**Drawing on one core.** From client 7.045 the client draws on a second processor core: 2D on Windows, Linux and Android, 3D maps on Windows and Linux; macOS and the browser draw on one. The line `disabledrawingthread=true` in the player's settings file `game_config.txt` lets it draw on the core of the game, as before. It is no script value.
 
 ### Capture
 

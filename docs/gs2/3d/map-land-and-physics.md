@@ -6,6 +6,7 @@ Land that scripts dig and build on, parts that fall and roll, joints between par
 
 - [Blocks and land](#blocks-and-land)
 - [Physics](#physics)
+- [Groups that go through each other](#groups-that-go-through-each-other)
 - [Joints](#joints)
 - [Ragdolls](#ragdolls)
 
@@ -82,9 +83,46 @@ end
 - **`onCollide3d(other, speed)`** runs on a part with a script when it begins to touch another part and one of the two has a mass. `speed` is how fast they met, in meters a second.
 - Only solid parts take part. With `solid = false` a part with a mass stands still.
 - `gravity=` in the `settings` of the map is how fast falling gets faster: 9.81 without it, 1.6 as on the moon, 0 for none.
-- Everything runs on the server, so all players see the same. Clients get new places ten times a second and draw the way between.
+- The server knows where everything is, so all players see the same. What a player pushes or drops moves on their own client at once, see [Who moves a loose part](map-players.md#who-moves-a-loose-part); all others get new places ten times a second and draw the way between.
 - It waits while nobody is in the map. A part that falls below a height of -1000 is deleted. At most 2000 parts with a mass move in a map.
 - Models need a `.glb` file. With a mass the model is as if wrapped tightly in cloth, without its hollows; without one all of its triangles count. A model with `col_` meshes uses only these.
+
+## Groups that go through each other
+
+From client 7.045 and the GameServer that belongs to it.
+
+Every solid part and every player is in a group for collisions: parts in `parts` and players in `players` until something else is said. All groups stop each other, also themselves, except the pairs that a script or the map names.
+
+| Name | What it does |
+| --- | --- |
+| `part.hitgroup` | the group of the part, read and write |
+| `player.hitgroup3d` | the group of the player, read and write, until the player leaves the map; an empty text is `players` again |
+| `hits3d(one, other, false)` | lets two groups go through each other, for everybody; `true` lets them stop each other again. It gives `false` for a name that is none, or beyond 256 pairs |
+| `hits3d(one, other)` | whether they stop each other |
+
+```gs2
+function onCreated() {
+  hits3d("red", "reddoor", false);
+  find3d("gate").hitgroup = "reddoor";
+}
+function onPlayerEnters() {
+  if (player.clientr.team == "red") player.hitgroup3d = "red";
+}
+```
+
+In the map file it is a line for each pair, and a word on the parts:
+
+```
+nohit red reddoor
+box gate at=0,8,1.5 size=3,0.3,3 hitgroup=reddoor
+```
+
+- A name has up to 32 letters, digits, `_`, `.` and `-`, in any case. It has nothing to do with `group`, by which scripts find parts.
+- A rule counts at once for parts with a mass, for players and for vehicles, which are in the group of their part. What lies on something it goes through now falls. Players never stop each other.
+- `player.shoot3d` with a group goes through the parts and players that the group goes through.
+- `ray3d`, `ground3d`, `aim3d`, clicks and the ways of `walk3d` and `path3d` do not look at groups.
+- The land of `blocks` is always in `parts`.
+- A player walks on their own computer, so a door for one team keeps out honest players; what is behind it is still for the server to check.
 
 ## Joints
 
@@ -137,5 +175,5 @@ function knockOut(player) {
 ```
 
 - The figure of a player goes away when the player stands up or leaves the map. Figures of `ragdoll3d(x, y, z)` stay until a script deletes them.
-- The figure looks like the character of the player, with its size. The model needs bones with the usual names for hips or chest, and for upper arms and upper legs (`upperarm_l`, `LeftUpLeg`, `thigh.R` and the like); elbows, knees and head bend when they have bones too. Without them the figure is made of simple shapes.
+- The figure looks like the character of the player, with its size. The model needs bones with the usual names for hips or chest, and for upper arms and upper legs (`upperarm_l`, `LeftUpLeg`, `thigh.R` and the like); elbows, knees and head bend when they have bones too. Without them the figure is made of simple shapes. A character with a [body of its own](map-players.md#bodies) falls over in one piece then, with its `weight`; the list has one part.
 - The parts are normal ones: scripts can push and join them. Their colors are only seen on a figure of simple shapes. Setting `visible` of the chest to `false` hides the whole figure.

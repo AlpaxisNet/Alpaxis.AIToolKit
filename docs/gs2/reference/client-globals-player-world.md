@@ -69,6 +69,8 @@ These functions use the **current player** unless the entry says "main player". 
 | --- | --- |
 | `setfocus(x, y)` | Points the camera of the main player at the **world** tile position (x, y). The player's own position is then rewritten to recompute dependent values. Both arguments are required. |
 | `resetfocus()` | The camera follows the player again (same as `setfocus(-1001, -1001)`). |
+| `playcamerashots(shots)`, `skipcamerashot()`, `holdcamerashots(on)`, `stopcamerashots()`, `getcamerashot()` | From client 7.045. A list of shots that the camera goes through, with easing, zoom and events: [Camera shots](camera-shots.md). |
+| `setcamerabars(height, seconds)`, `shakecamera(power, seconds)` | From client 7.045. Black bars at the top and bottom, and a shaking view: [Camera shots](camera-shots.md). |
 | `focusx`, `focusy` (read only) | Camera centre in world tiles. If no script set the camera (value below `-1000`), it is the player's position plus its level's place in the world. |
 | `isfocused` (read only) | `true` when a script set the camera's x position. |
 | `seteffect(r, g, b, a)` | Sets the four numbers of the colour layer drawn over the screen (stored as single precision). All four `0` turns it off. No range check is made; use 0..1. |

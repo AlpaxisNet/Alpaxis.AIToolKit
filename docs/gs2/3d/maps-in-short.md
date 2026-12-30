@@ -57,6 +57,8 @@ area market at=0,10,0 size=10,10,4
 | `near3d(x, y, z, radius)` | list of parts, the nearest first |
 | `ray3d(x, y, z, tox, toy, toz)` | the first solid part on the line, as an object with `part x y z normalx normaly normalz distance`, or `null` |
 | `path3d(x, y, z, tox, toy, toz, swims)` | the way on foot or swimming between two places as a list of corners with `x y z`, or `null` |
+| `sweepball3d(x, y, z, tox, toy, toz, radius, group)`, `sweepbox3d(x, y, z, tox, toy, toz, sizex, sizey, sizez, turnz, group)` | the first solid part a ball or box meets on its way (at most 200 m), as an object with `part x y z hitx hity hitz normalx normaly normalz distance` (`x y z` is its middle), or `null`; what it is in from the beginning counts with distance 0; `group` is left out or a hit group |
+| `hits3d(one, other, hits)` | whether two hit groups stop each other; with `false` they go through each other, with `true` not any more |
 | `ground3d(x, y)` | the height of the highest solid part there, or `null`; with a third number the highest one below it |
 | `getblock3d(land, x, y, z)`, `setblock3d(land, x, y, z, kind)` | reads or puts a block of the `blocks` line with that name; `""` is air |
 | `fillblocks3d(land, x, y, z, tox, toy, toz, kind)` | fills between two corners |
@@ -65,13 +67,14 @@ area market at=0,10,0 size=10,10,4
 | `saveblocks3d(land)`, `loadblocks3d(land, text)` | the changes as text, and back |
 | `noise3d(x, y, z, seed)` | smooth noise from 0 to 1, always the same for the same numbers |
 | `adddecal3d(picture, x, y, z, size, normalx, normaly, normalz)` | puts a `.png` on the surfaces there (bullet hole, poster); the normal is that of `ray3d`, none is the ground; returns a part |
+| `newmesh3d()`, `addmesh3d(mesh, x, y, z)` | a mesh that scripts build and change, and a part that shows it (GameServer 1.0.173 and client 7.045 or newer): `mesh.box3d`, `ball3d`, `cylinder3d`, `extrude3d(outline, path)`, `tube3d(path, radius)`, `revolve3d(profile)`, `grid3d(heights, columns, cell, bottom)`, `cut3d(other, x, y, z)`, `pieces3d(count)`, `push3d`, `setpoints3d(array, first)`, `settriangles3d(array, first)`; for holes in walls, digging, ropes; all in [Meshes made by scripts](map-meshes.md) |
 | `burst3d(kind, x, y, z, size, color)` | particles that fly off once; kinds: `fire smoke sparks magic bubbles leaves snow rain` |
 | `shake3d(x, y, z, power, seconds, radius)` | shakes the cameras near a place; `power` 1 is a heavy explosion |
 | `playsound3d(file, x, y, z, radius, volume)` | a `.wav` file once for everybody in the map; radius 30 meters and volume 1 when left out |
 | `save3d(group)` | the parts of a group as text, all parts without one; no classes and scripts |
 | `load3d(text, x, y, z)` | adds the parts of such a text, moved that far, and gives their list; `null` for a damaged text |
 | `shader3d(shader, name, value)` | changes a value of a [shader](../formats/a3d-maps.md#shaders) of the map: `shader3d("glasswall", "power", 0.2)` |
-| `look3d(name, value)` | changes light or sky for all: `sunangle sunturn suncolor sunpower ambient fog fogstart fogend skycolor horizon clouds rain snow wind windturn lightning saturation contrast brightness tint fov sky glow creases cutaway cutawayedge cutawaycolor`; without a value it gives the present one |
+| `look3d(name, value)` | changes light or sky for all: `sunangle sunturn suncolor sunpower ambient fog fogstart fogend skycolor horizon clouds rain snow wind windturn lightning saturation contrast brightness tint fov sky glow creases reflections cutaway cutawayedge cutawaycolor`; without a value it gives the present one |
 | `timeofday3d(hour)` | light of an hour from 0 to 24, night included |
 | `part.push3d(x, y, z)` | adds to the speed of a part with a mass, meters a second |
 | `part.move3d(x, y, z, seconds, ease)` | moves to that place; `ease` is `in`, `out`, `smooth`, `bounce` or `spring`, without it the speed stays the same (GameServer 1.0.166 and client 7.043 or newer); `turn3d` and `lookat3d` take it too |
@@ -82,6 +85,7 @@ area market at=0,10,0 size=10,10,4
 | `part.resize3d(size)` or `(x, y, z)` | new size |
 | `part.attach3d(holder, x, y, z, turnx, turny, turnz, bone)` | hangs the part on a player or another part; place and turn are seen from the holder; `bone`: `right_hand` (when left out), `left_hand`, `head`, `chest`; not solid and does not fall meanwhile; `false` when not possible. When the player leaves, added parts are deleted and parts of the map file go back to their place |
 | `part.detach3d()` | leaves it where it is, `solid` and `mass` count again |
+| `part.give3d(player)`, `part.take3d()` | lets the client of a player move a loose part, `false` when it cannot; lets the server move it again, for three seconds also when players push it |
 | `part.destroy()` | deletes the part |
 | `player.enable3d("name.a3d")` | sends a player into the map, `false` when that is not possible |
 | `player.sit3d(part, x, y, z)` | puts the player on a part, `x y z` seen from its middle; the first one on a part with `drive` drives it; `Space` stands up and runs `onStand3d` on the part |
@@ -99,6 +103,8 @@ area market at=0,10,0 size=10,10,4
 | `player.walk3d(speed, jump, fallspeed)` | how the player walks (`6, 1.4, 20`); `(0, 0)` holds the player, no arguments is normal again |
 | `player.camera3d(x, y, z, tox, toy, toz, seconds)` | leads the camera there, looking at the second place; `player.camera3d(seconds)` brings it back |
 | `player.aim3d(reach)` | what the player looks at or clicked: an object with `x y z distance fromx fromy fromz` and `part` or `player`, neither when nothing is within reach (100) |
+| `player.shoot3d(x, y, z, tox, toy, toz, radius, group)` | the first part or other player a shot of the player meets, where the player saw them: an object as of `sweepball3d` with `part` or `player`, or `null`; for own weapons. `aim3d` always counts like that, `ray3d` and the sweeps in `onPlayerClicks3d`, `onClick3d` and `onPrompt3d`; `settings rewind=0.25` is the limit in seconds, `0` turns it off |
+| `player.delay3d` | read only; seconds to the client and back, measured by the server |
 | `player.character3d` | read and write; the name of a `character` of the map, everybody sees it; an unknown name changes nothing |
 | `part.animate3d(name)` | plays an animation of the GLB model once, then goes on with `part.animation`; `false` when the model has none of that name; `onAnimationEnds3d(name)` runs on the part at the end, such as for the moment an attack hits |
 | `player.animate3d(name, loops)` | plays any animation of the character's model until the player moves; `loops` false is once |
@@ -113,6 +119,7 @@ area market at=0,10,0 size=10,10,4
 | `x y z`, `turnx turny turnz`, `sizex sizey sizez` | numbers, read and write |
 | `color` | `"#RRGGBB"` or `"#RRGGBBAA"`, read and write |
 | `visible`, `solid`, `animation` | read and write |
+| `hitgroup` | read and write; the group for collisions (`parts`); `player.hitgroup3d` is that of a player (`players`); `hits3d("red", "reddoor", false)` or the map line `nohit red reddoor` lets two groups go through each other |
 | `holds` | read and write; `true`: `animation` plays once and stays at its end (a lid: `animation="" holds=yes`, then `part.animation = "open"`, later `"close"`) |
 | `light`, `lightpower` | read and write; how many meters far the part shines in its color, and how bright (`1`) |
 | `lightcone`, `lightshadows` | read and write; the cone in degrees in which the part shines, down with a turn of 0 (`0` all around), and whether what is in it throws shadows |
@@ -123,6 +130,9 @@ area market at=0,10,0 size=10,10,4
 | `label`, `labelcolor` | read and write; a text above the part, such as a name, a price or a health bar |
 | `sound`, `soundradius`, `soundvolume` | read and write; a `.wav` file it plays over and over, how many meters far (`20`) and how loud (`0` to `1`) |
 | `drive`, `drivepower` | read and write; a part with a mass and `drive` above 0 is a vehicle, `drive` is its top speed in meters a second; its front is +Y |
+| `driving` | read and write; who moves the vehicle while it is driven: `driver` (the driver's client at once, checked by the server; how it is without a value), `server`, or `unchecked`; for all vehicles of a map `settings driving=...` |
+| `movedby` | read and write; who moves a part with a mass that nobody drives: `player` (the client of the player who pushed or dropped it last, checked by the server; how it is without a value), `server`, or `unchecked`; for a whole map `settings movedby=...`. Use `server` for a part that decides about money, goals or damage |
+| `mover` | read only; the player whose client moves the loose part now, or `null` |
 | `steerx`, `steery` | read only; what the driver does, `-1` to `1`: to the right and ahead; `0` without a driver (GameServer 1.0.160 or newer) |
 | `mass` | read and write, kilograms; above 0 the part falls, rolls and collides, 0 stands still; `mass=5` in the map file |
 | `speedx speedy speedz` | read and write, meters a second, only with a mass |
@@ -166,11 +176,21 @@ After `//#CLIENTSIDE` in a weapon or NPC, for what only this player sees; never 
 - `mouse3d()` gives what the mouse points at (`part`, `x`, `y`, `z`, `distance`) or `null`, parts with `solid=no` included (`ray3d` meets only solid ones); `look3d(name, value)` changes light and sky for this player only.
 - `find3d`, `near3d`, `ray3d`, `add3d`, `addbox3d` and the other shapes, `adddecal3d`, `burst3d`, `shake3d`, `playsound3d` as above. `lookmouse3d()` gives the mouse back to the first person view after a window. Added parts exist for this player alone.
 - `place3d()`: the own character, an object with `x y z turn`, or `null`.
+- `body3d()` and `camera3d()` control the own character and its camera (speed, up direction, size, contacts, pressed keys; place, turn, tilt, roll, fov, shoulder, target), with the events `onMove3d(seconds)` and `onCamera3d(seconds)` in every picture: see [the own character and the camera](map-client-character.md#body3d). Fast movement of client scripts needs `player.check3d(true, speed, upspeed)` on the server.
+- Parts for chosen players (server): `part.hide3d(players)`, `part.show3d(players)`, `part.shown3d(player)`, `hidegroup3d(group, players)`, `showgroup3d(group, players)`; `players` is a player, an account or an array, left out for everybody. Clients of the others never get the part. `shown=no` in the map file hides it at first.
+- `sweepball3d`, `sweepbox3d` and `hits3d` work in client scripts too; there `hits3d(one, other, false)`, `part.hitgroup` and `body3d().hitgroup` change things for this player only.
+- Shared values: `body3d().share3d(name, value)` (number, text, small array; the newest counts, latecomers get it), `body3d().signal3d(name, value)` (once, in order, to players within 60 m), `shared3d(name)` and `sharednames3d()` of `body3d()` or another player, events `onShared3d(p, key, value)`, `onSignal3d(p, key, value)`, `onShareLimit3d(key, reason)`. On the server `player.fromclient3d(name)`, `onPlayerShares3d(key, value)`, `onPlayerSignals3d(key, value)` (not `name`: that reads the object's own name), `sharing3d(allowed, names)`: set by the client, never trust them for money, damage or rights.
+- `players3d()`, `findplayer3d(account)`: the characters of the other players, with `account nick chat x y z turn speedx speedy speedz lookx looky lookz pose seat character height exists`, `visible` (can be written), `bone3d("head")` (an object with `x y z turnx turny turnz`) and the functions for layers below; own parts hang on them with `part.attach3d(p, x, y, z, 0, 0, 0, "head")`. Events `onPlayerComes3d(player)` and `onPlayerGoes3d(player)`.
 - `toscreen3d(x, y, z)`: where a place of the map is in the view, an object with `x y` in pixels and `distance`, or `null` behind the camera; for health bars, markers and arrows (client 7.043 or newer).
-- Parts have `move3d`, `turn3d`, `lookat3d` and `clone3d` (both client 7.043 or newer), `animate3d`, `resize3d`, `attach3d` (own parts, on a part or on `player`), `destroy` (own parts) and the properties above without `mass`, `drive`, `speedx` and `group`; `islocal` is `true` for own parts.
+- `sit3d(part, x, y, z)`, `stand3d()`, `seat3d()`: seats on own parts; an own part with `drive` (and `drivepower`, `mass`) is a vehicle for this player alone, for single-player maps (client 7.045 or newer).
+- `newmesh3d()` and `addmesh3d(mesh, x, y, z)` as above, for this player alone; `part.mesh` of the server can only be read (client 7.045 or newer).
+- Parts have `move3d`, `turn3d`, `lookat3d` and `clone3d` (both client 7.043 or newer), `resize3d`, `animate3d`, `attach3d` (own parts, on a part or on `player`), `destroy` (own parts) and the properties above without `driving`, `speedx` and `group`; `mass`, `drive` and `drivepower` can be written for own parts; `islocal` is `true` for own parts, `movedhere` while this client moves a part of the server.
+- GLB parts play several animations at once: `part.playlayer3d(layer, animation, bones, weight, fadein, fadeout, speed, end)` with `bones` such as `upperbody` or `left_arm,right_arm` and `end` `loop`, `once` or `hold`; `changelayer3d(layer, weight, seconds, speed)`, `stoplayer3d(layer, seconds)`. `part.reach3d(limb, x, y, z, seconds, weight)` bends `left_hand`, `right_hand`, `left_foot` or `right_foot` to a place, `part.gaze3d(x, y, z, seconds, weight, turn, tilt)` turns the head there; `stopreach3d(limb, seconds)` and `stopgaze3d(seconds)` end it. `animationspeed` and `animationblend` belong to `animation`.
+- `showgui3d(part, control, side, width, height)` shows a control (with buttons, lists, text fields, or a `GuiHtmlCtrl`) on a side of a part, where it can be clicked and typed in; sides `front back left right top bottom slope`; returns a screen with `glow` (0 lit by the map, 1 shines), `opacity`, `background`, `ontop`, `reach`, `rate`, `soundradius` (20) and `soundvolume` (1) of its videos and web pages, `visible`, `active`, `destroy()`. At most 32. A `<video>` or `<iframe>` (YouTube too) of a `GuiHtmlCtrl` plays on it with sound by distance; pause it with `embedcommand(id, "pause")`.
+- `addcamera3d(x, y, z, turn, tilt, fov)` returns a camera: `show3d(part, side)` shows it on a part, a `GuiCamera3DCtrl` with `camera = thecamera` on the window. Properties `x y z turn tilt fov part view width height rate far fog players particles flipped active`, functions `leaveout3d(part, true)`, `destroy()`. `addmirror3d(part, side)` and `addportal3d(part, exit, side, exitside)` return cameras too. At most 8; each costs a drawing of the map, so keep `far` and `rate` low.
 - Event `onClick3d(part, x, y, z)` in the client script: the player clicked a part.
 
-Everything else of this page does not exist there. More: [3d-clientside.md](map-clientside.md).
+Everything else of this page does not exist there. More: [client scripts](map-clientside.md), [the own character, other players and shared values](map-client-character.md), [screens and cameras](map-client-screens.md).
 
 ## Usual mistakes
 1. **The script is not in the map.** A database NPC has to call `this.warpto("name.a3d", 0, 0)` in `onCreated` and use parts from `onTimeout` or `onPlayerEnters` on. Otherwise `find3d` gives `null`.

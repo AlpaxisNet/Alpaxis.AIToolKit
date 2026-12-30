@@ -115,7 +115,7 @@ To turn a view with the mouse, or to hide the pointer, see [mouse capture](mouse
 | `safeleft`, `safetop`, `saferight`, `safebottom` (variables) | Since client 7.035. Pixels at each edge that a notch or a system bar covers, in the pixels of `screenwidth`; 0 on computers and in the browser. `GameControl.onResize` is raised when they change, also at the same size. |
 | `isfullscreenmode()` | Is the window full screen. |
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
-| `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor at the size of `$pref::video::fullscreenmode`, lowest first; empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
+| `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor, lowest first (before client 7.045 only those at the size of `$pref::video::fullscreenmode`); empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
 | `supportsopenglshader()` | Can OpenGL shaders be used. `1` on the web and Android too since client 7.029 (before that `0`, although shaders ran). |

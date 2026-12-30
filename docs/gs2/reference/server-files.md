@@ -30,7 +30,7 @@ What is where in the folder of a server, which files players can download, and w
 | `config/rules.txt` | The [word filter](#word-filter) |
 | `config/servermessage.html`, `rcmessage.txt`, `rchelp.txt` | The message at login, the message in the RC, the text of `/help` |
 | `config/ipbans.txt`, `pcbans.txt`, `bantypes.txt` | Bans |
-| `config/adminconfig.txt` | Password for the list server and other secrets. **Never share it** |
+| `config/adminconfig.txt` | Password for the list server, the `ai_` lines for [`askai`](server-options.md#answers-from-an-ai-service) and other secrets. **Never share it.** From the GameServer that belongs to client 7.045 scripts cannot open it |
 
 ## Folder configuration
 

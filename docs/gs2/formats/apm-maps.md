@@ -60,6 +60,7 @@ A map may hold `.apx` and `.nw` levels side by side, so a world can be moved ove
 | `generated <name>` | Stands for the names of all levels, [below](#generated-names) | both |
 | `defaults` | [Settings](#settings-of-a-map) for the levels that have none of their own | both |
 | `zone <name>` | `from`, `to` and settings: a [zone](#zones) | both, the client from what the server tells it |
+| `road <name>:`, `wall <name>:` | [Roads and walls](apx-levels.md#roads-and-walls) over the whole map, with positions in tiles from the corner of the map | both, the client from what the server tells it |
 | `mark <name>` | `level`, `x`, `y` and `icon`: a [mark](#marks-on-the-map-screen) on the map screen | both, the client from what the server tells it |
 | `image <file>` | Picture of the map | server |
 | `minimap <file>` | Picture of the small map | both |

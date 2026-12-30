@@ -20,7 +20,7 @@ image valley.png
 like type=1
 outside at=0,2
 type mud like=swamp speed=0.6
-type hedge like=blocking
+type hedge like=blocking shadow=no
 tiles blocking at=32,20 size=32,12
 tiles mud at=16,16 size=4,2
 tiles hedge at=2,26 size=2,2
@@ -60,6 +60,7 @@ Three tiles are blocking, two are chairs, a block of 16 by 8 is water, and all o
 | `outside` | `at`: the tile shown where there is no level | `0,0` |
 | `type <name>` | `like`: the [built-in type](#types-of-tiles) it works as | `walkable` |
 | | `speed`: multiplies the walking speed, 0 to 10; nobody can walk at 0 | `1` |
+| | `shadow`: `no` lets the light of a [`Light`](../reference/client-shaders.md#shadows-on-the-ground) through tiles that block, from client 7.045. A tile throws the shadow of a whole square, which is wrong for a bush or a trunk; its picture with `castshadow = 2` throws one in its own shape | `yes` |
 | | `color`: red, green and blue, 0 to 1, its colour in the level editor | none |
 | `tiles <type> [<tile> ...]` | the tiles of that type, one by one, each as `column,row` or as a number | |
 | | `at` and `size`: a block of tiles of that type | `size=1,1` |

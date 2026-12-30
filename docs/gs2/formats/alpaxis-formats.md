@@ -1,8 +1,8 @@
 # The Alpaxis formats
 
-Alpaxis has six text formats of its own: [`.apx` levels](apx-levels.md), [`.apa` animations](apa-animations.md), [`.apm` maps](apm-maps.md), [`.apt` tilesets](apt-tilesets.md), [`.a3d` 3D maps](a3d-maps.md) and [`.apu` update packages](../reference/update-packages.md). This page has what they share: how a file is written, how the client, the server and scripts find it, and how it stands beside the older `.nw`, `.gani`, `.gmap` and `.gupd`.
+Alpaxis has seven text formats of its own: [`.apx` levels](apx-levels.md), [`.apa` animations](apa-animations.md), [`.apm` maps](apm-maps.md), [`.apt` tilesets](apt-tilesets.md), [`.a3d` 3D maps](a3d-maps.md), [`.apshader` shaders](apshader-files.md) and [`.apu` update packages](../reference/update-packages.md). This page has what they share: how a file is written, how the client, the server and scripts find it, and how it stands beside the older `.nw`, `.gani`, `.gmap` and `.gupd`.
 
-The client reads them from version 7.031 (`.apu` from 7.033, `.a3d` from 7.043), the server from the release that belongs to it. An older client cannot play an `.apa` or read an `.apm` or `.apt`. The [tools of this kit](../../tools/README.md) read and write the older formats only.
+The client reads them from version 7.031 (`.apu` from 7.033, `.a3d` from 7.043, `.apshader` from 7.045), the server from the release that belongs to it. An older client cannot play an `.apa` or read an `.apm` or `.apt`. The [tools of this kit](../../tools/README.md) read and write the older formats only.
 
 - [In short](#in-short)
 - [Rules for all of them](#rules-for-all-of-them)
@@ -19,6 +19,7 @@ The client reads them from version 7.031 (`.apu` from 7.033, `.a3d` from 7.043),
 | Animation | `.apa` | `.gani` | `APXANI 1` | GameServer and client |
 | Map | `.apm` | `.gmap` | `APXMAP 1` | GameServer and client |
 | Tileset | `.apt` | a picture and `addtiledef` | `APXTILES 1` | GameServer and client |
+| Shader | `.apshader` | none | `APXSHADER 1` | client |
 | Update package | `.apu` | `.gupd` (not in client 7.036) | `APXPACKAGE 1` | GameServer and client |
 
 - The files are plain text. A line is one thing: a link, a sign, a sprite, a frame.

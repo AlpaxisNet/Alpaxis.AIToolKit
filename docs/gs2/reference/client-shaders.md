@@ -9,13 +9,17 @@ Shaders let client scripts decide how things are drawn, pixel by pixel. A shader
 ## Contents
 
 - [Example](#example)
-- [Shader object](#shader-object): [new Shader](#new-shadername), [this values](#this-values), [log](#log), [pass](#pass), [order](#order), [image](#image)
-- [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [particle systems](#particle-systems), [scene passes](#scene-passes), [parts of 3D maps](#parts-of-3d-maps)
-- [Writing a shader function](#writing-a-shader-function): [parameters](#parameters), [vectors](#vectors), [what a shader can use](#what-a-shader-can-use), [texel](#texel), [imagetexel](#imagetexel), [world position](#world-position), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [particle values](#particle-values)
+- [Shader object](#shader-object): [new Shader](#new-shadername), [this values](#this-values), [log](#log), [pass](#pass), [order](#order), [image](#image), [blend](#blend)
+- [Where a shader applies](#where-a-shader-applies): [images](#images), [GUI controls](#gui-controls), [tile layers](#tile-layers), [particle systems](#particle-systems), [scene passes](#scene-passes), [on 3D maps](#scene-passes-on-3d-maps), [parts of 3D maps](#parts-of-3d-maps)
+- [Writing a shader function](#writing-a-shader-function): [parameters](#parameters), [vectors](#vectors), [what a shader can use](#what-a-shader-can-use), [functions of the script](#functions-of-the-script), [texel](#texel), [imagetexel](#imagetexel), [world position](#world-position), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [particle values](#particle-values)
+- [Moving the points of a picture](#moving-the-points-of-a-picture)
+- [Pictures a shader draws](#pictures-a-shader-draws)
+- [Shader files](#shader-files): [values](#values-of-a-shader-file), [missing files and mistakes](#when-a-file-is-missing-or-has-a-mistake); the language and the format are in [apshader.md](../formats/apshader-files.md)
 - [Light object](#light-object): [the shape of a light](#the-shape-of-a-light)
 - [Shadows on the ground](#shadows-on-the-ground): [which things throw a shadow](#which-things-throw-a-shadow), [castshadow](#castshadow), [a sun](#a-sun), [things painted in the tiles](#things-painted-in-the-tiles)
 - [Lights and shadows in a shader](#lights-and-shadows-in-a-shader)
 - [Examples](#examples): [lighting with shadows](#lighting-with-shadows), [day and night](#day-and-night), [aurora](#aurora), [rain](#rain), [vignette and grade](#vignette-and-grade), [heat haze](#heat-haze), [grayscale](#grayscale), [hit flash](#hit-flash), [outline](#outline)
+- [Client versions](#client-versions)
 
 ---
 
@@ -44,7 +48,7 @@ function wave(color, uv, screen) {
 
 ### new Shader(name)
 
-Makes a shader from the function `name` of the script that makes it (a function of a joined class works too). One shader can be used by any number of objects. Keep it in a `this.` variable: a shader in a `temp.` variable goes away when the function ends, and so does its pass.
+Makes a shader from the function `name` of the script that makes it (a function of a joined class works too), or, when the name ends with `.apshader`, from a [shader file](#shader-files) of the server. One shader can be used by any number of objects. Keep it in a `this.` variable: a shader in a `temp.` variable goes away when the function ends, and so does its pass.
 
 The function is made ready the first time something draws with the shader. It is never called as a normal function, so it does not need to be public and does not run on the server.
 
@@ -59,9 +63,33 @@ this.lighting.ambient = {0.1, 0.12, 0.26};
 
 Changing a value (`this.lighting.ambient = {1, 1, 1};`) takes effect on the next frame. Up to 16 different `this.` values per function. The function can only read them.
 
+From client 7.045. An array of more than four numbers, or an array of arrays, is a list: a palette, the places of waves, the weights of a blur. The function reads its entries with `[ ]`, also with a number it works out; before the first entry and after the last one it gives that entry. `.size()` is the number of entries.
+
+```gs2
+this.recolor = new Shader("recolor");
+this.recolor.palette = {{0.05, 0.05, 0.2}, {0.2, 0.3, 0.5}, {0.5, 0.7, 0.6}, {0.9, 0.95, 0.7}};
+
+function recolor(color, uv, screen) {
+  temp.c = texel(uv);
+  return {this.palette[int(temp.c.r * 3.99)], temp.c.a};
+}
+```
+
+- An entry is a number or a vector of up to four. A list has up to 64 entries; all lists of a shader together 128, on a part of a 3D map 64.
+- Lists do not count as one of the 16 values. A shader with lists cannot read the [lights](#lights-and-shadows-in-a-shader).
+- The entries can change every frame. Another number of entries makes the shader ready anew, so keep that the same.
+
 ### log
 
-Why the shader cannot be used: the function uses something a shader cannot do, or the graphics card refused it. It is empty when the shader works. Each new message is also written to the F2 window. The function is made ready the first time something draws with it, so read `log` a frame later. On the web and Android the graphics card's messages go to the browser's or the device's log instead; test shaders on the desktop.
+Why the shader cannot be used: the function uses something a shader cannot do, or the graphics card refused it. It is empty when the shader works. Each new message is also written to the F2 window. The function is made ready the first time something draws with it, so read `log` a frame later:
+
+```gs2
+function onTimeout() {
+  if (this.wave.log != "") echo(this.wave.log);
+}
+```
+
+It names the function and what it uses, such as `shader function wave: ...`; for a [shader file](#shader-files) the file and the line, such as `water.apshader: line 9: ...`. While there is a message, things are drawn as without the shader. In the browser the graphics card's messages go to the browser's log instead; test shaders on the desktop.
 
 ### pass
 
@@ -81,6 +109,22 @@ The order among the passes of the same layer, lowest first; 0 by default. Draw t
 
 A picture of the server the function reads with [imagetexel](#imagetexel): a normal map, a mask, a palette. Empty by default.
 
+### blend
+
+From client 7.045.
+
+How the colours the function returns go on what is drawn already:
+
+| Value | Result |
+|---|---|
+| `""` | As the image, control, particle or tile does without the shader (the default) |
+| `"normal"` | Over it, by the alpha |
+| `"add"` | Added to it, times the alpha: light, fire |
+| `"multiply"` | Multiplied with it, as far as the alpha goes: tinted glass, shade. White changes nothing |
+| `"screen"` | Added, but never more than white: haze, soft glow |
+
+It does not apply to parts of 3D maps and [pictures a shader draws](#pictures-a-shader-draws).
+
 ## Where a shader applies
 
 ### Images
@@ -91,6 +135,31 @@ A picture of the server the function reads with [imagetexel](#imagetexel): a nor
 
 `Control.shader = shader;` draws the control and all its children with the shader. A child with a shader of its own uses its own.
 
+### Tile layers
+
+From client 7.045.
+
+`tilelayers[2].shader = shader;` draws a whole [tile layer](tile-layers.md) with the shader: moving water, leaves in the wind, a level in another season. On a map a layer of the map and the same layer of one of its levels (`level.tilelayers`) can both have one; that of the level counts there.
+
+The tiles are drawn in blocks of 4 by 4, so `uv` goes from 0 to 1 over 64 pixels of the level. Use `worldpos(screen)` for a pattern that goes on over the whole layer:
+
+```gs2
+function onPlayerEnters() {
+  if (this.water == null) {
+    this.water = new Shader("water");
+  }
+  tilelayers[1].shader = this.water;
+}
+
+function water(color, uv, screen) {
+  temp.place = worldpos(screen);
+  temp.c = texel(uv) * color;
+  return {temp.c.rgb + noise(temp.place * 2 + timevar2) * 0.15, temp.c.a};
+}
+```
+
+`texel` beyond the edges of a block gives the other side of the same block. Read `scene` for a distortion, which then shows what is under the layer.
+
 ### Particle systems
 
 `system.shader = shader;` draws every particle of a [particle system](particle-system.md) with the shader.
@@ -98,6 +167,58 @@ A picture of the server the function reads with [imagetexel](#imagetexel): a nor
 ### Scene passes
 
 `shader.pass = "world";` fills the whole view with the shader at that depth (see [pass](#pass)). The function decides each pixel. It can return a colour with an alpha to lay over what is there (darkness, fog, rain). Or it can read what is there with [scene](#scene) and return it changed (distortion, grading, blur) with an alpha of 1. In a pass, `color` is white and there is no picture.
+
+### Scene passes on 3D maps
+
+Since client 7.045 a pass also draws over the picture of a 3D map, under images and the GUI. `"world"` and `"overlay"` lie at the same depth there, those of `"world"` first. It knows how far away each pixel is:
+
+| Function | What it gives |
+|---|---|
+| `depth(screen)` | how many meters the camera is from what the pixel shows; the sky is as far as the view reaches |
+| `placeat(screen)` | the place in the map that the pixel shows, `{x, y, z}` in meters |
+| `camerapos()` | the place of the camera |
+
+Fog that lies in the valleys, and a picture that is sharp only where the camera looks at something near:
+
+```gs2
+function valley(color, uv, screen) {
+  temp.at = placeat(screen);
+  temp.thick = (1 - smoothstep(0, this.top, temp.at.z)) * (1 - exp(-depth(screen) * 0.05));
+  return {0.75, 0.8, 0.85, temp.thick * (0.7 + 0.3 * noise(temp.at.xy * 0.2 + timevar2 * 0.1))};
+}
+
+function lens(color, uv, screen) {
+  temp.blur = min(abs(depth(screen) - this.sharp) / this.sharp, 1) * 6;
+  temp.sum = scene(screen).rgb;
+  for (temp.i = 1; temp.i < 12; temp.i++) {
+    temp.a = temp.i * 2.4;
+    temp.sum += scene(screen + {cos(temp.a), sin(temp.a)} * sqrt(temp.i / 12) * temp.blur).rgb;
+  }
+  return {temp.sum / 12, 1};
+}
+```
+
+The light of a lamp in the fog: the function goes from the camera to what the pixel shows in 16 steps, and adds what the lamp at `this.lamp` lights on the way. Things before the lamp cut its light off, so it stands between them as shafts:
+
+```gs2
+function shafts(color, uv, screen) {
+  temp.from = camerapos();
+  temp.way = (placeat(screen) - temp.from) / 16;
+  temp.sum = 0;
+  for (temp.i = 0; temp.i < 16; temp.i++) {
+    temp.at = temp.from + temp.way * (temp.i + random(0, 1));
+    temp.away = distance(temp.at, this.lamp);
+    temp.sum += length(temp.way) * noise(temp.at.xy * 0.8 + timevar2 * 0.2) / (1 + temp.away * temp.away * 4);
+  }
+  return {scene(screen).rgb + {1, 0.8, 0.5} * temp.sum * this.strength, 1};
+}
+```
+
+- `scene`, `bloom`, `previous` and the pictures of the shader work as in other passes. `uv` goes from 0 to 1 over the view, from its top left corner.
+- There are no tiles: the lights and shadows of levels do not reach it, and `worldpos` is not a place of the map. What a pass needs of a lamp, a script hands over as a value.
+- Glass, water and parts with a shader have no depth: there it is that of what is behind them.
+- On Android and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
+- Outside of 3D maps `depth` is 100000, and `placeat` and `camerapos` are `{0, 0, 0}`.
 
 ### Parts of 3D maps
 
@@ -135,10 +256,69 @@ function wobble(place, normal) {
 | `viewdir()` | the direction from the point to the camera, of length 1 |
 | `camerapos()`, `playerpos()` | the place of the camera and of the feet of the own character |
 | `barecolor()` | the color of the material without light, `{red, green, blue, alpha}` |
-| `texel(uv)`, `imagetexel(uv)` | the picture of the material, and the shader's own |
+| `texel(uv)`, `imagetexel(uv)` to `imagetexel4(uv)` | the picture of the material, and the shader's own |
 | `noise(place)`, `fbm(place)` | with two or with three numbers |
 
-In `bend` there is no `barecolor`, `texel`, `imagetexel` or `random`. `scene`, `previous`, `bloom`, `worldpos`, `screenpos`, the light functions and the particle values do not exist on parts. A loop ends after 256 rounds.
+#### What is behind a part
+
+From client 7.045.
+
+| Function | What it gives |
+|---|---|
+| `scene(screen)` | the picture behind the part at a pixel of the window, `{red, green, blue, 1}` |
+| `depth(screen)` | how many meters the camera is from what is there; the sky is as far as the view reaches |
+| `placeat(screen)` | the place in the map of what is there, `{x, y, z}` |
+
+With them a part bends what is seen through it, and knows where it meets other things: `depth(screen) - distance(surfacepos(), camerapos())` is how many meters are behind the point. A pane that bends the view, and water that fades out at its shore:
+
+```gs2
+function pane(color, uv, screen) {
+  temp.bent = {noise(surfacepos().xz * 3), noise(surfacepos().xz * 3 + 50)} - 0.5;
+  return {scene(screen + temp.bent * 20).rgb * {0.8, 0.95, 1}, 1};
+}
+
+function shore(color, uv, screen) {
+  temp.deep = depth(screen) - distance(surfacepos(), camerapos());
+  temp.foam = 1 - smoothstep(0, 0.3, temp.deep);
+  return {mix(color.rgb, {1, 1, 1}, temp.foam), min(temp.deep * 2, 0.8)};
+}
+```
+
+- Everything solid is in them, and what lets light through as far as it is farther away than the first part that reads them. Parts with such shaders do not see each other.
+- A place beside the pixel can show something before the part. Compare `depth` there with the distance of the point when that is seen.
+- On Android and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
+- In the picture of a part that a map with `mirror=` shows `scene` gives the color of the horizon.
+
+In `bend` there is no `barecolor`, `texel`, `imagetexel`, `random` or anything of the last table. `previous`, `bloom`, `worldpos`, `screenpos`, the light functions and the particle values do not exist on parts. A loop ends after 256 rounds.
+
+## Moving the points of a picture
+
+From client 7.045.
+
+`shader.bend` names a second function `(place, uv)` that puts the points of an image, a control or tiles somewhere else: grass that sways, a flag, a page that turns, a hit that shakes. The function of the pixels then runs on the moved picture, which can also go beyond its old edges.
+
+```gs2
+function onCreated() {
+  this.flag = new Shader("cloth");
+  this.flag.bend = "sway";
+  this.flag.power = 6;
+  findimg(200).shader = this.flag;
+}
+
+function cloth(color, uv, screen) {
+  return texel(uv) * color;
+}
+
+function sway(place, uv) {
+  return place + {0, sin(uv.x * 8 - timevar2 * 5) * uv.x * this.power};
+}
+```
+
+- `place` is a point in the window in pixels, from the bottom left corner like `screen`; the function returns where it goes. `uv` is its place in the picture.
+- An image or a filled rectangle is moved as a grid of 16 by 16 pieces, tiles in pieces of 8 pixels. Letters, polygons and particles are moved by their corners.
+- The two functions share the 16 `this.` values, the lists and the pictures. Here `texel`, `scene`, `previous`, `bloom`, `random` and the particle values do not exist; `imagetexel` does.
+- Clicks still count where the control was. In scene passes and [pictures a shader draws](#pictures-a-shader-draws) leave it out.
+- On a part of a 3D map the function gets [other values](#parts-of-3d-maps), so use another shader there.
 
 ## Writing a shader function
 
@@ -192,7 +372,35 @@ A shader function runs on the graphics card, so it can only work with numbers an
 - **Vector functions:** `length`, `distance`, `dot`, `cross`, `normalize`, `mix(a, b, t)`, `clamp(x, low, high)`, `smoothstep(low, high, x)`, `step(edge, x)`.
 - **Shader functions:** [texel](#texel), [imagetexel](#imagetexel), [scene](#scene), [previous](#previous), [bloom](#bloom), [noise and fbm](#noise-and-fbm), [worldpos and screenpos](#world-position), the [light functions](#lights-and-shadows-in-a-shader) with [lit](#lit), and on particles [particleage and particleseed](#particle-values).
 
-Texts, objects (players, NPCs, GUI), calls of other script functions and `with` do not exist in a shader; [log](#log) names what the function used.
+- **Own functions:** the other functions of the same script, see [functions of the script](#functions-of-the-script).
+
+Texts, objects (players, NPCs, GUI) and `with` do not exist in a shader; [log](#log) names what the function used.
+
+### Functions of the script
+
+From client 7.045.
+
+A shader function can call the other functions of its script, and those can call further ones:
+
+```gs2
+function glow(color, uv, screen) {
+  return {tinted(texel(uv).rgb, 0.4), 1};
+}
+
+function tinted(rgb, much) {
+  return mix(rgb, bright(rgb) * this.tint, much);
+}
+
+function bright(rgb) {
+  return dot(rgb, {0.3, 0.59, 0.11});
+}
+```
+
+- They take and return numbers and vectors of any size, and one function can be used with different sizes. `texel`, `scene`, `this.` values and everything else work in them as in the shader function.
+- A function gets as many arguments as it has parameters. Setting a parameter does not change the variable of the caller.
+- A function cannot call itself, not through another one either.
+- A function with the name of a built-in one (such as `noise`) is not used: the shader calls the built-in one.
+- [log](#log) says in which function a mistake is.
 
 ### texel
 
@@ -211,6 +419,29 @@ function dissolve(color, uv, screen) {
 }
 ```
 
+From client 7.045. A shader has up to four pictures: `imagetexel2(place)`, `imagetexel3(place)` and `imagetexel4(place)` read those of `shader.image2`, `shader.image3` and `shader.image4`. How a picture is read is chosen with `shader.imagemode` (`imagemode2`, `imagemode3`, `imagemode4`), one word of each pair, with a comma between them:
+
+| Word | Meaning |
+|---|---|
+| `smooth`, `hard` | Between two pixels their colors are mixed, or each pixel stays a square |
+| `repeat`, `clamp` | Beyond 0 and 1 the picture begins again, or its last row goes on |
+
+Empty, the default, is smooth, and beyond the edges as on the images and parts the shader is used on. Each picture that is read takes the place of one `this.` value.
+
+```gs2
+this.ground = new Shader("blendground");
+this.ground.image = "grass.png";
+this.ground.image2 = "sand.png";
+this.ground.image3 = "mask.png";
+this.ground.imagemode = "hard,repeat";
+this.ground.imagemode2 = "hard,repeat";
+
+function blendground(color, uv, screen) {
+  temp.at = worldpos(screen) / 4;
+  return mix(imagetexel(temp.at), imagetexel2(temp.at), imagetexel3(uv).r) * color;
+}
+```
+
 ### World position
 
 | Function | What it gives |
@@ -222,7 +453,26 @@ With these, a scene pass draws things fixed to the world: light pools around lam
 
 ### scene
 
-`scene(screen)` reads the picture drawn so far at a screen pixel. Only a scene pass can use it. The client copies the window once before each pass that calls `scene`, so the pass sees everything drawn before it, earlier passes included. Return it changed, with an alpha of 1, to replace the picture (distortion, grading, blur, pixelation). Before client 7.029, `scene`, `previous` and `bloom` gave black on the web client and possibly on Android.
+`scene(screen)` reads the picture drawn so far at a screen pixel. Return it changed, with an alpha of 1, to replace the picture (distortion, grading, blur, pixelation). Images, GUI controls, particles and scene passes can use it: glass, heat above a fire, a blur behind a window.
+
+```gs2
+function frosted(color, uv, screen) {
+  temp.sum = {0, 0, 0};
+  for (temp.i = 0; temp.i < 16; temp.i++) {
+    temp.a = temp.i * 2.4;
+    temp.sum += scene(screen + {cos(temp.a), sin(temp.a)} * sqrt(temp.i) * 3).rgb;
+  }
+  return {mix(temp.sum / 16, {0.8, 0.9, 1}, 0.15), color.a};
+}
+```
+
+The client copies the window for it only when something drawn uses it:
+
+- **Scene passes** get a copy of their own, so each sees everything drawn before it, earlier passes included.
+- **Images and particles** share one copy for each part of the frame: the world, the `world` [pass](#pass) layer, the images on layer 4 and up, the `overlay` layer. It shows what was drawn before the first of them, so two pieces of glass on one another do not show each other.
+- **GUI controls** show the controls behind them. The first four in a frame get a copy of their own, the others share the last one.
+
+Before client 7.045 only a scene pass can use `scene` and `bloom`. Before client 7.029, `scene`, `previous` and `bloom` gave black on the web client and possibly on Android.
 
 ### previous
 
@@ -238,7 +488,7 @@ function ghost(color, uv, screen) {
 
 ### bloom
 
-`bloom(screen)` is the glow of the bright parts of the picture around a screen pixel: the colour above 0.6 in every part, spread over the pixels around, `{red, green, blue, 0}`. `bloom(screen, threshold)` sets where the glow starts. It reads the picture like [scene](#scene), so only a scene pass can use it. Add it to the picture:
+`bloom(screen)` is the glow of the bright parts of the picture around a screen pixel: the colour above 0.6 in every part, spread over the pixels around, `{red, green, blue, 0}`. `bloom(screen, threshold)` sets where the glow starts. It reads the picture like [scene](#scene). Add it to the picture:
 
 ```gs2
 function glow(color, uv, screen) {
@@ -261,6 +511,108 @@ function fog(color, uv, screen) {
 ### Particle values
 
 On a [particle system](particle-system.md#particle-values-in-a-shader), `particleage` (0 at birth to 1 at death) and `particleseed` (a random number of the particle's own, 0 to 1) are each particle's own values. Elsewhere they are 0.
+
+## Pictures a shader draws
+
+From client 7.045.
+
+`new ShaderPicture("ripples")` makes a picture that a shader draws and reads again in the next frame: ripples, trails, fog of war, fluid, a blur in several steps. Images, GUI controls and other shaders show it like a picture file, by its name.
+
+| Property | Default | Meaning |
+|---|---|---|
+| `image` | | The name it is shown by, read-only: the one it was made with, in small letters. Choose a name no picture file has |
+| `shader` | none | The [shader](#shader-object) that draws it |
+| `width`, `height` | 256 | Its size in pixels: 16 to 1024, rounded up to a power of two. Another size makes it empty |
+| `steps` | 1 | How often the shader draws it in a frame, 0 to 8. With 0 it stays as it is |
+| `on` | true | Whether it is there. Off, it takes no memory and begins empty again |
+
+`clear()` makes it empty: every pixel `{0, 0, 0, 0}`.
+
+In the shader, `texel(uv)` is what the picture was before the step, and what the function returns is stored as it is, with its alpha. `screen` counts the pixels of the picture from its top left corner, `screenwidth` and `screenheight` are its size, and `drawstep` is the number of the step in this frame, from 0. For places between two pixels, read the picture through the shader's own `image`, with `imagemode = "smooth,clamp"`.
+
+```gs2
+function onCreated() {
+  this.trail = new ShaderPicture("trail");
+  this.trail.shader = new Shader("trail");
+  with (findimg(200)) {
+    image = "trail";
+    x = 20; y = 20;
+  }
+  setTimer(0.05);
+}
+
+function onTimeout() {
+  this.trail.shader.spot = {mousescreenx / screenwidth, mousescreeny / screenheight};
+  setTimer(0.05);
+}
+
+function trail(color, uv, screen) {
+  temp.old = texel(uv) * 0.97;
+  temp.near = 1 - smoothstep(0, 0.05, distance(uv, this.spot));
+  return max(temp.old, {0.4, 0.8, 1, 1} * temp.near);
+}
+```
+
+- A pixel holds four values from 0 to 1 in 256 steps each. Store what can be below 0 as `value * 0.5 + 0.5`, and fade by at least 1/255, or a trail never goes away.
+- Pictures are drawn at the begin of a frame, in the order they were made, at most 16 of them. `scene`, `bloom` and `previous` do not exist in their shaders.
+- On parts of 3D maps they work as `image` of a shader on Windows and Linux, not on Android and in the browser.
+- A picture goes away with its variable, and is empty after the window changed between full screen and window.
+
+## Shader files
+
+Since client 7.045. `new Shader("water.apshader")` makes a shader of a file of the server, which has its functions in GLSL, the language of graphics cards. How to write one is in [Shader files](../formats/apshader-files.md), with [examples](../formats/apshader-files.md#examples) to begin with. It suits a shader that several scripts share, one whose values are set in an editor, and code from elsewhere; for a few lines in one script a function is shorter.
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  this.water = new Shader("water.apshader");
+  this.water.strength = 0.05;
+  findimg(200).shader = this.water;
+}
+```
+
+The file lies where pictures do, and the name has no folder. A server that was set up before shader files existed needs a `file` line for that folder in its folder configuration, such as `file    images/*.apshader`. Everything a shader of a function has works here too: `pass`, `order`, `blend`, `imagemode`, `lit`, `log`. Only `bend` is not set by the script: when the file has such a function, it is used.
+
+| Put on | With |
+|---|---|
+| An image | `findimg(200).shader = this.water;` |
+| A GUI control | `Window.shader = this.water;` |
+| A tile layer | `tilelayers[1].shader = this.water;` |
+| A particle system | `this.fire.shader = this.water;` |
+| The whole view | `this.water.pass = "world";` |
+| A [picture](#pictures-a-shader-draws) | `this.trail.shader = this.water;` |
+| A part of a 3D map | `find3d("pond").shader = this.water;` |
+| Parts, by the map itself | `shader water file=water.apshader strength=0.05`, then `box pond shader=water` |
+
+### Values of a shader file
+
+What the file declares are variables of the shader object. Scripts read and set them at any time, and the next frame shows it:
+
+| In the file | In a script |
+|---|---|
+| `float strength = 0.03` | `this.water.strength = 0.05;` |
+| `vec3 tint = 0.6,0.9,1` | `this.water.tint = {1, 0.5, 0.2};` and `this.water.tint[0]`; a single number counts for all parts |
+| `vec3 palette[4] = 0,0,0;1,0.5,0` | `this.water.palette = {{0, 0, 0}, {1, 0.5, 0}};` and `this.water.palette[1]`, up to the number of entries in the file; those left out are 0 |
+| `picture pattern = noise.png` | `this.water.pattern = "other.png";` |
+
+- What a script sets before the file has arrived stays. Until then, a value the script has not set is empty when it reads it.
+- Each `new Shader` has its own values, also with the same file.
+- `image` to `image4` are the pictures of the file in their order; set them by their names in the file. `imagemode` to `imagemode4` go before the `mode=` of the file.
+- `range=` and `label=` are for editors. A script can set any number.
+- In a map the values stand on the `shader` line, and [`shader3d`](../3d/map-parts.md#shader3dshader-name-value) changes them for everybody.
+
+### When a file is missing or has a mistake
+
+Things are drawn as without the shader, and [log](#log) has the reason:
+
+| What happened | `log` | Then |
+|---|---|---|
+| The file is still on its way | empty | It is used as soon as it is there |
+| The server has none | `the server has no file water.apshader` | When it is uploaded, it is used |
+| A mistake in it | `water.apshader: line 9: ...`, up to five of them | When it is corrected, it is read again and used |
+| The graphics card refuses it | its message, with the line of the file | the same |
+
+A new version of the file on the server reaches the clients by itself; the values scripts have set stay. For a shader of a map the server checks the file as well, and tells the staff who edit scripts the shader, the line and the reason.
 
 ## Light object
 
@@ -416,6 +768,8 @@ A tree that is part of the tiles has no shape the client knows. Put its picture 
 showimg(230, "big_tree.png", 36, 38);
 findimg(230).castshadow = 2;
 ```
+
+The tiles of the trunk block walking, so they would also throw the shadow of whole squares. From client 7.045 a type of the [tileset file](../formats/apt-tilesets.md#elements-of-a-tileset) with `shadow=no` throws none: `type trunk like=blocking shadow=no`. Before that, name the tiles in `ignoreshadowtiles` of each light.
 
 ## Lights and shadows in a shader
 
@@ -615,3 +969,17 @@ function outline(color, uv, screen) {
   return temp.c * color;
 }
 ```
+
+## Client versions
+
+| Client | What came |
+|---|---|
+| 7.030 | [Shadows on the ground](#shadows-on-the-ground) |
+| 7.031 | `shadow` and `lit` give shadows only for lights with `castshadows` |
+| 7.034 | [Lists](#which-things-throw-a-shadow) of what throws a shadow in a light |
+| 7.037 | The lights nearest to the middle of the view count, not those made first |
+| 7.038 | The [shape of a light](#the-shape-of-a-light), `lightimage` |
+| 7.039 | 36 lights in view instead of 24 |
+| 7.045 | [Shader files](#shader-files); [functions of the script](#functions-of-the-script) in a shader; [scene](#scene) and `bloom` for images, controls and particles; `image2` to `image4` and [imagemode](#imagetexel); lists of [values](#this-values); [bend](#moving-the-points-of-a-picture) for images, controls and tiles; [blend](#blend); shaders on [tile layers](#tile-layers); what is [behind a part](#what-is-behind-a-part) and [passes on 3D maps](#scene-passes-on-3d-maps); [reflections](../formats/a3d-maps.md#reflections) of 3D maps without a shader; [ShaderPicture](#pictures-a-shader-draws) |
+
+An older client writes the reason to `log` when a function uses something it does not have, and draws as without the shader.

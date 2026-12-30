@@ -70,6 +70,29 @@ Limits of a **hosted** server (a server the network does not host has none of th
 
 The sockets and request objects have their own members and events. They are described in [server objects](server-objects.md). The names are: `TSocket` (`new TSocket(name)`, `connect`, `bind`, `close`, `send`, `sendudp`, `destroy`, and the events `onConnect`, `onConnectFailed`, `onClose`, `onBind`, `onBindFailed`, `onNewClient(socket)`, `onReceiveData(part)`, `onReceiveDataPackage(package)`, `onReceiveUDPData(data, ip, port)`), `THTTPRequest`, `TCURLRequest`, and `THTTPServer`. The ping event is `onReceivePing`. See [server-globals-events.md](server-globals-events.md#network-events).
 
+### askai(lines)
+
+From the GameServer that belongs to client 7.045. Sends a conversation to the AI service of the [server options](server-options.md#answers-from-an-ai-service) and returns the number of the request at once. The answer comes later in `onAiAnswer(request, answer, problem)` of the same script.
+
+- `lines` is a list of `{role, text}`, the oldest first; the role is `system`, `user` or `assistant`. A line that is a text alone counts as `user`, and so does `askai("text")`.
+- `problem` is empty when there is an answer. Otherwise `answer` is empty and `problem` says why: no service set, a limit reached, no answer in time, or the status the service gave.
+- At most 100 lines with 32768 bytes together. The service remembers nothing, so send the earlier lines again.
+- The question counts for the `player` of the event that asks. `onAiAnswer` has no `player`; keep who asked under the number.
+- A server hosted by the network needs the script feature `http`.
+
+```gs2
+function onPlayerChats() {
+  temp.request = askai({{"system", "You are a smith. Answer in one sentence."}, {"user", player.chat}});
+  this.asked.(@request) = player.account;
+}
+function onAiAnswer(request, answer, problem) {
+  temp.pl = findplayer(this.asked.(@request));
+  this.asked.(@request) = "";
+  if (problem != "") echo("askai: " @ problem);
+  else if (pl != NULL) this.chat = pl.nick @ ": " @ answer;
+}
+```
+
 ## Server statistics (feature `statistics`)
 
 | Signature | Returns | Behaviour |
