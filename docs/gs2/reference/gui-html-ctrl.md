@@ -170,7 +170,7 @@ function Player.onHtmlInput(id, value) {
 
 ### popup(x, y)
 
-Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. A click outside it or Escape closes it. For a menu that may reach past its window, put the control in a [popup window](gui-controls.md#popup-windows).
+Opens the control as a popup at a point of the screen, such as `mousescreenx, mousescreeny`, kept inside its parent and in front of everything, with the keyboard. From client 7.045 a control that has no parent yet goes into the view of the game that is shown, 2D or 3D; before, it stayed invisible on a 3D map. A click outside it or Escape closes it. For a menu that may reach past its window, put the control in a [popup window](gui-controls.md#popup-windows).
 
 An element of a popup with `data-submenu="Name"` opens the GuiHtmlCtrl called `Name` as a submenu beside it when the mouse or the arrow keys reach it (on the left when there is no room on the right), and closes it when they move to another element. A click outside every menu closes them all; a click on the menu that opened a submenu closes only the submenu. `closepopup()` on a menu also closes its submenus. Any control's `onRightMouseDown` can open one, which makes HTML context menus:
 

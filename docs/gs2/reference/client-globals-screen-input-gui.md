@@ -155,7 +155,7 @@ A text may start with `font@style@` fields: `"Arial@b@Hello"`. The font is the f
 
 | Function | Behaviour |
 | --- | --- |
-| `addcontrol(ctrl)` | Adds a control that has **no parent yet** to the game view (or, for an external window, to the main canvas). A control with a modal profile takes the keyboard focus. Ignored for anything that is not an unattached GUI control. |
+| `addcontrol(ctrl)` | Adds a control that has **no parent yet** to the game view (or, for an external window, to the main canvas). From client 7.045 that is the view that is shown, 2D or 3D; before, a script on a 3D map has to call `GameControl3D.addcontrol(ctrl)`, which still works. A control with a modal profile takes the keyboard focus. Ignored for anything that is not an unattached GUI control. |
 | `pushdialog(ctrl)` | Shows the control as a dialog on its canvas (the main canvas if it has none). Raises `onDialogPush` on it. |
 | `popdialog()` | Removes the top dialog of **every** canvas. Raises `onDialogPop`. |
 | `setcontentcontrol(ctrl)` | Replaces the main GUI control of the control's canvas (the main canvas if it has none). |

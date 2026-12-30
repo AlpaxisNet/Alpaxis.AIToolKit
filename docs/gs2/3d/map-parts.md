@@ -263,7 +263,7 @@ Changes the light or the sky for everybody in the map, those who come later too.
 | `glow` | `0.6` |
 | `creases` | `1`: how much corners and the ground around things are darkened, on computers only |
 | `reflections` | `0`: how much metal, polished and wet surfaces reflect the sky, or the pictures of the map's [`reflectat`](../formats/a3d-maps.md#reflections), up to `1` (client 7.045) |
-| `cutaway` | how many meters around the line from the camera to the character walls are open; without it only where a wall would push the camera nearer than 2.5 meters, `0` for not at all |
+| `cutaway` | how many meters around the line from the camera to the character walls are open, so that the camera sees through them; `0`, as without it, is not at all and the camera moves in front of the wall |
 | `cutawayedge`, `cutawaycolor` | `0.12`, `#1A1410`: how wide the rim of that hole is, and its color |
 
 ```gs2
