@@ -4,7 +4,7 @@ Complete reference of GS2 functions and variables.
 
 > **Checked references.** This page is a broad overview and some rows are inexact for the Alpaxis engines. The pages checked against the compiler, engine and client source are authoritative where they differ: [server globals](server-globals.md), [server objects](server-objects.md), [client globals](client-globals.md) (its "Differences from older pages" lists every row of this page that is wrong, such as the `layer` parameter of `showimg2`, `hurt`, `say2`, `savelog`, `findpathinarray`), [compiler reference](compiler-reference.md) and [runtime semantics](runtime-semantics.md).
 
-> **Machine-Readable Database**: See `definitions.json` in this folder for the complete function database in JSON format, containing all documented GS2 functions, variables, and their parameters.
+> **Machine-Readable Database**: See `definitions.json` in this folder for the complete function database in JSON format, containing the documented functions, events and variables with their parameters. Entries with the class `GS1` belong to the old language GS1.
 
 ## Function Index
 
