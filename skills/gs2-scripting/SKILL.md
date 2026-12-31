@@ -51,7 +51,7 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | Other 3D: scenes, `MissionGroup`, sky and sun objects | `docs/gs2/3d/README.md` |
 | Hide or capture the mouse | `docs/gs2/reference/mouse-capture.md` |
 
-These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `definitions.json` is large: search it, do not read it whole. Entries with a `signature` come from the maintained list of the engine: go by their side and parameters. Entries without one only say that a name was seen somewhere; look those up on the server and client pages. Where pages disagree, `server-*.md` and `client-*.md` win, because they were checked against the engine.
+These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `definitions.json` is large: search it, do not read it whole. Entries with a `signature` come from the maintained list of the engine: go by their side and parameters. Entries without one only say that a name was seen somewhere; look those up on the server and client pages. An entry (or an item of its `members`) with the class `GS1` is a command, function, event flag or message code of the old language GS1: use it to read or convert GS1 scripts, never in GS2. Where pages disagree, `server-*.md` and `client-*.md` win, because they were checked against the engine.
 
 ## Traps on Alpaxis
 

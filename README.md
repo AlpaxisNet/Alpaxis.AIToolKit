@@ -16,7 +16,7 @@ Where a behaviour has not been confirmed, the page says so.
 | [`skills`](skills) | Skills for AI assistants, one for each kind of work. |
 | [`hooks`](hooks) | What makes Claude Code use the skills in Alpaxis projects, and only there. |
 | [`docs/gs2/good-practice.md`](docs/gs2/good-practice.md) | Habits that keep GS2 predictable. |
-| [`reference/definitions.json`](docs/gs2/reference/definitions.json) | The machine-readable list of functions (name, class, signature, parameters, return type, scope, description, example, link to the page), for editors and tools. |
+| [`reference/definitions.json`](docs/gs2/reference/definitions.json) | The machine-readable list of functions (name, class, signature, parameters, return type, scope, description, example, link to the page), for editors and tools. It holds GS2 and, with the class `GS1`, the old language GS1. |
 
 Start at the [overview](docs/gs2/README.md), or at [`AGENTS.md`](AGENTS.md) for the full page index.
 
