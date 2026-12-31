@@ -50,13 +50,13 @@ function MyView.onKeyDown(keycode) {
 - The script with the handlers may load before or after the name is set, and its handlers still work after the control is made anew.
 - When one script has a handler for both names, only the one for the real name (`GameControl`) runs.
 
-### On-screen keyboard (Android)
+### On-screen keyboard
 
 A script on a phone or tablet can take text in two ways. Prefer a text field; use `TouchScreenKeyboard` when there is no field to type into.
 
 | | `GuiTextEditCtrl` with `inputtype` | `TouchScreenKeyboard` |
 | --- | --- | --- |
-| Where it exists | Every client; only Android changes the keyboard | Android only |
+| Where it exists | Every client; the keyboard changes on phones and tablets | Phones and tablets only |
 | Opens | When the field gets the focus | When a script calls `TouchScreenKeyboard::open(text)` |
 | Kind of keyboard | `default`, `password`, `numbers`, `email` or `url`; any other value is plain text | Always plain text |
 | Where the text goes | Into the field; Enter calls its `onAction` | Into the `text` of the object that `open` returned |
@@ -66,7 +66,7 @@ A script on a phone or tablet can take text in two ways. Prefer a text field; us
 
 | Name | Meaning |
 | --- | --- |
-| `TouchScreenKeyboard::issupported` | `true` on Android. Elsewhere the class does not exist and this is empty. |
+| `TouchScreenKeyboard::issupported` | `true` on phones and tablets. Elsewhere the class does not exist and this is empty. |
 | `TouchScreenKeyboard::visible` | `true` while a script holds the keyboard open. It then takes every key, also when a text field has the focus. |
 | `TouchScreenKeyboard::open(text)` | Opens it with a starting text. Takes only the text; there is no `TouchScreenKeyboardType`. |
 
@@ -111,14 +111,14 @@ To turn a view with the mouse, or to hide the pointer, see [mouse capture](mouse
 | --- | --- |
 | `screenwidth`, `screenheight` (variables) | Size in pixels of the main window's screen. |
 | `screenpixelscale` (variable) | Always `1`. |
-| `screendpi` (variable) | Since client 7.035. Pixels per inch of the screen, in the pixels of `screenwidth`: `screendpi * 0.4` is about a centimeter. 96 on a computer, or more when the desktop is scaled (on Windows since client 7.037); an estimate in a browser (160 on a touch screen, else 96). |
+| `screendpi` (variable) | Since client 7.035. Pixels per inch of the screen, in the pixels of `screenwidth`: `screendpi * 0.4` is about a centimeter. 96 on a computer, or more when the desktop is scaled; an estimate in a browser (160 on a touch screen, else 96). |
 | `safeleft`, `safetop`, `saferight`, `safebottom` (variables) | Since client 7.035. Pixels at each edge that a notch or a system bar covers, in the pixels of `screenwidth`; 0 on computers and in the browser. `GameControl.onResize` is raised when they change, also at the same size. |
 | `isfullscreenmode()` | Is the window full screen. |
 | `getresolutionlist()` | Array of text entries, the full-screen resolutions of the main window; `0` without a window. |
 | `getrefreshrates()` | Since client 7.043. Array of the refresh rates of the monitor, lowest first (before client 7.045 only those at the size of `$pref::video::fullscreenmode`); empty where the rate cannot be chosen. See [`$pref::video::refreshrate`](client-globals-variables.md#video-and-window). |
 | `getdisplaydevicelist()` | Always returns no list (`0`) in this client. |
 | `getdesktopresolution()` | Desktop resolution as text. |
-| `supportsopenglshader()` | Can OpenGL shaders be used. `1` on the web and Android too since client 7.029 (before that `0`, although shaders ran). |
+| `supportsopenglshader()` | Can OpenGL shaders be used. `1` in the browser and on phones too since client 7.029 (before that `0`, although shaders ran). |
 | `isapplicationactive`, `isopengl`, `isgame3d`, `isgameplugin` (variables) | Window active / OpenGL window / showing the 3D view / running inside a parent window. |
 | `getmemoryusage()` | Working set of the process in bytes. |
 | `getplayerlisticons()` | Array of the names of the status icons of the player list. |

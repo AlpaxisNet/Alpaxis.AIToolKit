@@ -96,9 +96,9 @@ function onClick3d(part, x, y, z) {
 }
 ```
 
-- **Sound**: full at the screen, quieter with the distance and silent from `soundradius` on, like the [sound of a part](map-parts.md). The effects volume of the player counts too, and `embedcommand` still mutes. A `video` and YouTube take every volume. Other web pages have no volume to set: on Windows and Linux they fall silent out of `soundradius`, on Android, macOS and the web they do not. On iPhones and iPads the browser leaves the volume of all videos to the device.
-- **How long it plays**: it goes on when the player looks away. After 10 seconds in which the player neither saw nor could hear the screen, the page closes, and starts anew when the player comes back. It closes at once when the screen or the control is hidden or ends.
-- **Clicks** reach the page on Windows, Linux, macOS and Android, unless it has `data-interactive="0"`. On the web they do not; use `embedcommand` there.
+- **Sound**: full at the screen, quieter with the distance and silent from `soundradius` on, like the [sound of a part](map-parts.md). The effects volume of the player counts too, and `embedcommand` still mutes. A `video` and YouTube take every volume. Other web pages have no volume to set; out of `soundradius` they fall silent only where the system's web engine lets the game mute them. On iOS devices the browser leaves the volume of all videos to the device.
+- **How long it plays**: it goes on when the player looks away. From client 7.046 it rests while the player neither sees nor hears it, and goes on where it would have been. After 10 seconds in which the player neither saw nor could hear the screen, the page closes, and starts anew when the player comes back. It closes at once when the screen or the control is hidden or ends.
+- **Clicks** reach the page, unless it has `data-interactive="0"`. In the browser client they do not; use `embedcommand` there.
 - **Pictures**: up to 30 a second, fewer from far away, and all screens in view share 60. A page of 960 by 540 pixels is enough for most screens.
 - **Web**: the browser does not let a game read the picture of an `iframe`, or of a `video` whose site does not allow it (`Access-Control-Allow-Origin`). Those lie over the game in the perspective of the screen instead. They are hidden as a whole while something is in front of a part of them, take no light of the map, and show in no camera. Many browsers start sound only after the player's first click or key.
 
@@ -164,4 +164,4 @@ temp.rear.show3d(find3d("car_mirror"), "back");
 
 A camera has the shadows of the player's view, so far away from the player there are none. It has no wet ground (`mirror=`), glow of bright things or things held in the view from the eyes. A screen seen in a camera shows its last picture, and no camera sees its own screen.
 
-Windows, Linux, Android and the web draw this the same way. On a graphics card without pictures to draw into, screens and cameras stay empty and all else works. On a screen, `backdrop-filter` and `filter: blur` of a page do nothing. What each system can do with videos and web pages is told [above](#videos-and-web-pages).
+Every client draws this the same way. On a graphics card without pictures to draw into, screens and cameras stay empty and all else works. On a screen, `backdrop-filter` and `filter: blur` of a page do nothing. What each system can do with videos and web pages is told [above](#videos-and-web-pages).

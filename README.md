@@ -16,7 +16,7 @@ Where a behaviour has not been confirmed, the page says so.
 | [`skills`](skills) | Skills for AI assistants, one for each kind of work. |
 | [`hooks`](hooks) | What makes Claude Code use the skills in Alpaxis projects, and only there. |
 | [`docs/gs2/good-practice.md`](docs/gs2/good-practice.md) | Habits that keep GS2 predictable. |
-| [`reference/definitions.json`](docs/gs2/reference/definitions.json) | The machine-readable list of functions (name, parameters, return type, scope, description, example), for editors and tools. |
+| [`reference/definitions.json`](docs/gs2/reference/definitions.json) | The machine-readable list of functions (name, class, signature, parameters, return type, scope, description, example, link to the page), for editors and tools. |
 
 Start at the [overview](docs/gs2/README.md), or at [`AGENTS.md`](AGENTS.md) for the full page index.
 
@@ -31,7 +31,9 @@ Install it once, for all your projects. No project needs a copy of this reposito
 /plugin install alpaxis-kit@alpaxis
 ```
 
-For a newer version: `/plugin marketplace update alpaxis`, then `/plugin update alpaxis-kit@alpaxis`.
+To get new versions by themselves, run `/plugin`, open **Marketplaces**, choose `alpaxis` and turn auto-update on. It is off until you do. New versions are then fetched after a session starts, and used from the next start or after `/reload-plugins`.
+
+By hand: `/plugin`, **Marketplaces**, `alpaxis`, **Update marketplace**.
 
 ### Codex
 

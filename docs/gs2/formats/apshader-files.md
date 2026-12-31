@@ -412,7 +412,7 @@ The code runs for every pixel the thing covers: a scene pass on a large screen i
 - `lit` and `shadow` follow light through walls and casters, for every light. Return early for lights that do not reach the place, as [lamps](#lamps) does.
 - `bloom` reads the view 24 times, `fbm` works out `noise` five times, with a `vec3` eight times. Work out a value once and keep it in a variable.
 - Each `texel`, `scene` or picture in a loop counts. 8 to 16 are fine for a blur.
-- `scene`, `bloom` and `previous` need a copy of the window; it is made only while something that reads it is drawn. See [scene](../reference/client-shaders.md#scene) for how many. On parts there is one copy in a picture for `scene` and one for `depth` and `placeat`, however many parts read them; on Android and in the browser the solid parts are drawn once more for the second.
+- `scene`, `bloom` and `previous` need a copy of the window; it is made only while something that reads it is drawn. See [scene](../reference/client-shaders.md#scene) for how many. On parts there is one copy in a picture for `scene` and one for `depth` and `placeat`, however many parts read them; on phones and in the browser the solid parts are drawn once more for the second.
 - `+`, `*`, `mix`, `dot`, `clamp` cost next to nothing, `sin`, `pow` and `exp` a little.
 
 What does not change from pixel to pixel is better worked out in the script and handed over as a value.

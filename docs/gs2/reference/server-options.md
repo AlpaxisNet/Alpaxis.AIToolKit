@@ -10,7 +10,7 @@ Every option of `config/serveroptions.txt` that the server carries out, with its
 
 - One option on a line: `name = value`. A line that begins with `#` is a comment, and so is the rest of a line after a `#` with a space before it.
 - A list is separated by commas. `gmaps` and `database` may be on several lines, which add up.
-- A change made in the RC works at once. After an edit of the file alone, say `/reloadserver`. Only `serverport`, `serverinterface`, `steamport`, `enableswagger`, `mudextension` and `mudcalltimeout` need a restart.
+- A change made in the RC works at once. After an edit of the file alone, say `/reloadserver`. Only `serverport`, `serverinterface`, `steamport`, `disableencryption`, `enableswagger`, `mudextension` and `mudcalltimeout` need a restart.
 - Options marked **(admin)** are changed in the RC only by staff with the right `changestaffaccounts`. A server hosted by the network has some options set by the hosting.
 - "Not set" means that the option has no line in the file.
 - Older files may have the money options under names with `gralat` in place of `rupee`; the server reads both.
@@ -189,6 +189,8 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 | `lockplayerz` | `false` | Whether a client's changes of its player's height (player.z) are refused. |
 | `maxnomovement` | `1200` | The seconds without moving after which disconnectifnotmoved disconnects a player. |
 | `nohidewithoutbush` | `false` | Whether players may hide only under bushes: a client's hidden flag is passed on only while its player plays the bush-hiding animation hidden. |
+| `maxtriggerspersecond` | `300` | How many triggers (`triggerserver`, `triggeraction`) a client may send in a second, with bursts of three times as many. More are dropped and written to the log; `0` is no limit. |
+| `disableencryption` | `false` | Turns the encryption of players' connections off, from the next start. The key is the file `config/connection.key`, made at the first start; no RC and no script can read it. |
 | `triggerownedweapons` | `false` | Whether `triggerserver("gui", weapon, ...)` runs `onActionServerSide` only for a weapon the player has. Off, it reaches any weapon of the server, so scripts must check the player either way. |
 
 ## Miscellaneous

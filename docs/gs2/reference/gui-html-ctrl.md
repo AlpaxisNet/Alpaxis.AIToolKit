@@ -2,7 +2,7 @@
 
 > Alpaxis addition.
 
-`GuiHtmlCtrl` is a client-side GUI control that draws a page of HTML and CSS. Use it for interfaces written as markup and style sheets: inventories, shops, dialogs, panels. It is our own control, listed with the [client objects](client-objects.md#alpaxis-additions). It needs no browser and no extra files. The page is drawn with the client's own renderer, so it looks the same on Windows, Linux, Android and the web; only [web pages and videos](#web-pages-and-videos) (`iframe` and `video`) are shown by the system's own web engine.
+`GuiHtmlCtrl` is a client-side GUI control that draws a page of HTML and CSS. Use it for interfaces written as markup and style sheets: inventories, shops, dialogs, panels. It is our own control, listed with the [client objects](client-objects.md#alpaxis-additions). It needs no browser and no extra files. The page is drawn with the client's own renderer, so it looks the same everywhere; only [web pages and videos](#web-pages-and-videos) (`iframe` and `video`) are shown by the system's own web engine.
 
 The page is laid out in the control's area, and laid out again when the control is resized. There is no JavaScript: scripts change the page through the control's functions and get its clicks as events.
 
@@ -414,7 +414,7 @@ Player.html = "<div class='box' data-drag>Music</div>"
 
 - A YouTube watch, `shorts` or `youtu.be` link in an `iframe` plays in YouTube's embedded player.
 - A `video` takes the attributes `controls`, `autoplay`, `loop`, `muted` and `playsinline`. The source can also be a `<source src="...">` element inside it.
-- The game keeps the keyboard: clicking a page or video does not move the keys to it, so the arrow keys still walk the player. `data-keys="page"` lets that element keep the keyboard instead (a page with a form, or a player whose shortcuts you want). Android's own web view is not changed by this.
+- The game keeps the keyboard: clicking a page or video does not move the keys to it, so the arrow keys still walk the player. `data-keys="page"` lets that element keep the keyboard instead (a page with a form, or a player whose shortcuts you want). The web view of phones is not changed by this.
 - A YouTube link takes options as attributes of the `iframe`:
 
 | Attribute | Effect |
@@ -426,11 +426,11 @@ Player.html = "<div class='box' data-drag>Music</div>"
 | `data-loop="1"` | Plays again when it ends |
 | `data-minimal="1"` | Less YouTube branding and no annotations |
 | `data-keys="page"` | Keeps YouTube's keyboard shortcuts on; otherwise they are off |
-| `data-cc="1"` | Lets the player show captions; otherwise they are switched off as the player starts, whatever the viewer's YouTube setting |
+| `data-cc="1"` | Lets the player show captions; otherwise they are switched off as the player starts, whatever the viewer's YouTube setting (for `/embed/` links too since client 7.045) |
 | `data-ingame="1"` | The game draws the page itself, in its place on the control (on the web only a `video` whose site allows it with `Access-Control-Allow-Origin`; anything else stays over the game there). It is then part of the level: what is drawn over the control covers it, and with `layer` and `order` it takes the level's lighting and lies under rain. It shows as a picture of the page, refreshed many times a second, and takes no mouse; use `embedcommand` to control it |
 | `data-interactive="0"` | The page ignores the mouse, so the player's bar, buttons and hover title never show; for a screen that only plays (also works on a `video` and any other `iframe`) |
 - The size is the `width` and `height` attributes, or the CSS `width` and `height`; without them it is 300 by 150 pixels.
-- The system's own web engine shows them. On Windows that is WebView2, which comes with Windows; on the web it is the browser; on Android it is the system WebView; on Linux it is WebKitGTK, which has to be installed; on macOS it is WebKit, which comes with the system.
+- The system's own web engine shows them. If a computer has none, the element shows how to install it (since client 7.046).
 - They are drawn over the game in their place on the page, and move with the control. They are not drawn through the control's `shader`, and other controls cannot cover them.
 - On a [screen of a 3D map](../3d/map-client-screens.md#videos-and-web-pages) they are part of the map, without `data-ingame`: the game draws them on the screen, they get quieter with the distance, and clicks reach them.
 - The page lives only while its control is shown. Hiding or destroying the control, or changing the element's source, ends it; showing it again loads it again from the start.
@@ -527,7 +527,7 @@ function Options.onHtmlInput(id, value) {
 
 - `<img src>` and `background-image: url(...)` take image names, like `showimg`, and are downloaded the same way. An `http://` or `https://` address is downloaded once per connection into the file cache and drawn when it arrives.
 - While the control has the keyboard (a popup, or after `makefirstresponder(true)`) and no field has the focus, the arrow keys move the hover to the nearest element in that direction among `data-each` entries, links, buttons and elements with `tabindex` or `cursor: pointer`, scrolling it into sight and raising the same events as the mouse (`onHtmlMouseOver`, `onHtmlItemOver` at the element's middle); Enter clicks it and opens its submenu. A gamepad's directions, A and B act as the arrows, Enter and Escape here (see [Gamepads](gamepads.md#keys)).
-- On Android a finger dragged on a scrollable element scrolls it, and a finger held still for half a second raises `onHtmlRightClick` and `onHtmlItemRightClick`, so context menus open with a long press. Works from client 7.029; before that a finger did neither.
+- On a touch screen a finger dragged on a scrollable element scrolls it, and a finger held still for half a second raises `onHtmlRightClick` and `onHtmlItemRightClick`, so context menus open with a long press. Works from client 7.029; before that a finger did neither.
 - The mouse wheel smoothly scrolls the nearest element under the mouse with `overflow: auto` or `scroll` that has more to show; the scroll is kept when the page is filled again. With Shift held the wheel scrolls sideways. Such an element draws a scrollbar inside its right edge, and one at the bottom, while its children do not fit; the thumb can be dragged and a click on the track jumps there. `scrollbar-color: thumb track` sets its colours and `scrollbar-width` (`thin`, `auto`, `none` or pixels) its width; give the element `padding-right` so the bar does not cover the children.
 - An `img` without `width` and `height` attributes takes the picture's own size once it has loaded. Until the picture (or a font) arrives, the page is laid out again on every frame.
 - `font-family` takes the first family name of the list. Generic names (`sans-serif`, `serif`, `monospace`) use the control profile's font, which is also the font of the whole page when no family is set.

@@ -271,7 +271,7 @@ function MyWindow.onCloseQuery() {
 | `isexternal` | boolean | Shows the window as its own window outside the game |
 | `istoolwindow` | boolean | The outside window has a small title bar |
 | `ispopup` | boolean | The outside window is a [popup](#popup-windows) without a title bar (default false) |
-| `showontaskbar` | boolean | The outside window has a taskbar button (Windows) |
+| `showontaskbar` | boolean | The outside window has a taskbar button |
 | `externalwindow` | object (read only) | The outside window: `x`, `y`, `width`, `height`, `position`, `extent`, `bounds`, and read only `screenwidth`, `screenheight`, `screenbounds` |
 
 | Function | Description |
@@ -425,7 +425,7 @@ function MyInput.onAction(text) {
 | `text` | string | Current text |
 | `maxchars` | int | Longest text (default 255; `0` for no limit) |
 | `password` | boolean | Shows stars instead of the text |
-| `inputtype` | string | `password` shows stars, on every client. On Android it also chooses the [on-screen keyboard](client-globals-screen-input-gui.md#on-screen-keyboard-android): `default`, `password`, `numbers`, `email` or `url` |
+| `inputtype` | string | `password` shows stars, on every client. On phones and tablets it also chooses the [on-screen keyboard](client-globals-screen-input-gui.md#on-screen-keyboard): `default`, `password`, `numbers`, `email` or `url` |
 | `historysize` | int | How many entered texts the arrow keys bring back (default 0) |
 | `tabcomplete` | boolean | The Tab key calls `onTabComplete` |
 | `showcursor` | boolean | Whether the cursor is shown |

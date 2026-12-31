@@ -4,7 +4,7 @@
 >
 > `floor` and `ceil` **do exist in shader functions**: the client translates a shader into GLSL and passes `floor`, `ceil`, `fract`, `sign`, `sqrt`, `tan`, `asin`, `acos`, `radians`, `degrees`, `abs`, `sin`, `cos` and `exp` to the graphics card, and `int(x)` becomes `sign(x) * floor(abs(x))`. They run on the card, so the problem the ordinary-script `floor`, `ceil` and `round` have on Alpaxis (see [Math](../basics/math.md#rounding-and-absolute-value)) does not apply to them. **`round` is not a shader function**: calling it makes the shader fail (`round() does not exist in a shader`, shown in the shader's `log`); use `floor(x + 0.5)`. The Alpaxis 3D shaders are a different system: [Sky, sun, fog and shaders](../3d/sky-sun-and-shaders.md).
 
-Shaders let client scripts decide how things are drawn, pixel by pixel. A shader is an ordinary GS2 function of the script that returns the colour of one pixel; `new Shader("name")` makes it a `Shader` object, which is put on an image, a GUI control or a particle system, or run over the whole view as a scene pass. The client runs the function on the graphics card for every pixel. Lights are plain data that shaders read, so lighting, shadows, weather, fog, colour grading and screen effects are all written by scripts rather than built into the client. The same script works on Windows, Linux, the web and Android. They are our own addition, listed with the [client objects](client-objects.md#alpaxis-additions); particles are in [Particles.md](particle-system.md).
+Shaders let client scripts decide how things are drawn, pixel by pixel. A shader is an ordinary GS2 function of the script that returns the colour of one pixel; `new Shader("name")` makes it a `Shader` object, which is put on an image, a GUI control or a particle system, or run over the whole view as a scene pass. The client runs the function on the graphics card for every pixel. Lights are plain data that shaders read, so lighting, shadows, weather, fog, colour grading and screen effects are all written by scripts rather than built into the client. The same script works on every platform. They are our own addition, listed with the [client objects](client-objects.md#alpaxis-additions); particles are in [Particles.md](particle-system.md).
 
 ## Contents
 
@@ -217,7 +217,7 @@ function shafts(color, uv, screen) {
 - `scene`, `bloom`, `previous` and the pictures of the shader work as in other passes. `uv` goes from 0 to 1 over the view, from its top left corner.
 - There are no tiles: the lights and shadows of levels do not reach it, and `worldpos` is not a place of the map. What a pass needs of a lamp, a script hands over as a value.
 - Glass, water and parts with a shader have no depth: there it is that of what is behind them.
-- On Android and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
+- On phones and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
 - Outside of 3D maps `depth` is 100000, and `placeat` and `camerapos` are `{0, 0, 0}`.
 
 ### Parts of 3D maps
@@ -286,7 +286,7 @@ function shore(color, uv, screen) {
 
 - Everything solid is in them, and what lets light through as far as it is farther away than the first part that reads them. Parts with such shaders do not see each other.
 - A place beside the pixel can show something before the part. Compare `depth` there with the distance of the point when that is seen.
-- On Android and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
+- On phones and in the browser `depth` and `placeat` know the solid parts and the characters that have no shader, at half the size of the view.
 - In the picture of a part that a map with `mirror=` shows `scene` gives the color of the horizon.
 
 In `bend` there is no `barecolor`, `texel`, `imagetexel`, `random` or anything of the last table. `previous`, `bloom`, `worldpos`, `screenpos`, the light functions and the particle values do not exist on parts. A loop ends after 256 rounds.
@@ -472,7 +472,7 @@ The client copies the window for it only when something drawn uses it:
 - **Images and particles** share one copy for each part of the frame: the world, the `world` [pass](#pass) layer, the images on layer 4 and up, the `overlay` layer. It shows what was drawn before the first of them, so two pieces of glass on one another do not show each other.
 - **GUI controls** show the controls behind them. The first four in a frame get a copy of their own, the others share the last one.
 
-Before client 7.045 only a scene pass can use `scene` and `bloom`. Before client 7.029, `scene`, `previous` and `bloom` gave black on the web client and possibly on Android.
+Before client 7.045 only a scene pass can use `scene` and `bloom`. Before client 7.029, `scene`, `previous` and `bloom` gave black in the browser and possibly on phones.
 
 ### previous
 
@@ -555,7 +555,7 @@ function trail(color, uv, screen) {
 
 - A pixel holds four values from 0 to 1 in 256 steps each. Store what can be below 0 as `value * 0.5 + 0.5`, and fade by at least 1/255, or a trail never goes away.
 - Pictures are drawn at the begin of a frame, in the order they were made, at most 16 of them. `scene`, `bloom` and `previous` do not exist in their shaders.
-- On parts of 3D maps they work as `image` of a shader on Windows and Linux, not on Android and in the browser.
+- On parts of 3D maps they work as `image` of a shader, but not on phones and in the browser.
 - A picture goes away with its variable, and is empty after the window changed between full screen and window.
 
 ## Shader files

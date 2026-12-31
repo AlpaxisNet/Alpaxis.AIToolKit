@@ -14,7 +14,7 @@ Where each name is also listed: client preferences in [client variables](client-
 4. While frames are being sent, the speaker's own client shows `emoticonmicro.png` over its player as an emoticon (renewed every 0.5 seconds), unless `$pref::audio::microemoticon` is `false`.
 5. Each listener plays each speaker on a stream of their own with a small jitter buffer and packet loss concealment, at `$pref::audio::voicevolume`, fading with distance to silence at the edge of the speaker's range. A speaker's stream is closed after 3 seconds without a frame.
 
-Voice chat works on Windows, Linux, Android and the web client. On Android the player is asked for the microphone the first time it records. On the web client the quality setting has no effect (the voice is about 19 kbit/s). On Linux the client needs the system library `libopus.so.0` (`libopus0`).
+Voice chat works on every platform. On phones the player is asked for the microphone the first time it records. On the web client the quality setting has no effect (the voice is about 19 kbit/s).
 
 ## Client side
 
@@ -96,7 +96,7 @@ mutevoice("Account", !isvoicemuted("Account"));
 
 Recognizes the microphone on the player's computer; nothing is sent anywhere. It works whether or not voice chat is on. It needs `$pref::audio::voicerecognition` on and phrases given by a script with `setvoicewords`.
 
-- **Model.** The model of the language chosen at login is downloaded the first time and kept in `voicemodels/<locale>/`. Languages, folders and download sizes, read from the client's table: English `enUS` 40 MB, Deutsch `deDE` 45 MB, Español `esES` 38 MB, Français `frFR` 41 MB, Italiano `itIT` 48 MB, Nederlands `nlNL` 39 MB, Português `ptPT` 31 MB, Svenska `svSE` 290 MB. A language not in that list has no model (state `nomodel`). The recognizer itself, the Vosk 0.3.45 library, is downloaded with the first model: 15 MB on **Windows x64** (`voicemodels/vosk-win64-0.3.45/`) and 7 MB on **Linux x64** (`voicemodels/vosk-linux-x86_64-0.3.45/`). The client's table has no library for other systems or processors (Android and ARM are not in it).
+- **Model.** The model of the language chosen at login is downloaded the first time and kept in `voicemodels/<locale>/`. Languages, folders and download sizes, read from the client's table: English `enUS` 40 MB, Deutsch `deDE` 45 MB, Español `esES` 38 MB, Français `frFR` 41 MB, Italiano `itIT` 48 MB, Nederlands `nlNL` 39 MB, Português `ptPT` 31 MB, Svenska `svSE` 290 MB. A language not in that list has no model (state `nomodel`). The recognizer itself is downloaded with the first model (7 to 15 MB, kept in `voicemodels/` too) unless the client has it built in; `getvoicemodelsize()` counts it.
 - **When it listens.** While the voice is above `microactivationlevel` (`$pref::audio::voicerecognitionopen`), or only while its own push-to-talk key is held.
 
 | Function or event | Behaviour |
