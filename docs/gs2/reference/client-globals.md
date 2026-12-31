@@ -168,6 +168,15 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `$pref::capture::videobitrate` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::allowglobalpms` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::automapping` | variable ($pref) | [globals-variables](client-globals-variables.md) |
+| `$pref::discord::clearpresence()` | function | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::details` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::isready` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::largeimage` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::largeimagetext` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::smallimage` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::smallimagetext` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::state` | variable ($pref) | [globals-variables](client-globals-variables.md#status-on-discord) |
+| `$pref::discord::updatepresence()` | function | [globals-variables](client-globals-variables.md#status-on-discord) |
 | `$pref::game::defaultfontname` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::defaultfontsize` | variable ($pref) | [globals-variables](client-globals-variables.md) |
 | `$pref::game::discordpresence` | variable ($pref) | [globals-variables](client-globals-variables.md) |

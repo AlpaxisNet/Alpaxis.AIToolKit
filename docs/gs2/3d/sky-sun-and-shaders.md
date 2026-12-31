@@ -74,7 +74,7 @@ Notes:
 
 - A resource reload can replace an object's shape, and with it the shaders. Compare the shader's source with the one you want and set it again when it differs; setting the same source does not recompile.
 - Keep shader source in `this.` or `temp.` variables. A `client.` variable would be sent to the server on every change.
-- On Android and the web the engine translates the GLSL (a rewrite to GLSL ES 3.00 and an OpenGL translation layer), so test shaders on the desktop first.
+- On phones and in the browser the engine translates the GLSL (a rewrite to GLSL ES 3.00 and an OpenGL translation layer), so test shaders on a computer first.
 - Shapes stay **without pixel shaders** until the world clock below is being published. This is a statement about the sample world; the cause is not known.
 
 These are the 3D shaders, in GLSL. The pixel shaders of the 2D client, written in GS2, are a different system: [Shaders and lights (client)](../reference/client-shaders.md).

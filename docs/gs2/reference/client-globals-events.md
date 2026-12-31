@@ -50,6 +50,7 @@ Every event the GS2 client raises to client-side scripts (code after `//#CLIENTS
 | `onTranslationUpdated` | `domain` | A [translation](translations.md) (`.po`) file of the language in use arrived or was updated. |
 | `onFirstResponderChanges` | `control` | The control that has the keyboard focus changed. |
 | `onDefaultStyleChanges`, `onExternalStyleChanges` | `style` | `$pref::video::defaultguistyle` / `externalguistyle` changed. |
+| `onDiscordConnected`, `onDiscordDisconnected` | none | Since client 7.046. Discord was connected / was closed, or the player turned the status off. Raised in the player's weapons and the NPCs around the player. Discord is usually connected before the player enters a server, so check `$pref::discord::isready` in `onCreated` too: [Status on Discord](client-globals-variables.md#status-on-discord). |
 | `onMouseYawPitch` | `yaw, pitch` | The mouse moved in 3D mode. |
 
 Also in the client's universe list, with no help text and no argument list verified: `onRPGMessage`, `onToggleScriptedPlayerList`, `onAccelerator`, `onDeviceOrientationChanges`, `onOfflineModeStarted`, `onSelectedImage`, `onSelectedContact`, `onDisconnectedFromServer`, `onTextEditStart`, `onFileRequest`, `onSelectedPath` (the last two appear in the file chooser code). Treat their arguments as unverified.

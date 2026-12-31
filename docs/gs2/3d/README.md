@@ -76,16 +76,9 @@ Marks on the pages about scenes:
 
 ## Which clients have scenes
 
-State of the 3D build per platform:
+Scenes run on computers, and in the browser through a translated OpenGL. On phones they are experimental.
 
-| Build | 3D |
-| --- | --- |
-| Windows | Joins a 3D server, draws sky and shapes. |
-| Linux | Loads and runs. Needs `libGL`, `libGLU` and `xmessage`. |
-| Web | Runs, through a translated OpenGL on a canvas of its own. |
-| Android | The engine loads and draws through an OpenGL translation library and was seen rendering on an emulator. Treat it as experimental. |
-
-Mission editing (`TerrainEditor`, `WorldEditor`) and `GuiMapOverviewCtrl` are desktop builds only. Scripts that use a 3D class on a client without the 3D engine fail, so check [`isgame3d`](scenes-and-assets.md#joining-a-3d-server) first.
+Mission editing (`TerrainEditor`, `WorldEditor`) and `GuiMapOverviewCtrl` are missing on phones and in the browser. Scripts that use a 3D class on a client without the 3D engine fail, so check [`isgame3d`](scenes-and-assets.md#joining-a-3d-server) first.
 
 ## Mental model of a scene
 

@@ -104,9 +104,51 @@ These variables are the player's saved options. Read or assign them by their ful
 | `$pref::game::limitnicknames` | boolean | Shorten long nicknames. |
 | `$pref::game::nicknamelimit` | integer | The length they are shortened to. |
 | `$pref::game::filescan` | boolean | Scan the whole Alpaxis folder for files at start (default off). |
-| `$pref::game::discordpresence` | boolean | Windows and Linux: the player's Discord profile shows the server and level they are in (default on; a change shows within 15 seconds). Readable everywhere; assignment works **only on the Login server**. |
+| `$pref::game::discordpresence` | boolean | Whether the player's Discord profile shows the server and level they are in, or what the server's scripts [show there](#status-on-discord) (default on; a change shows within 15 seconds). Scripts of every server can read and assign it since client 7.046; before, assignment worked only on the Login server. |
 | `$pref::game::gamepads` | boolean | Whether [gamepads](gamepads.md) are read (default on), for a player who uses the controller in another game. Off, every pad counts as not connected. Readable everywhere; assignment works **only on the Login server**. |
 | `$pref::game::mousespeed` | integer | Since client 7.043. How fast the mouse turns the first person view in 3D maps, in percent, `10` to `500` (default `100`). |
+
+### Status on Discord
+
+Since client 7.046. Any client script of any server can choose what the player's Discord profile shows while they are on the server. Set the texts and pictures, then call `$pref::discord::UpdatePresence()`. Names are not case-sensitive.
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  if ($pref::Discord::isReady) onDiscordConnected();
+}
+
+function onDiscordConnected() {
+  $pref::Discord::details = "Exploring the caves";
+  $pref::Discord::state = "Level 12 knight";
+  $pref::Discord::largeImage = "https://example.com/logo.png";
+  $pref::Discord::largeImageText = "My server";
+  $pref::Discord::smallImage = "https://example.com/knight.png";
+  $pref::Discord::smallImageText = "Knight";
+  $pref::Discord::UpdatePresence();
+}
+
+function onDiscordDisconnected() {
+  echo("Discord was closed");
+}
+```
+
+| Name | What it is |
+| --- | --- |
+| `$pref::discord::details` | First line. |
+| `$pref::discord::state` | Second line. |
+| `$pref::discord::largeImage`, `$pref::discord::smallImage` | The pictures: an `https://` address, or the name of a picture uploaded to the game's application on Discord. |
+| `$pref::discord::largeImageText`, `$pref::discord::smallImageText` | Texts shown when the mouse is over the pictures. |
+| `$pref::discord::isReady` | Read only. Whether Discord is connected. Always false on phones and in the browser, which have no Discord to connect to, and while the player has turned `$pref::game::discordpresence` off. |
+| `$pref::discord::UpdatePresence()` | Shows the values. |
+| `$pref::discord::ClearPresence()` | Shows nothing until the next `UpdatePresence()`. |
+| `onDiscordConnected()`, `onDiscordDisconnected()` | Events for the player's weapons and the NPCs around the player. |
+
+- Discord is usually connected before the player enters a server, so check `isReady` in `onCreated` as above.
+- Empty values are left out. Discord wants texts of 2 to 128 characters.
+- Changes less than 4 seconds apart are put together; the last one is shown.
+- An error from Discord is written to the F2 console and, while a script's status is shown, to the RC, once per server visit for each error.
+- The values are not saved. On another server, or after leaving, the game's own status comes back.
 
 ### Audio
 
@@ -140,7 +182,7 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | `$pref::video::shadowquality` | integer | Since client 7.039. Shadows of [lights](client-shaders.md#shadows-on-the-ground): `0` none, `100` (the default) in full. Lower values are faster and coarser; below `50` the simpler shadows of `shadow(place, i)` are off too. |
 | `$pref::video::maxlights` | integer | Since client 7.039. The most lights in view that reach the shaders, `4` to `36` (the default). Suns do not count. |
 | `$pref::video::antialias` | integer | Since client 7.043. Edges of 3D pictures: `0` not smoothed, `1` a fast filter over the picture, `2`, `4` (the default) or `8` samples a pixel. Where samples are not possible (browser, phones) the last three do the same as `1`. Shows at once. |
-| `$pref::video::refreshrate` | integer | Since client 7.043. Refresh rate of the monitor in full screen, in hertz; `0` (the default) leaves it to the system. Counts from the next change to full screen on. A rate that is not in `getrefreshrates()` is ignored. From client 7.045, when the monitor has a rate at smaller sizes only, Windows keeps the chosen size and sends the monitor the smaller signal; Linux and macOS go to the largest size with that rate. |
+| `$pref::video::refreshrate` | integer | Since client 7.043. Refresh rate of the monitor in full screen, in hertz; `0` (the default) leaves it to the system. Counts from the next change to full screen on. A rate that is not in `getrefreshrates()` is ignored. From client 7.045, when the monitor has a rate at smaller sizes only, the client keeps the chosen size where the system can send the monitor the smaller signal, and otherwise goes to the largest size with that rate. |
 | `$pref::video::sunshadows` | integer | Since client 7.043. Shadows of the sun in 3D maps: `0` none, `1` near the camera, `2` (the default) far ones too. |
 | `$pref::video::glow` | boolean | Since client 7.043. Whether bright places of 3D maps glow (default `true`). |
 | `$pref::video::creases` | boolean | Since client 7.043. Whether corners between things in 3D maps are darkened (default `true`); only computers draw it. |
@@ -152,7 +194,7 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | `$pref::video::resolution` | integer | Full-screen bit depth. |
 | `$pref::video::useopengl` | boolean | Switches between OpenGL and Direct3D 9; the window is recreated. |
 
-**Drawing on one core.** From client 7.045 the client draws on a second processor core: 2D on Windows, Linux and Android, 3D maps on Windows and Linux; macOS and the browser draw on one. The line `disabledrawingthread=true` in the player's settings file `game_config.txt` lets it draw on the core of the game, as before. It is no script value.
+**Drawing on one core.** From client 7.045 the client draws on a second processor core where the system allows it. The line `disabledrawingthread=true` in the player's settings file `game_config.txt` lets it draw on the core of the game, as before. It is no script value.
 
 ### Capture
 

@@ -166,4 +166,4 @@ The editor raises `onGuiUpdate(brushCount, brushHeight, selectionCount, selectio
 
 Events on the control: `onGuiUpdate()`, `onClick(object)`, `onDblClick(object)` and `onRightClick(object)`.
 
-The engine's own font drawing, which the editors' text goes through (object text, the mouse popup), has a glyph tessellator on the desktop builds but not on the web and Android builds. Name labels and the player view use the client's own fonts.
+The engine's own font drawing, which the editors' text goes through (object text, the mouse popup), has a glyph tessellator on computers but not on phones and in the browser. Name labels and the player view use the client's own fonts.

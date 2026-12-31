@@ -12,7 +12,7 @@ Gamepads drive the game and its GUIs with no script, and scripts read their butt
 
 ---
 
-Up to four gamepads are read every frame: through SDL on Windows (built in) and Linux (the system's SDL3), which knows most pads and reads their motion sensors, falling back to XInput controllers on Windows and the joystick devices (`/dev/input/js0` to `js3`) on Linux when SDL does not start; the browser's gamepads on the web (a pad shows up once one of its buttons is pressed on the page), any SDL gamepad in the SDL client, and the buttons and direction pad of a gamepad on Android (its left stick counts as the directions; the sticks' values are not read there; before client 7.029 its direction pad and left stick came as arrow keys, not as buttons). Pads are numbered 0 to 3.
+Up to four gamepads are read every frame, on every platform. On computers SDL3 reads them, which knows most pads and their motion sensors; without it the system's own controllers are read. In the browser a pad shows up once one of its buttons is pressed on the page. Phones give the buttons and the direction pad (its left stick counts as the directions; the sticks' values are not read there; before client 7.029 both came as arrow keys, not as buttons). Pads are numbered 0 to 3.
 
 The player can turn gamepads off with "Use controllers" in the options (F3), on the page with the keys (`$pref::game::gamepads`, [preferences](client-globals-variables.md#alpaxis-and-chat)): every pad then counts as not connected on every platform. What was held is let go, `onGamepadConnected(pad, 0)` is raised and `gamepadcount()` is 0 until it is on again.
 
@@ -79,7 +79,7 @@ function onTimer() {
 
 ### gamepadhasmotion(pad)
 
-Whether the pad's gyroscope and accelerometer are read. Pads with motion sensors (DualShock 4, DualSense, Switch Pro and Joy-Con) report them on Windows, on Linux with SDL3 installed, and in the SDL client; Xbox pads, browsers and Android give none.
+Whether the pad's gyroscope and accelerometer are read. Pads with motion sensors (DualShock 4, DualSense, Switch Pro and Joy-Con) report them on computers, through SDL3; Xbox pads, browsers and phones give none.
 
 ### gamepadgyro(pad, axis)
 

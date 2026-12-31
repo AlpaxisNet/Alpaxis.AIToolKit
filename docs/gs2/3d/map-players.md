@@ -26,7 +26,7 @@ In a 3D map every player has a character that walks, jumps, climbs steps up to 0
 | right mouse button held | turn the camera |
 | mouse wheel | camera nearer and farther; all the way in is the view from the eyes |
 
-On a touch screen (Android, and the web client from the first touch on) there is a stick at the lower left and a button to jump at the lower right, with a second one to crouch (a tap down, a tap up) or to dive while swimming; it is not there where the player can do neither. Any other finger turns the camera, two of them change its distance, and a tap is a click.
+On a touch screen (in the browser client from the first touch on) there is a stick at the lower left and a button to jump at the lower right, with a second one to crouch (a tap down, a tap up) or to dive while swimming; it is not there where the player can do neither. Any other finger turns the camera, two of them change its distance, and a tap is a click.
 
 These named values of the `settings` line of the map change it:
 
@@ -322,7 +322,7 @@ box safe at=4,6,1 size=1,1,1.4 mass=300 movedby=server
 | `Alt` | rings | turn it, in steps of 15 degrees |
 | `Shift` | knobs on its sides | change its size, in steps of 0.1 meters; a model grows as a whole |
 
-A click chooses a part and `Delete` deletes it. On Android a tap on the chosen part changes between arrows, rings and knobs. Walking and the camera work as always. While a player builds, clicks do not run `onClick3d`.
+A click chooses a part and `Delete` deletes it. On a touch screen a tap on the chosen part changes between arrows, rings and knobs. Walking and the camera work as always. While a player builds, clicks do not run `onClick3d`.
 
 | Function | What it does |
 | --- | --- |

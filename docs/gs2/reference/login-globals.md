@@ -7,7 +7,7 @@ The Login server's weapons stay with the player on every server, and each one ha
 ## Contents
 
 - [Names](#names)
-- [Your own window](#your-own-window): [replaceWith](#replacewithweapon), [setKeyEnabled](#setkeyenabledenabled)
+- [Your own window](#your-own-window): [replaceWith](#replacewithweapon), [setKeyEnabled](#setkeyenabledenabled), [setKey](#setkeykeycode)
 - [Opening windows](#opening-windows)
 - [F8 menu](#f8-menu): [addEntry](#addentryid-title-weapon-icon), [removeEntry](#removeentryid)
 - [Shared functions](#shared-functions)
@@ -16,7 +16,7 @@ The Login server's weapons stay with the player on every server, and each one ha
 
 ## Names
 
-| Name | Window | Key | Weapon |
+| Name | Window | Standard key | Weapon |
 | --- | --- | --- | --- |
 | `GlobalLog` | Log | F2 | `-Desktop/Log` |
 | `GlobalOptions` | Options | F3 | `-Desktop/Options` |
@@ -30,6 +30,8 @@ The Login server's weapons stay with the player on every server, and each one ha
 | `GlobalChat` | Global chat (accounts only) | | `-Desktop/Chat` |
 | `GlobalForums` | Forums | | `-Desktop/Forums` |
 | `GlobalInstaller` | Install packages | | `-Desktop/Installer` |
+
+Players choose other keys in the options under Keys.
 
 Phones have none of them, and guests have no `GlobalChat`, so check first:
 
@@ -99,6 +101,19 @@ function onCreated() {
 
 For a chat bar of your own, use [`GlobalChatBar.replaceWith(this.name)`](#replacewithweapon) and `onOpenGlobalChatBar()`.
 
+### setKey(keycode)
+
+A function of the Login server's scripts, not of the client. The windows with a key have it. The window opens with that key until the player joins another server; `setKey(0)` gives the player's own key back. It returns `false`, and changes nothing, for a key that cannot be used: Escape, Enter, Shift, Ctrl, Alt, Delete, the Windows keys, F4, F12, the key of the options for another window, and a key the server already gave to another window.
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  // 74 is J.
+  if (GlobalPlayerlist != null)
+    GlobalPlayerlist.setKey(74);
+}
+```
+
 ## Opening windows
 
 | Call | Does |
@@ -160,11 +175,17 @@ Removes a button. The standard ones are `news`, `players`, `chat`, `forums`, `rc
 | `setconstants_enablefeatures()`, `setconstants_showstats()` | Sets the `EF_` and `STATS_` constants |
 | `invokeKey(pressed, keycode)` | Presses or releases a key |
 | `getControlBinding(action, slot)`, `setControlBinding(action, slot, keycode)` | The key of a control |
+| `windowKey(id)`, `ownWindowKey(id)`, `standardKey(id)` | The key a window opens with now, the one the player chose, and the standard one |
+| `setWindowKey(id, keycode)` | Saves the player's own key for a window |
+| `isFreeKey(id, keycode)` | Whether a window can have the key |
+| `isWindowKey(id, keycode)` | Whether the key opens the window |
 | `setFullscreen(on)` | Full screen or a window |
 | `getFrameTick()`, `setFrameTick(tick)` | The time between frames |
 | `setTextEditText(control, text)` | The text of an edit field |
 | `warpLogin()` | Restarts the game at the Login server |
 | `getWorldsFunctions()` | The names of the functions |
+
+The `id` of a window is `log`, `options`, `position`, `rc`, `players`, `serverlist` or `chatbar`.
 
 ## See also
 
