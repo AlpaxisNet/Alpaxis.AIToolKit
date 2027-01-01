@@ -95,6 +95,14 @@ Three tiles are blocking, two are chairs, a block of 16 by 8 is water, and all o
 
 An own type does what the built-in type after its `like` does, has its own speed, and gives scripts its own name.
 
+**On which layer.** From client 7.048 chairs, beds, water, lava and swamp work on every layer, for a player at the height of that layer. Older clients look at layer 0 alone.
+
+- A player on the ground (`z2` 0) meets all layers without `above`. The lowest layer whose tile has a type other than `walkable` counts, so a chair on layer 1 over a floor on layer 0 is a seat.
+- A player with a `z2` above 0 meets only layers with exactly that height in `above`. On a bridge of height 1 over a lake nobody swims, and a bed under the bridge lets only those below it sleep.
+- Things without a player, such as dropped items, free horses and `tiletype(x, y)` in scripts, go by layer 0.
+
+**Cliffs to jump down.** Make the top row of a wall `jump_stone` and its other rows `blocking`. A player who keeps walking down against it leaps 7 tiles down, which clears a wall of up to five rows. From below the wall stops them, because its lowest row is `blocking`. Cliffs belong on layer 0.
+
 **Walking speed.** At a place counts the lowest layer whose tile has a speed other than 1 or a type other than `walkable`, so mud under a bridge also slows players on the bridge. The speed counts for the default movement, also on a horse.
 
 ## Starting from a built-in tileset

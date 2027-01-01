@@ -4,6 +4,7 @@ The text format for levels: tiles in any number of layers, links, signs, chests,
 
 - [The file](#the-file)
 - [Settings](#settings)
+- [Signs](#signs)
 - [Named spots](#named-spots)
 - [Named areas](#named-areas)
 - [Roads and walls](#roads-and-walls)
@@ -124,6 +125,23 @@ function onNight() {
 On the server this changes the level for everyone in it and for those who come later, until the level is loaded again. On the client it changes it for that player only. The later of the two counts. The file stays as it is.
 
 On a map `level` is the whole map, for these as for everything else in scripts, so the three names read and change the map's [`defaults`](apm-maps.md#settings-of-a-map). A level or zone with a value of its own keeps it. A [zone](apm-maps.md#zones) can be changed by its name. Only on the client is `player.level` the single level the player is in, so `player.level.music` is what plays there. See [Level scripting](../reference/level-scripting.md).
+
+## Signs
+
+```
+sign x=10 y=12:
+	Welcome!
+	Take a seat by the waterfall, or have a picnic.
+end
+```
+
+From client 7.048:
+
+- The text types itself out, 40 letters in a second. A key shows the whole page at once, and the next key turns the page or closes the sign.
+- A line that is too long goes on in the next line, between two words, so nobody has to count letters. Only a word wider than the whole board is cut.
+- Line breaks in the text stay where they are. An empty line stays empty.
+- The board has room for three lines of 352 pixels, and longer texts get further pages.
+- Texts of `say2` and of signs in `.nw` levels are shown in the same way.
 
 ## Named spots
 

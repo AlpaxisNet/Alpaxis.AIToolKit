@@ -60,6 +60,8 @@ function onTimeOut() {
 | `0` (default) | under every layer whose `z2` is above 0 | the ground layers block as usual |
 | above `0` | over every layer whose `z2` is **not above** it | only the tiles of the layers whose `z2` **equals** it block |
 
+From client 7.048 chairs, beds, water, lava and swamp follow the same rule as walls, see [On which layer](../formats/apt-tilesets.md#types-of-tiles).
+
 Set it on your own player. The other players receive it, so they see you over or under the layers too (they need the layer's `z2` set on their own client, as every client running the same script has).
 
 Raise it when the player climbs onto a layer, lower it when they come down. In an NPC placed on the stairs:
