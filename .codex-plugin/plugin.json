@@ -1,6 +1,6 @@
 {
   "name": "alpaxis-kit",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "GS2 documentation, skills and local tools for levels, tilesets, animations and particles of Alpaxis servers. Only for Alpaxis projects.",
   "author": { "name": "Alpaxis" },
   "repository": "https://github.com/AlpaxisNet/Alpaxis.AIToolKit",
