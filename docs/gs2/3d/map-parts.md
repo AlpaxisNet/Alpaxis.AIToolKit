@@ -386,6 +386,8 @@ A change is sent to everybody at once.
 | `mover` | no | the player whose client moves the part now, `null` while the server does | | `if (part.mover == player) part.color = "#40ff40";` |
 | `steerx`, `steery` | no | what the player who drives the part does: to the right (`steerx`) and ahead (`steery`), for brake lights or the sound of an engine | from `-1` to `1`; `0` without a driver | `if (part.steery < 0) lamp.light = 6;` |
 | `mass` | yes | kilograms; above 0 the part falls and can be pushed, see [Physics](map-land-and-physics.md#physics) | below 0 counts as 0 | `part.mass = 10;` |
+| `grab` | yes | whether players with a headset can take the part into a hand, see [Taking parts](vr-server.md#taking-parts) | `true` or `false` | `part.grab = true;` |
+| `gripat`, `gripturn` | yes | where the part is in the hand that takes it, in meters, and how it is turned there, in degrees | `"x,y,z"`; `""` for as it was to the hand | `part.gripturn = "0,0,90";` |
 | `speedx`, `speedy`, `speedz` | yes | the speed in meters a second; 0 without a mass | nothing changes without a mass | `part.speedz = 6;` |
 | `material` | yes | what the part is made of; on a model it lies over the model's own pictures, so a hill made elsewhere gets grass with `grass`: `wood`, `brick`, `grass`, `metal`, `glass`, `neon`, `water`, or `""` | any other text means its color alone, or the model's own materials | `part.material = "brick";` |
 | `materials` | yes | what a model changes on the materials of its file: colors, pictures, shine, see [Materials of a model](../formats/a3d-maps.md#materials-of-a-model) | `""` for nothing; materials the file does not have change nothing | `part.materials = "Body:#c02020;Sign:sign.png";` |
@@ -393,7 +395,7 @@ A change is sent to everybody at once.
 | `holds` | yes | whether `animation` plays once and stays at its end; set `animation` to another one, such as `close`, to go on | `false` without a change | `lid.holds = true;` |
 | `holder3d` | no | the player or the part this part hangs on, `null` for none | | `if (part.holder3d == player) part.detach3d();` |
 | `exists` | no | whether the part is still in the map | | `if (!this.block.exists) return;` |
-| `kind` | no | `model`, `box`, `ball`, `cylinder`, `plane`, `wedge`, `cone` or `decal` | | `if (part.kind == "box") count++;` |
+| `kind` | no | `model`, `box`, `ball`, `cylinder`, `plane`, `wedge`, `cone` or `decal`; `prism` and `corner` are a `model` | | `if (part.kind == "box") count++;` |
 | `file` | no | the file of a model, `""` for a shape | | `echo(part.file);` |
 | `name` | yes | the name by which `find3d` finds the part, `""` for none | a name another part has changes nothing | `part.name = "crate_1";` |
 | `group` | yes | the group the part belongs to, `""` for none | | `part.group = "forest";` |
@@ -510,6 +512,8 @@ for (temp.part : near3d(0, 5, 0, 20)) {
 
 Only scripts of the server see these values. They are not sent to the players.
 
+A value can also be written in the map file, as `my.speed=12`; then it is `part.speed` in the scripts of the server and of the client. See [Values of your own](../formats/a3d-maps.md#values-of-your-own) of the format, client 7.048 and later.
+
 ## Scripts and classes on parts
 
 A part in the map file can have a script or a class, see [the format](../formats/a3d-maps.md#parts). There `this` is the part:
@@ -529,6 +533,7 @@ end
 - A script can give any part a class: `part.join("lift")`. Then `onCreated` of the class runs for the part a moment later.
 - Timers of parts wait while nobody is in the map, unless the server option `holdidlelevelnpcs` is `false`.
 - The script ends when the part is deleted and when the server unloads or replaces the map.
+- When the `.a3d` file of a map is uploaded again, its players stay where they are and see the new map. It starts as the file says: parts that scripts added and changes they made are gone, so a script that builds something builds it again in `onLevelFileUpdated(filename)`, which every database NPC gets. A changed `.glb` is used for what players walk on as soon as it is uploaded.
 - All of this is server side. The script of a part has no client side; use a weapon or an NPC with [client functions](map-clientside.md).
 
 ## Movement

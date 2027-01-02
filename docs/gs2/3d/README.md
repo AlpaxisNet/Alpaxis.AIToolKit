@@ -26,6 +26,7 @@ There are two ways to work in 3D:
 - [Client scripts in 3D maps](map-clientside.md) - Effects, markers and parts that only one player sees, layers of animations, own vehicles.
 - [The own character, other players and shared values (client)](map-client-character.md) - `body3d()`, `camera3d()`, `players3d()`, `share3d` and `signal3d`.
 - [Screens, videos and cameras (client)](map-client-screens.md) - `showgui3d`, videos and web pages in the map, `addcamera3d`, mirrors and portals.
+- VR: [players with a headset (client)](vr-client.md), [what others see and taking parts (server)](vr-server.md) - Head, hands, buttons, panels in the room, `grab=yes`; no script is needed to play a map in a headset.
 - [Camera shots](../reference/camera-shots.md#on-3d-maps) and [NPCs that walk by themselves](../reference/npc-behaviour.md) work on 3D maps too.
 - [Shaders on parts](../reference/client-shaders.md#parts-of-3d-maps) and [mouse capture](../reference/mouse-capture.md).
 
@@ -55,14 +56,15 @@ Scenes and engine objects:
 | GameServer 1.0.168 | Flying, `onPlayerJumps3d`, `onPlayerLands3d`; `lightcone`, `lightshadows`, `shadows=yes` on spot lights; `saturation`, `contrast`, `brightness`, `tint`, `fov` and `sky` in `look3d` |
 | GameServer 1.0.173 and client 7.045 | [Meshes made by scripts](map-meshes.md), `player.check3d`; others see the direction that `body3d().up3d` sets |
 | Client 7.045 and the GameServer that belongs to it | `body3d()`, `camera3d()`, `players3d()`, shared values and signals, layers of animations, `reach3d`, `gaze3d`, screens, cameras, mirrors and portals, vehicles of the client; `player.shoot3d`, `player.delay3d`, `driving`, `movedby`, `hitgroup`, `hits3d`, `sweepball3d`, `sweepbox3d`, `hide3d`, `show3d`, `player.body3d` and [bodies](../formats/a3d-maps.md#bodies) of characters, sprinting, `reflections`, cloth and hair that swing, [shader files](../formats/apshader-files.md) |
+| Client 7.048 and the GameServer that belongs to it | [VR](vr-client.md), `grab`, `gripat`, `gripturn`, `player.vrteleport3d`; the shapes `prism` and `corner`, [`my.` values](../formats/a3d-maps.md#values-of-your-own) of parts; players stay in a map whose file is uploaded again |
 
-**A server can run an older one**: ask which version it has before you use the names above. In client scripts, check `if (gameversion > 7.0425)` before you use a name of 7.043 and `if (gameversion > 7.0445)` for one of 7.045; comparing with `== 7.043` or `>= 7.043` can fail, because the number is not exact.
+**A server can run an older one**: ask which version it has before you use the names above. In client scripts, check `if (gameversion > 7.0425)` before you use a name of 7.043 and `if (gameversion > 7.0445)` for one of 7.045 and `if (gameversion > 7.0475)` for one of 7.048; comparing with `== 7.043` or `>= 7.043` can fail, because the number is not exact.
 
 In the events of 7.045 the first parameter of `onShareLimit3d`, and the second one of `onShared3d` and `onSignal3d`, is called `key`, and so is the first of `onPlayerShares3d` and `onPlayerSignals3d`. A parameter called `name` would read the name of the object the script belongs to.
 
 ## What was checked
 
-For 3D maps, every name of client 7.043 on these pages was compared with the names that the server and the client register, and the example scripts were run through the compiler. The names of client 7.045 follow the documentation of that client; they have not been compared yet.
+For 3D maps, every name of client 7.043 on these pages was compared with the names that the server and the client register, and the example scripts were run through the compiler. The names of client 7.045 and 7.048 follow the documentation of those clients; they have not been compared yet.
 
 Marks on the pages about scenes:
 

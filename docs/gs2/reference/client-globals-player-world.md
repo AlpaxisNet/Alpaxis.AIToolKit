@@ -25,7 +25,7 @@ These functions use the **current player** unless the entry says "main player". 
 | `findani(name)` | Finds a loaded animation by name. | object (the animation) or `0` |
 | `setgender(text)` | `male` (any case) makes the player male; any other text makes it female. Current player only if it is a server player. | none |
 | `sethead(file)` | Sets the head image of the current player. | none |
-| `setskincolor(c)`, `setcoatcolor(c)`, `setsleevecolor(c)`, `setshoecolor(c)`, `setbeltcolor(c)` | Set the colour slots 0 (skin), 1 (coat), 2 (sleeves), 3 (shoes), 4 (belt) of the current player. `c` is a colour name or a number text. | none |
+| `setskincolor(c)`, `setcoatcolor(c)`, `setsleevecolor(c)`, `setshoecolor(c)`, `setbeltcolor(c)` | Set the colour slots 0 (skin), 1 (coat), 2 (sleeves), 3 (shoes), 4 (belt) of the current player. `c` is a colour name, a number text or, from client 7.048, [`#rrggbb`](server-objects-player.md#hex-colors). | none |
 | `setsword(image, power)` | Sets the **main player**'s sword. The power is set before the image. | none |
 | `setshield(image, power)` | Same for the shield. | none |
 | `setletters(text)` | Sets the "letters" text of the main player (only for a player object). | none |

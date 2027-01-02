@@ -67,11 +67,17 @@ Scripts of the server reach a player through these functions. They give `false` 
 | `player.view3d("first")` | shows the world from the eyes of the character; `player.view3d("free")` from behind it, `player.view3d()` is as the map says again |
 | `player.crouch3d(allowed)` | `false` forbids this player to crouch, `true` allows it, also in a map with `crouch=no`; `player.crouch3d()` is as the map says again |
 | `player.crouches3d()` | whether the player crouches now |
+| `player.vrteleport3d(allowed)` | `false` forbids this player to [jump from place to place](vr-server.md#jumping-from-place-to-place) with a headset, `true` allows it, also in a map with `vrteleport=no`; `player.vrteleport3d()` is as the map says again |
+| `player.vractive`, `player.vrhead()`, `player.vrhand(hand)` | whether the player sees the map in a headset, and where head and hands are, see [VR](vr-server.md#scripts) |
 | `player.fly3d(flies)` | `true` lets this player fly, `false` ends it; it works in every map, also without `fly=yes` |
 | `player.flies3d()` | whether the player flies now |
 | `player.fell3d()` | how many meters deep the player fell before the last landing |
 | `player.shoot3d(x, y, z, tox, toy, toz, radius, group)` | what a shot of this player meets first, a part or another player, see [Shots](#shots) |
 | `player.delay3d` | how many seconds a message needs to this player's client and back, as the server measured it; `0` while it is not known. Read only |
+
+Chat is the same as in 2D levels: what a player says shows over the head, and the NPCs of the 3D map get `onPlayerChats(message)`. `player.enable3d("other.a3d")` also takes a player who is in a 3D map to another one.
+
+Players with a headset see the map in virtual reality without a script, from client 7.048: [VR on the server](vr-server.md) and [on the client](vr-client.md).
 
 Who crouches fits under things that are too low to stand, and stays down until there is room. Crouching needs GameServer 1.0.167 and client 7.043 or newer.
 
@@ -224,6 +230,7 @@ function onPlayerClicks3d() {
 - The bones of an own model are found by their usual names, also with the prefixes modeling programs add. For other names the [character](../formats/a3d-maps.md#characters) says which node it is, with `hand=`, `lefthand=`, `head=` and `chest=`. Without the node the part is where the usual figure has the bone.
 - A player who sees from the eyes of the character has what is in the hands before the view, on the right or on the left below the middle. What is on the head and the chest is not drawn then.
 - While a part hangs on something it is not solid, does not fall, and `ray3d`, `aim3d` and clicks go through it. `solid` and `mass` keep their values and count again after `detach3d`. Its joints are taken away.
+- A part with `grab=yes` that a player with a headset took by hand hangs the same way, with two differences: writing `x`, `y`, `z` or a turn, `move3d` and `turn3d` take it out of the hand, and it stays where it was last when the player goes. `onPlayerGrabs3d(hand)` and `onPlayerDrops3d(hand)` run in its script, see [Taking parts](vr-server.md#taking-parts).
 - `x`, `y`, `z` and the turns give the place at this moment, on a player that of the standing figure. Writing them, `move3d` and `turn3d` change nothing; call `attach3d` again for another place.
 - When the part that holds it is deleted, the part stays where it was, as after `detach3d`.
 - When the player goes to another level or offline, a part that a script added is deleted, with all parts that hang on it. A part of the map file is back where it was before it was attached. To leave it behind instead, call `detach3d()` in `onPlayerLeaves`.

@@ -139,10 +139,11 @@ function onQuestEnds() {
 | `onPlayerEntersArea(area)` | event for the player's weapons and the NPCs of the area's level when the player comes into an area, on both sides |
 | `onPlayerLeavesArea(area)` | the same when they leave it |
 
-An area has `name`, `x`, `y`, `width`, `height` and `active`. On a map, `x` and `y` are in the tiles of the map.
+An area has `name`, `x`, `y`, `width`, `height`, `z2` and `active`. On a map, `x` and `y` are in the tiles of the map.
 
 - The server can write all but `name`. The change reaches everyone in the level and those who come later, until the level is loaded again. The file stays as it is.
 - An area with `active = false` has nobody in it: whoever was inside leaves it, and comes in again when it is switched on.
+- `z2` is the height among the [tile layers](tile-layers.md#links-and-npcs-on-a-layer) at which the area counts, a whole number from 0 to 200, or -1 for none: then it counts at every height. Only players whose `player.z2` is the same are in an area with a `z2`. So a change of `player.z2` or of the area's `z2` can bring a player into it or out of it, with the same events. Writing -1 takes it away. Client 7.048 and GameServer 1.0.239 or newer.
 - On the client an area is read only.
 - A player who leaves the level or the server leaves its areas too, with the event on the server. On the client the events are for the own player only.
 - `findarea` of a map looks in the levels that are loaded; on the client, in those the player has been sent.

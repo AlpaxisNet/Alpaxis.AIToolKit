@@ -114,6 +114,23 @@ function onActionServerSide(cmd) {
 
 Color names accepted when assigning a color (`colors[i] = ...`, `setskincolor`): the 20 Alpaxis names (`white`, `yellow`, `orange`, `pink`, `red`, `darkred`, `lightgreen`, `green`, `darkgreen`, `lightblue`, `blue`, `darkblue`, `brown`, `cynober`, `purple`, `darkpurple`, `lightgray`, `gray`, `black`, `transparent`, matched with exact case) then the HTML names (`silver`, `maroon`, `fuchsia`, `lime`, `olive`, `navy`, `teal`, `aqua`, ... matched without case, index +20). A number is the color index and is clamped to the valid range; text that is not a name is read as the number it starts with.
 
+### Hex colors
+
+From client 7.048 and the GameServer that belongs to it. The colors of a character (`colors[0]` skin, `[1]` coat, `[2]` sleeves, `[3]` shoes, `[4]` belt) take any color as `"#rrggbb"`, besides the names and numbers:
+
+```gs2
+function onPlayerEnters() {
+  player.colors[1] = "#ff8800";
+  player.colors[2] = "orange";
+  player.setbeltcolor("#3060c0");
+}
+```
+
+- It works the same for players, NPCs and, on the client, animations of show images, and for `setskincolor`, `setcoatcolor`, `setsleevecolor`, `setshoecolor` and `setbeltcolor`.
+- Reading gives the number of a color set by name or number, as before, and the text `#rrggbb` in small letters for one set that way.
+- The code has exactly six hex digits. Any other text that begins with `#` is no color.
+- The color is kept in the account of the player and in the files of the NPCs.
+
 ## Health, items and counters
 
 | Member | Kind | Behaviour |

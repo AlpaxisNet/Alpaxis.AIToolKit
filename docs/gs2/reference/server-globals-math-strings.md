@@ -163,6 +163,13 @@ requestsql("select * from t where name = '" @ temp.safe @ "'", true);
 
 `findpathinarray` is implemented.
 
+## Variables by path
+
+| Function | What it does |
+| --- | --- |
+| `getflagkeys(path)` | The names of the variables that start with a path, without the path and sorted; those that are numbers come as numbers: `getflagkeys(this.quest_)`. |
+| `copystrings(from, to)` | Copies every variable whose name starts with the first path to the second path, with the rest of its name: after `copystrings(this.room_, thiso.room_)` the value of `this.room_1` is in `thiso.room_1` too. |
+
 ## Encoding, hashes and crypto
 
 | Signature | Returns | Behaviour |

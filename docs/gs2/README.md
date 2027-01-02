@@ -28,6 +28,8 @@ It should stay separate from server-specific documentation. Do not document the 
 - [Names that changed in client 7.022](reference/renamed-names.md) - `gameversion`, `GameControl`, `$pref::game::*` and the others.
 - [Level scripting](reference/level-scripting.md) - Named spots, areas, zones, marks on the map, music, light and weather of `.apx` levels, points and events of `.apa` animations.
 - [Roads and walls](reference/roads-and-walls.md), [NPCs that walk by themselves](reference/npc-behaviour.md) and [Camera shots](reference/camera-shots.md) - From client 7.045: surfaces and walls at a height, patrols and guards in one call, a camera that goes from shot to shot.
+- VR from client 7.048: [client](3d/vr-client.md) and [server](3d/vr-server.md) - 3D maps in a headset: head, hands, buttons, panels in the room, parts that players take.
+- [Fonts of a server](reference/fonts.md) and [NPC files](formats/npc-files.md) - Own `.ttf` fonts; how the server keeps its NPCs.
 - [What client scripts may not do](reference/client-restrictions.md) - Links, files and web requests since client 7.038.
 - [Asset file formats](formats/README.md) - `.apx`, `.apa`, `.apm`, `.apt`, `.apu`, `.a3d` and `.apshader`, and the older `.nw` levels and `.gmap` files, with recipes to author them by hand or tool.
 - [Reference](reference/) - API references, events, GUI controls and layout patterns, GUI profiles and styling, particle engine, advanced features, and the machine-readable definitions database.

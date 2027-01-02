@@ -83,7 +83,7 @@ Where the `this.` variables of an object come back after a restart depends on wh
 
 | Object | `this.` variables after a server restart |
 | --- | --- |
-| Database NPC (`npcs/npc*.txt`) | **kept**, stored as `FLAG` lines in the NPC file |
+| Database NPC (`npcs/npc*.txt`) | **kept**, stored in the block `variables:` of the [NPC file](../formats/npc-files.md), in older files as `FLAG` lines |
 | Weapon (server part) | **lost** (reset on NPC-Server restart) |
 | Level NPC | **lost**; NPCs put by a script and kept by `putnpcs` keep theirs |
 | Class instance | follows the object that joined it |

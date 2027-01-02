@@ -16,6 +16,7 @@ is in the [GS2 overview](../README.md).
 | 3D maps | `.a3d` (`APXWORLD 1`) | [3D maps (.a3d)](a3d-maps.md) | Models, shapes, land, lights, characters and scripts of a world in 3D. Client 7.043 and newer. |
 | Shaders | `.apshader` (`APXSHADER 1`) | [Shader files (.apshader)](apshader-files.md) | How the graphics card draws an image, a control, a particle, the view or a part of a 3D map, in GLSL, with values that editors and scripts set. From client 7.045. |
 | Update packages | `.apu` (`APXPACKAGE 1`) | [Update packages](../reference/update-packages.md#the-apu-file) | Files that players' clients fetch ahead. |
+| NPC files | `npcs/npc*.txt`, `putnpcs/*.npcs` (`APXNPCS 2`) | [NPC files](npc-files.md) | How the server keeps its database NPCs and the NPCs that scripts put into levels. |
 | NW level | `.nw` (header `GLEVNW01`) | [NW levels](nw-levels.md) | The text level format: a 64 x 64 tile board (2 characters per tile), links, signs, chests, baddies and NPCs with their scripts. The [tools](../../tools/README.md) of this kit read and write it. |
 | Binary levels | `.graal` (`GR-V1.05`), `.zelda` (`Z3-V1.04`) | [NW levels](nw-levels.md#binary-graal-and-zelda) | The classic binary level formats: layout of header, packed tiles, links, baddies, NPCs, chests and signs. |
 | Tiled levels | `.tmx` | [NW levels](nw-levels.md#tiled-tmx-levels) | Tiled editor XML maps, read by the server for tooling and levels beyond 64 x 64. |

@@ -89,7 +89,7 @@ With `itemclassnpcs` on, a dropped item becomes an NPC that joins the class `rup
 | `disableitemdropping` | `false` | Whether players are kept from dropping their own items onto the level. |
 | `dropitemsdead` | `true` | Whether a player who dies drops some of its rupees, arrows and bombs. |
 | `itemclassnpcs` | `true` | Whether a dropped item becomes an NPC of the class that is named like the item (rupees, bombs, darts, heart), when the server has such a class. Off: items lie in the level. |
-| `itemdropevents` | `false` | Whether a dropped item calls the Control-NPC's onItemDrop(level, x, y, itemname) instead of lying in the level. |
+| `itemdropevents` | `false` | Whether a dropped item calls the Control-NPC's onItemDrop(level, x, y, itemname, z2) instead of lying in the level. `z2` is the height among the tile layers of the player who dropped it, 0 for the ground (from GameServer 1.0.239). |
 | `itemdropeventsonlyforrupees` | `false` | Whether itemdropevents applies to rupees only; other items lie in the level as without it. |
 | `maxdeathrupees` | `50` | The most rupees a dying player drops. |
 | `mindeathrupees` | `1` | The fewest rupees a dying player drops, when it has them. |
@@ -253,6 +253,8 @@ From the GameServer that belongs to client 7.045. These lines stand in `config/a
 | --- | --- | --- |
 | `g3dscene` | empty | The [3D map](../formats/a3d-maps.md) (`.a3d`) or older [scene](../3d/scenes-and-assets.md) given to new 3D connections. **(admin)** |
 | `disable3d` | `false` | Turns off [the 3D view](../3d/scenes-and-assets.md#switching-to-the-3d-view): no client gets a 3D connection. |
+| `disablevr` | `false` | Turns off [virtual reality](../3d/vr-server.md): players cannot see the 3D maps in a headset. Counts for a player from the next time the map is sent. |
+| `disablevrteleport` | `false` | Players with a headset cannot [jump from place to place](../3d/vr-server.md#jumping-from-place-to-place) and walk instead, whatever they chose and whatever a map or script says. Counts for a player from the next time the map is sent. |
 | `nofoldersconfig` | `false` | Whether `config/foldersconfig.txt` is ignored. The server then finds files anywhere below `levels/` and in the `sharefolder` folders. **(admin)** |
 | `personaluploadmaxsize` | `20000000` | The largest file a player may upload into its personal folder, in bytes (by default the client's own limit). |
 | `rcmaxuploadsize` | `150` | The largest file an RC may upload, in MB. **(admin)** |

@@ -39,6 +39,7 @@ To change a finished level, use it as `"base"` in a recipe, so everything you do
 
 - The player is 2 x 2 tiles, so doors and paths need 2 free tiles. The art of a house has to allow for that.
 - A blocking tile on **any** layer stops the player, so a roof to walk under needs walkable tiles on its upper layer.
+- In an `.apx` level `above=yes` puts a layer over the players, `blocks=no` leaves it under them without walls, and `z2` on a link, an NPC or an area limits it to players at that height, such as on a bridge (the last two from client 7.048).
 - The server only knows the walls of type 0. In a type 1 level, ask `onwall`, `onwater` and `tiletype` on the client side.
 - A gmap should use one tileset: the client draws the whole screen with the tileset of the level the player stands in.
 - Links need a size, a target that exists, and an arrival point that is not inside a wall. The checker tests all three.

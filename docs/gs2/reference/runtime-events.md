@@ -22,7 +22,7 @@ The word **unverified** marks a rule that has not been confirmed.
 Scripts load in this order at start:
 
 1. **Classes** are loaded (`onClassLoaded` after each).
-2. **Database NPCs** (`npcs/npc*.txt`): all are created first in ID order, their `this.` variables loaded from FLAG lines, then
+2. **Database NPCs** (`npcs/npc*.txt`): all are created first in ID order, their `this.` variables loaded from their [files](../formats/npc-files.md), then
    **every** NPC gets `onCreated`, then **every** NPC gets `onInitialized`.
 3. **Weapons**: each weapon's server part gets `onCreated` as it loads. A weapon whose text, time and checksum did not change is not
    reloaded.

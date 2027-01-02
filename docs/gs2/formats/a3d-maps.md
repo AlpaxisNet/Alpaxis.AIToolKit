@@ -17,7 +17,7 @@ model windmill file=windmill.glb at=-8,12,0 animation=turning
 spot start at=0,0,0
 ```
 
-Name such a file like a level: in the server option `g3dscene` or in `player.enable3d("harbor.a3d")`.
+Name such a file like a level: in the server option `g3dscene` or in `player.enable3d("harbor.a3d")`. Upload a changed file again and the players in the map stay and see the new one.
 
 - X and Y are the ground, Z is up, one unit is one meter.
 - Values with three numbers are X, Y and Z, divided by commas.
@@ -36,6 +36,8 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `plane` | a flat piece, `size` has two numbers | its middle |
 | `wedge` | a ramp: flat below, full height at +Y and nothing at -Y, so with `turn=0` one walks up towards +Y | the middle of the box around it |
 | `cone` | a cone with its round base below and its tip above | the middle of the box around it |
+| `prism` | a standing shape with `sides=6` flat sides, from 3 to 16: a triangle, a hexagon, an octagon; one of its corners points to +Y. Client 7.048 and later | the middle |
+| `corner` | two walls that meet at an angle, [below](#corners). Client 7.048 and later | the middle of the box around it |
 | `decal` | the `picture` on the surfaces of all visible parts in its box, as seen from its +Z; it stops nothing | the middle of that box |
 
 | Named value | Default | Meaning |
@@ -64,6 +66,8 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `label`, `labelcolor` | none, `#ffffff` | a text above the part, one line of at most 200 characters, and its color |
 | `prompt`, `promptkey`, `promptreach` | none, `E`, `3` | what a player near the part can do with it, one line of at most 60 characters, the key for it (a letter or a digit) and from how many meters away; its script gets `onPrompt3d()` |
 | `mass` | `0` | kilograms; above 0 the part falls and can be pushed, see [Physics](../3d/map-land-and-physics.md#physics) |
+| `grab` | `no` | `yes` lets players with a headset take the part into a hand, without a script (client 7.048 and later); its script gets `onPlayerGrabs3d(hand)` and `onPlayerDrops3d(hand)`, see [Taking parts](../3d/vr-server.md#taking-parts) |
+| `gripat`, `gripturn` | as it was to the hand | where the part is in the hand that takes it, `x,y,z` in meters from the grip (X right, Y ahead, Z up), and how it is turned there, in degrees |
 | `drive`, `drivepower` | `0`, `8` | for a part with a mass that players drive: its top speed in meters a second, and how fast it gets faster, in meters a second each second; see [Seats and vehicles](../3d/map-players.md#seats-and-vehicles) |
 | `driving` | as the map says | who moves the part while a player drives it: `driver`, `server` or `unchecked`; see [Who moves a vehicle](../3d/map-players.md#who-moves-a-vehicle) |
 | `movedby` | as the map says | who moves a part with a mass that nobody drives: `player`, `server` or `unchecked`; see [Who moves a loose part](../3d/map-players.md#who-moves-a-loose-part) |
@@ -76,6 +80,7 @@ Name such a file like a level: in the server option `g3dscene` or in `player.ena
 | `holds` | `no` | with `yes` the animation plays once and stays at its end, such as a lid that opens |
 | `group` | none | the group the part belongs to, such as `village/house_1`; a `/` stands between a group and one inside of it |
 | `class` | none | a class of the server that the part joins |
+| `my.<name>` | none | a value of your own for scripts, such as `my.isRoad=yes my.speed=12 my.owner="Bob"`, [below](#values-of-your-own) |
 
 Players are not sent `group`, `class` and scripts; they are for the server.
 
@@ -94,6 +99,40 @@ end
 
 - `this` is the part, with the functions and properties of [Parts of 3D maps](../3d/map-parts.md). The script runs on the server.
 - `class` lets many parts share one script. The part's own script comes first. When there is no such class, the part is there without it and the server says so to the staff who edit scripts.
+
+### Values of your own
+Whatever scripts have to know of a part can be written in the map. A value `my.speed=12` is `part.speed` in the scripts of the server and of the client:
+
+```
+box road size=8,60,0.2 my.isRoad=yes my.speed=12 my.owner="Bob"
+```
+
+```gs2
+temp.road = find3d("road");
+if (temp.road.isRoad) player.chat = "At most" SPC temp.road.speed;
+```
+
+- `yes` and `true` are `1`, `no` and `false` are `0`; everything else is the number or the text as it is written.
+- A name has letters, digits and `_`, does not begin with a digit and is none that parts have already, such as `mass`. Write it in scripts with the same capital letters as in the map. A part has up to 32 of them, a text up to 200 characters.
+- A script can change them on its side; `save3d` writes them as they are then. Players get the values of the map. What the script of the server changes stays on the server.
+- Client 7.048 and later.
+
+### Corners
+`corner` is two walls of the same length that meet at their outer edges. Seen from above, with `turn=0`, one goes along +X and the other is turned from it toward +Y.
+
+```
+corner wall at=0,0,1.5 size=6,6,3 angle=120 thick=0.1 round=yes material=brick
+```
+
+| Named value | Default | Meaning |
+| --- | --- | --- |
+| `angle` | `90` | the degrees between the walls, from `15` to `165` |
+| `thick` | `0.2` | how thick the walls are, as a share of their length, up to `0.5`; `0` for sheets without a thickness, seen from both sides |
+| `round` | `no` | `yes` fills the inner corner with a curve |
+
+The longer side seen from above is as long as `size` says. The angle is as written while `size` is the same along X and Y. Players and other parts can stand between the walls; a corner with a `mass` counts as filled there.
+
+`prism` and `corner` are models with a name that says their shape, so scripts add them like other models: `add3d("*prism8.glb", x, y, z)`, `add3d("*corner_120_0.1_1.glb", x, y, z)` with the angle, the thickness and `1` for round.
 
 ## Hills
 `terrain` is a piece of land with hills. They are made from a number, so the file stays small and every player sees the same ones.
@@ -242,7 +281,7 @@ Scripts change how strong it is with [`look3d("reflections", 0.4)`](../3d/map-pa
 
 | Element | Named values |
 | --- | --- |
-| `settings` | `title`; `fov`, the view across in degrees; `ambient`, the light everywhere, `#737373` without one; `fog`, the color of the fog, which begins `fogstart` meters away (0) and hides everything from `fogend` meters on (300); `glow`, how much the brightest places shine onto what is around them (`0.6`, `0` for not at all); `creases`, how much corners and the ground around things are darkened (`1`, `0` for not at all; computers only); for the sky of a map without a `sky` line `skycolor`, its color above, `horizon`, its color at the horizon (the fog's with a `fog`), and `clouds`, how much of it they cover (`0.45`, from `0` to `1`); `rain`, `snow`, `wind`, `windturn` and `lightning`, the [weather](../3d/map-parts.md#look3dname-value), none without them; `saturation`, `contrast`, `brightness` and `tint`, the [colors of the finished picture](../3d/map-parts.md#look3dname-value); `fly=yes` and `flyspeed`, whether and how fast players [fly](../3d/map-parts.md); `cutaway`, how many meters around the line from the camera to the character walls are open, so that the camera sees through them instead of moving in front of them (`0`, not at all), with `cutawayedge` (`0.12`), the width of its rim, and `cutawaycolor` (`#1A1410`); `mirror`, the height of a wet road or a polished floor: players and all parts with a `mass`, with what hangs on them, are drawn a second time upside down below it (none), and are seen where the ground is see-through; `gravity`, `9.81` without one; `reflections` and `reflectat`, what metal and wet surfaces [reflect](#reflections); `driving`, [who moves the vehicles](../3d/map-players.md#who-moves-a-vehicle), `driver` without one; `movedby`, [who moves the loose parts](../3d/map-players.md#who-moves-a-loose-part), `player` without one; `rewind`, how many seconds back at most a [shot](../3d/map-players.md#shots) counts where the player saw the target (`0.25`, from `0` for not at all to `1`); how players walk, see [Players](../3d/map-players.md#players) |
+| `settings` | `title`; `fov`, the view across in degrees; `ambient`, the light everywhere, `#737373` without one; `fog`, the color of the fog, which begins `fogstart` meters away (0) and hides everything from `fogend` meters on (300); `glow`, how much the brightest places shine onto what is around them (`0.6`, `0` for not at all); `creases`, how much corners and the ground around things are darkened (`1`, `0` for not at all; computers only); for the sky of a map without a `sky` line `skycolor`, its color above, `horizon`, its color at the horizon (the fog's with a `fog`), and `clouds`, how much of it they cover (`0.45`, from `0` to `1`); `rain`, `snow`, `wind`, `windturn` and `lightning`, the [weather](../3d/map-parts.md#look3dname-value), none without them; `saturation`, `contrast`, `brightness` and `tint`, the [colors of the finished picture](../3d/map-parts.md#look3dname-value); `fly=yes` and `flyspeed`, whether and how fast players [fly](../3d/map-parts.md); `cutaway`, how many meters around the line from the camera to the character walls are open, so that the camera sees through them instead of moving in front of them (`0`, not at all), with `cutawayedge` (`0.12`), the width of its rim, and `cutawaycolor` (`#1A1410`); `mirror`, the height of a wet road or a polished floor: players and all parts with a `mass`, with what hangs on them, are drawn a second time upside down below it (none), and are seen where the ground is see-through; `gravity`, `9.81` without one; `reflections` and `reflectat`, what metal and wet surfaces [reflect](#reflections); `driving`, [who moves the vehicles](../3d/map-players.md#who-moves-a-vehicle), `driver` without one; `movedby`, [who moves the loose parts](../3d/map-players.md#who-moves-a-loose-part), `player` without one; `rewind`, how many seconds back at most a [shot](../3d/map-players.md#shots) counts where the player saw the target (`0.25`, from `0` for not at all to `1`); `vrteleport=no` for a map in which players with a headset cannot [jump from place to place](../3d/vr-server.md#jumping-from-place-to-place); how players walk, see [Players](../3d/map-players.md#players) |
 | `sun` | `angle`, its height in degrees (`45`); `turn`, the side it stands on, `0` is along Y; `color`; `power` (`1`); `shadows=no` for none |
 | `light` | `at`; `kind`, `point` or `spot`; `color`; `radius`, how far it reaches (`10`); `power` (`1`); for a spot `turn`, which shines straight down without one, and `angle`, its whole cone in degrees (`45`), and `shadows=yes` when what is in the cone throws shadows (the two nearest such lights do). The eight strongest lights near a part count for it |
 | `sky` | none; five or six pictures as values: back (-Y), right (+X), front (+Y), left (-X), up and down, each as it is seen from inside. The lower edge of up joins the upper edge of front, the upper edge of down its lower edge |

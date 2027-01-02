@@ -33,6 +33,7 @@ temp.near = this.level.findareanpcs(x, y, w, h);   // visible NPCs in a rectangl
 | `image` | RW | image; `setimg` also shows the NPC |
 | `visible` | RW | visibility |
 | `layer` | RW | draw layer as scripts number it; a negative write is ignored |
+| `z2` | RW | height among the [tile layers](tile-layers.md#links-and-npcs-on-a-layer) at which players meet the NPC and at which it is drawn, 0 to 200, `-1` for none (every height). From client 7.048 |
 | `dir`, `sprite`, `ani`, `aniparams`, `attr`, `colors`, `red`, `green`, `blue`, `alpha`, `mode`, `rotation`, `zoom`, `stretchx`, `stretchy` | RW | same members as a player (see [player](server-objects-player.md)); NPC values have **no limits** |
 | `attr` on a database NPC | RW | `attr[1]..attr[255]`; all of them are saved with the NPC (servers older than client 7.021 saved only the first 30) |
 | `chat` | RW | text shown above the NPC |

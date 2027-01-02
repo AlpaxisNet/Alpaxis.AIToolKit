@@ -102,6 +102,7 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `converttimetostring` | function | [Time and dates: functions](server-globals-time-files.md#functions) |
 | `convertutf8tolatin` | function | [Text](server-globals-math-strings.md#text) |
 | `copylevel` | function | [Changing files](server-globals-time-files.md#changing-files) |
+| `copystrings` | function | [Variables by path](server-globals-math-strings.md#variables-by-path) |
 | `cos` | function | [Compiled math built-ins](server-globals-math-strings.md#compiled-math-built-ins) |
 | `date` | function | [Time and dates: functions](server-globals-time-files.md#functions) |
 | `decompressfile` | function | [Changing files](server-globals-time-files.md#changing-files) |
@@ -165,6 +166,7 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `getdir` | function | [Compiled math built-ins](server-globals-math-strings.md#compiled-math-built-ins) |
 | `getextension` | function | [Escaping and file-name helpers](server-globals-math-strings.md#escaping-and-file-name-helpers) |
 | `getfilemodtime` | function | [Questions about files](server-globals-time-files.md#questions-about-files) |
+| `getflagkeys` | function | [Variables by path](server-globals-math-strings.md#variables-by-path) |
 | `getguildnick` | function | [Guilds](server-globals-game.md#guilds) |
 | `gethttprequest` | function | [Network functions](server-globals-data-network.md#network-functions) |
 | `gethttprequestforurl` | function | [Network functions](server-globals-data-network.md#network-functions) |
@@ -281,6 +283,7 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `onExploded` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onHeadChanges` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onInitialized` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
+| `onItemDrop` | event | [Events of the Control-NPC only](server-globals-events.md#events-of-the-control-npc-only) |
 | `onLevelFileUpdated` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
 | `onLoadedAccount` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
 | `onLoadedLevelNPCs` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
@@ -289,7 +292,9 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `onNpcWarped` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onPlayerChats` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onPlayerDies` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
+| `onPlayerDrops3d` | event | [VR on the server](../3d/vr-server.md#events) |
 | `onPlayerEnters` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
+| `onPlayerGrabs3d` | event | [VR on the server](../3d/vr-server.md#events) |
 | `onPlayerHurt` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onPlayerKilled` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
 | `onPlayerLanguageChanges` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
@@ -300,12 +305,15 @@ Names in lower case, alphabetical. The topic is the section of the page where th
 | `onPlayerNickChanges` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
 | `onPlayerTouchsMe` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onPlayerTouchsOther` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
+| `onPlayerVREnd` | event | [VR on the server](../3d/vr-server.md#events) |
+| `onPlayerVRStart` | event | [VR on the server](../3d/vr-server.md#events) |
 | `onPM` | event | [Events of the Control-NPC only](server-globals-events.md#events-of-the-control-npc-only) |
 | `onRCChat` | event | [Events of the Control-NPC only](server-globals-events.md#events-of-the-control-npc-only) |
 | `onReceiveText` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onRemoteControlLogin` | event | [Login and logout events](server-globals-events.md#login-and-logout-events) |
 | `onServerListConnect` | event | [Events of the Control-NPC only](server-globals-events.md#events-of-the-control-npc-only) |
 | `onServerListerConnect` | event | [Server-wide events](server-globals-events.md#server-wide-events) |
+| `onServerUpdatePushed` | event | [Events of the Control-NPC only](server-globals-events.md#events-of-the-control-npc-only) |
 | `onSwordChanges` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onTimeout` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
 | `onUpdateAni` | event | [Events raised per object](server-globals-events.md#events-raised-per-object) |
@@ -462,7 +470,7 @@ Names that the NPC-Server help lists (as recorded in the game server's generated
 | `sqrt(x)` | No such global. Use `x ^ 0.5`. |
 | `pow(x, y)` | GS1 only; not available in GS2. Use `x ^ y`. |
 | `base64urlencode`, `base64urldecode` | Not registered. Only `base64encode` and `base64decode` exist. The exact help names of the URL-safe variants were not found on this machine (unverified). |
-| `setactivelanguage`, `getactivelanguage`, `getstring`, `copystrings`, `loadtranslation` | Not implemented. `_()` returns its text because the server has no translation provider. |
+| `setactivelanguage`, `getactivelanguage`, `getstring`, `loadtranslation` | Not implemented. `_()` returns its text because the server has no translation provider. |
 | `eval`, `calljavascript` | Not implemented. |
 | `compilescriptstream`, `generatescriptstream` | Not implemented. |
 | `encryptpassword`, `encryptpassword2`, `passwordmatches` | Not implemented. |
