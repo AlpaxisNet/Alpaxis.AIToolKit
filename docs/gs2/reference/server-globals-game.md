@@ -28,7 +28,7 @@ These forward to the `player` member of the same name. Parameters are those of t
 | `say2(text)` | Shows a text as a sign. |
 | `sendpm(text)` | Private message from the NPC-Server to the player. |
 | `setani(animation, params...)` | Sets the animation of the **script's NPC** if it has one (and the script is not a weapon), otherwise of the current player. |
-| `setbeltcolor(color)`, `setcoatcolor(color)`, `setshoecolor(color)`, `setskincolor(color)`, `setsleevecolor(color)` | Sets that colour by name. |
+| `setbeltcolor(color)`, `setcoatcolor(color)`, `setshoecolor(color)`, `setskincolor(color)`, `setsleevecolor(color)` | Sets that colour by name or, from client 7.048, as [`#rrggbb`](server-objects-player.md#hex-colors). |
 | `setgender("male" or "female")` | Sets the gender. |
 | `sethead(image)`, `setbody(image)` | Sets the head or body image. |
 | `setsword(image, power)`, `setshield(image, power)` | Sets image and power. |

@@ -48,6 +48,10 @@ GS2 looks like JavaScript or C, and that is the trap: names that seem obvious ma
 | Odd behaviour at run time | `docs/gs2/reference/runtime-semantics.md` |
 | The compiler refuses it | `docs/gs2/reference/compiler-reference.md` |
 | 3D maps (`.a3d`): parts, players, physics, `find3d`, `addbox3d` | `docs/gs2/3d/maps-in-short.md` first, details in `docs/gs2/3d/map-*.md` |
+| Players with a headset: hands, panels, parts to take, from client 7.048 | `docs/gs2/3d/vr-client.md`, `vr-server.md` |
+| Tile layers: walls of one layer, walking through one, heights of links, NPCs and areas | `docs/gs2/reference/tile-layers.md` |
+| Smooth movement in every picture: `onUpdate(seconds)`, from client 7.048 | `docs/gs2/reference/client-globals-events.md` |
+| Fonts of the server | `docs/gs2/reference/fonts.md` |
 | Other 3D: scenes, `MissionGroup`, sky and sun objects | `docs/gs2/3d/README.md` |
 | Hide or capture the mouse | `docs/gs2/reference/mouse-capture.md` |
 
@@ -63,8 +67,9 @@ These are index pages that link to smaller ones. `AGENTS.md` lists all pages. `d
 - **Who sees it?** `showimg` with index 200 or more, all images of NPCs and all particle emitters exist only on the computer that ran the code. Only weapon images 0 to 199 are copied to other players, and without their emitter. `triggerclient` reaches one player. For an effect that everyone nearby must see, let each client run the code: an animation that the player or NPC plays, or a short-lived NPC from `putnpc2` whose client part draws it.
 - `_("text")` translates only on the client. On the server it returns the text, so send the original text and translate it in the client part.
 - Since client 7.038 `openurl` and links in texts ask the player first, and only one question is open at a time: open a link from a click, not from a timer.
-- 3D maps need client 7.043 and a new GameServer; which name needs which version is in `docs/gs2/3d/README.md`. Ask for the version of the server before you use the newest names. In a client script test `gameversion > 7.0425`, not `>= 7.043`. For what is marked "client 7.045" test `gameversion > 7.0445`, and give a way without it when players may have an older client.
+- 3D maps need client 7.043 and a new GameServer; which name needs which version is in `docs/gs2/3d/README.md`. Ask for the version of the server before you use the newest names. In a client script test `gameversion > 7.0425`, not `>= 7.043`. For what is marked "client 7.045" test `gameversion > 7.0445`, for 7.048 `gameversion > 7.0475`, and give a way without it when players may have an older client.
 - `town.apx` and `town.nw` are two levels, so name a level with its ending. An animation needs none: `walk` is `walk.apa`.
+- `#rrggbb` as a colour of players and NPCs, and `z2` of links, NPCs and areas, need client 7.048 and the GameServer that belongs to it. Names of colours work everywhere.
 - The main folder of a server is `levels/`. A path that starts with `world/` finds nothing any more.
 - Values inside a `new Gui...Profile` block must be literals.
 - Client 7.022 renamed `graalversion` to `gameversion`, `GraalControl` to `GameControl`, `$pref::Graal::` to `$pref::game::` and more. The old names are being removed and then fail without a message. Never write them; list: `docs/gs2/reference/renamed-names.md`, whole server: skill `alpaxis-convert-names`.

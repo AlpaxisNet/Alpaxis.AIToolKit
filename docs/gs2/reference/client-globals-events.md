@@ -92,6 +92,8 @@ The event table has fixed positions; the index is only useful for reading engine
 | --- | --- | --- | --- |
 | `onCreated`, `onInitialized`, `onInitFrame` | the object | none | After the script loaded; see above. |
 | `onTimeOut` | the object | none | The timer set with `setTimer(seconds)` ran out. |
+| `onUpdate` | a weapon or NPC with `this.keepalive = true` | `seconds` | In every turn of the client, [below](#onupdateseconds). From client 7.048. |
+| `onVRStart`, `onVREnd`, `onVRButton`, `onVRGrab`, `onVRRelease` | weapons and NPCs | see [VR](../3d/vr-client.md#events) | A headset shows the map or not any more, its buttons and grips. From client 7.048. |
 | `onWeaponFired` | the selected weapon of the main player | none | The weapon key was pressed on foot. The weapon is placed so that its position is the player's centre minus half its size first. |
 | `onFiredOnHorse` | the selected weapon | none | The weapon key was pressed on a horse. |
 | `onMovementFinished` | the NPC | none | A `move()` with option bit 8 finished. |
@@ -99,5 +101,29 @@ The event table has fixed positions; the index is only useful for reading engine
 | `onAction<name>` | the main player's weapons (within 2 tiles) and the NPCs at the point | the `triggeraction` parameters | `triggeraction(x, y, "name", ...)` ran, here or on another client. The event name is `onAction` plus the action name; `serverside` and `servernpc` are never delivered. The source text is `player:account`. |
 | `onClassesDownloaded` | the object | none | The classes of the script finished downloading. |
 | `onReceiveData` | an HTTP request object | none | See [web requests](client-globals-files-sound-net.md#web-requests). |
+
+### onUpdate(seconds)
+
+Client side, from 7.048. An event for everything that has to go on all the time, such as smooth movement. A weapon or NPC turns it on with `this.keepalive = true` and off with `false`; without that it never runs. It comes in every turn of the client, which is more often than pictures are drawn and not at an even pace, so move things by `seconds`, the time since the last one.
+
+`application::frameupdated` is true when a picture was drawn since the last `onUpdate`. Leave the function when it is false, and the rest runs once per picture:
+
+```gs2
+//#CLIENTSIDE
+function onCreated() {
+  this.keepalive = true;
+  this.px = 100;
+  showimg(200, "block.png", this.px, 100);
+  changeimgvis(200, 4);
+}
+
+function onUpdate(seconds) {
+  if (!application::frameupdated) return;
+  this.px += 60 * seconds;
+  findimg(200).x = this.px;
+}
+```
+
+It runs for all scripts of the player one after the other, so a slow one slows the game down. For something that is needed a few times a second `setTimer()` is enough. In 3D maps [onMove3d and onCamera3d](../3d/map-client-character.md) come at a fixed point of every picture.
 
 For the contradictions with the older pages see [client globals](client-globals.md#differences-from-older-pages).

@@ -38,7 +38,7 @@ These go to **every database NPC** (the Control-NPC among them) first, then to t
 
 ## Events of 3D maps
 
-`onPlayerJumps3d`, `onPlayerLands3d` and `onPlayerClicks3d` in the scripts of the map, and `onClick3d`, `onPrompt3d`, `onPlayerTouchs3d`, `onPlayerEnter3d`, `onPlayerLeave3d`, `onStand3d`, `onCollide3d`, `onWalkEnds3d` and `onAnimationEnds3d` on a part: see [3D maps on one page](../3d/maps-in-short.md#functions).
+`onPlayerJumps3d`, `onPlayerLands3d` and `onPlayerClicks3d` in the scripts of the map, and `onClick3d`, `onPrompt3d`, `onPlayerTouchs3d`, `onPlayerEnter3d`, `onPlayerLeave3d`, `onStand3d`, `onCollide3d`, `onWalkEnds3d` and `onAnimationEnds3d` on a part: see [3D maps on one page](../3d/maps-in-short.md#functions). From client 7.048 also `onPlayerVRStart`, `onPlayerVREnd`, and on a part `onPlayerGrabs3d(hand)` and `onPlayerDrops3d(hand)`: see [VR](../3d/vr-server.md#events).
 
 ## Voice chat events
 
@@ -68,6 +68,8 @@ function onStoppedTalking(pl) {
 | `onPM(sender, line1, line2, ...)` | A player sends the NPC-Server a private message. | `params[0]` is the sender (a player object). The lines of the message follow, split at each `#b` (a new line). |
 | `onRCChat(part1, part2, ...)` | An RC types a line that starts with `/npc`. | The parts after `/npc`: separated by blanks, tabs and commas; a part in double quotes stays whole. For `/npcjail bob 2 "bad language"` the parts are `jail`, `bob`, `2` and `bad language`. |
 | `onServerListConnect()` | The connection to the list server is made. | None. |
+| `onServerUpdatePushed(version, seconds)` | The network has a newer build for this server. | The version, and the seconds until the server installs it and restarts, or `-1` when it does not do so by itself. |
+| `onItemDrop(level, x, y, item, z2)` | A player, a broken bush or vase or a baddy drops an item, with the server option [`itemdropevents`](server-options.md#items-and-drops). The item is not laid on the ground then. | The level, the place, the item's name (`greenrupee`) and the height among the tile layers, 0 for the ground (`z2` from GameServer 1.0.239). |
 
 ## Events raised per object
 
@@ -78,7 +80,7 @@ These are raised on the NPC, weapon or level NPC concerned. The member side of e
 | `onCreated()`, `onInitialized()` | Database NPCs at server start (`onCreated` first for all, then `onInitialized` when all NPCs exist); a level NPC when its level loads; an NPC a script puts with `putnpc2` gets `onCreated` (and `onInitialized` when it came back from its file). A weapon's `onCreated` when it is loaded. |
 | `onTimeout()` | The NPC or weapon whose timer ran out. |
 | `onPlayerEnters(player)` / `onPlayerLeaves(player)` | NPCs of the level (and the player's weapons get the level as the parameter). |
-| `onPlayerChats(message)` | NPCs of the player's level. `player` is the chatting player. |
+| `onPlayerChats(message)` | NPCs of the player's level or 3D map. `player` is the chatting player. |
 | `onPlayerTouchsMe()` | The NPC that was touched. |
 | `onPlayerTouchsOther()` | NPCs near the player that the player touches. Whether a parameter is passed is not verified. |
 | `onPlayerHurt()`, `onPlayerDies()` | NPCs near the player. |

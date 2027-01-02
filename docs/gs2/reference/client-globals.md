@@ -16,6 +16,8 @@ What the server (NPC-Server) offers is in [server globals](server-globals.md); t
 | [Level scripting](level-scripting.md) | `.apx` levels: `findspot`, `findarea`, `findzone`, marks, `loadtiledef`; `.apa` animations: `anipoint`, `onAniEvent` |
 | [Voice chat](voice-chat.md) | microphone preferences, `setmicrokeypressed`, `getmicrogain`, `mutevoice`, voice recognition (`setvoicewords`, `onVoiceWord`); the server side (`player.voicerange`, `onStartedTalking`, options) |
 | [Mouse capture](mouse-capture.md) | `capturemouse`, `hidemouse`, `onMouseCaptureMove` (client 7.043) |
+| [VR](../3d/vr-client.md) | `vractive`, `vrhead`, `vrhand`, `vrpointer`, `attachtohand`, `showvrpanel`, `onVRButton` (client 7.048) |
+| [Fonts of a server](fonts.md) | Own `.ttf` files for `showtext`, controls and HTML windows |
 | [3D maps](../3d/map-clientside.md) | `find3d`, `addbox3d`, `toscreen3d`, `look3d` and the others (client 7.043) |
 | [3D: own character, other players, shared values](../3d/map-client-character.md) and [screens, cameras](../3d/map-client-screens.md) | `body3d`, `camera3d`, `players3d`, `share3d`, `signal3d`, `showgui3d`, `addcamera3d` (from client 7.045) |
 | [Camera shots](camera-shots.md) | `playcamerashots`, `setcamerabars`, `shakecamera` (from client 7.045) |
@@ -230,6 +232,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `arccos` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `arcsin` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `attachplayertoobj` | function | [globals-player-world](client-globals-player-world.md) |
+| `attachtohand` | function | [VR](../3d/vr-client.md) |
 | `base64decode` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `base64encode` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `blockagain` | NPC function | [objects](client-objects.md) |
@@ -411,6 +414,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `hidemouse` | function | [mouse capture](mouse-capture.md) |
 | `hideplayer` | function | [globals-player-world](client-globals-player-world.md) |
 | `hidesword` | function | [globals-player-world](client-globals-player-world.md) |
+| `hidevrpanel` | function | [VR](../3d/vr-client.md) |
 | `hitnpc` | function | [globals-player-world](client-globals-player-world.md) |
 | `hitobjects` | function | [globals-player-world](client-globals-player-world.md) |
 | `hitplayer` | function | [globals-player-world](client-globals-player-world.md) |
@@ -564,7 +568,13 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `ontimeout` | event | [globals-events](client-globals-events.md) |
 | `ontoall` | event | [globals-events](client-globals-events.md) |
 | `ontranslationupdated` | event | [globals-events](client-globals-events.md) |
+| `onupdate` | event | [globals-events](client-globals-events.md) |
 | `onupdatepackagedownloaded` | event | [globals-events](client-globals-events.md) |
+| `onvrbutton` | event | [VR](../3d/vr-client.md) |
+| `onvrend` | event | [VR](../3d/vr-client.md) |
+| `onvrgrab` | event | [VR](../3d/vr-client.md) |
+| `onvrrelease` | event | [VR](../3d/vr-client.md) |
+| `onvrstart` | event | [VR](../3d/vr-client.md) |
 | `onwall` | function | [globals-player-world](client-globals-player-world.md) |
 | `onwall2` | function | [globals-player-world](client-globals-player-world.md) |
 | `onwashit` | event | [globals-events](client-globals-events.md) |
@@ -599,6 +609,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `radtodeg` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `randomstring` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `rc4_cipher` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
+| `recentervr` | function | [VR](../3d/vr-client.md) |
 | `regexescape` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regexmatch` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regexmatchall` | function | [strings](../basics/strings.md#regular-expressions) |
@@ -606,6 +617,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `regexreplace` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regexsplit` | function | [strings](../basics/strings.md#regular-expressions) |
 | `regextest` | function | [strings](../basics/strings.md#regular-expressions) |
+| `releasehand` | function | [VR](../3d/vr-client.md) |
 | `releasemouse` | function | [mouse capture](mouse-capture.md) |
 | `removeescapesfromfilename` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `removetiledefs` | function | [globals-player-world](client-globals-player-world.md) |
@@ -691,6 +703,9 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `setstatusimage` | function | [globals-variables](client-globals-variables.md) |
 | `setstreamingmode` | function | [globals-screen-input-gui](client-globals-screen-input-gui.md) |
 | `setsword` | function | [globals-player-world](client-globals-player-world.md) |
+| `setvrhand` | function | [VR](../3d/vr-client.md) |
+| `setvrmove` | function | [VR](../3d/vr-client.md) |
+| `setvrscale` | function | [VR](../3d/vr-client.md) |
 | `setzoomeffect` | NPC function | [objects](client-objects.md) |
 | `sha256` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `shieldpower` | NPC property | [objects](client-objects.md) |
@@ -715,6 +730,7 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `showterraingrid` | variable | [globals-variables](client-globals-variables.md) |
 | `showtext` | NPC function | [objects](client-objects.md) |
 | `showtext2` | NPC function | [objects](client-objects.md) |
+| `showvrpanel` | function | [VR](../3d/vr-client.md) |
 | `sortoffset` | NPC property | [objects](client-objects.md) |
 | `sprite` | NPC property | [objects](client-objects.md) |
 | `spritesimage` | variable | [globals-variables](client-globals-variables.md) |
@@ -763,7 +779,13 @@ Alphabetical. `variable ($pref)` entries are preferences; `NPC function` and `NP
 | `vectororthobasis` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `vectorscale` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
 | `vectorsub` | function | [globals-files-sound-net](client-globals-files-sound-net.md) |
+| `vibratehand` | function | [VR](../3d/vr-client.md) |
 | `visible` | NPC property | [objects](client-objects.md) |
+| `vractive` | variable | [VR](../3d/vr-client.md) |
+| `vravailable` | variable | [VR](../3d/vr-client.md) |
+| `vrhand` | function | [VR](../3d/vr-client.md) |
+| `vrhead` | function | [VR](../3d/vr-client.md) |
+| `vrpointer` | function | [VR](../3d/vr-client.md) |
 | `wasshooted` | variable | [globals-variables](client-globals-variables.md) |
 | `watercolorflags` | variable | [globals-variables](client-globals-variables.md) |
 | `waterheight` | variable | [globals-variables](client-globals-variables.md) |

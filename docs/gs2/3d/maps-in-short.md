@@ -30,6 +30,8 @@ area market at=0,10,0 size=10,10,4
 - X right, Y front, Z up, in meters. `at` is the **middle** of a shape: a box 4 high stands on the ground with z = 2. For a model it is the origin.
 - `size`: one number or `x,y,z`, above 0; a `plane` has `x,y`. A cylinder stands along Z. A `wedge` is a ramp that goes up towards +Y; a `cone` has its tip above. A `decal` with `picture=mark.png` puts the picture on whatever is in its box, seen from its +Z; it stops nothing. `at` is the middle of the box around them.
 - `turn`: degrees; one number turns around Z, or `x,y,z`.
+- `prism` with `sides=6` (3 to 16) is a standing shape with flat sides; `corner` is two walls that meet at `angle=90`, with `thick=0.2` and `round=yes` for a curve (both client 7.048 or newer).
+- `my.speed=12` on a part is `part.speed` in scripts of both sides; `yes` and `no` are 1 and 0 (client 7.048 or newer).
 - `color`: only `#RRGGBB` or `#RRGGBBAA` (last two = how solid). No color names.
 - Also for parts: `visible=no`, `solid=no`, `group=village/house_1`, `class=lift` (a server class the part joins).
 - A part can have a script: `:` at the end of its line, the script with a tab before every line, then a line `end`. In it `this` is the part.
@@ -135,6 +137,8 @@ area market at=0,10,0 size=10,10,4
 | `mover` | read only; the player whose client moves the loose part now, or `null` |
 | `steerx`, `steery` | read only; what the driver does, `-1` to `1`: to the right and ahead; `0` without a driver (GameServer 1.0.160 or newer) |
 | `mass` | read and write, kilograms; above 0 the part falls, rolls and collides, 0 stands still; `mass=5` in the map file |
+| `grab`, `gripat`, `gripturn` | read and write; whether players with a headset can take the part into a hand, and its place `"x,y,z"` and turn there; `""` for as it was to the hand |
+| events `onPlayerGrabs3d(hand)`, `onPlayerDrops3d(hand)` | in the script of a part with `grab`, when a hand, `"left"` or `"right"`, takes it or lets go; `player` is that player |
 | `speedx speedy speedz` | read and write, meters a second, only with a mass |
 | event `onCollide3d(other, speed)` | in the script of a part, when a part with a mass begins to touch it or it touches another |
 | event `onClick3d()` | in the script of a part, when a player clicks it; `player` is that player |
@@ -184,6 +188,7 @@ After `//#CLIENTSIDE` in a weapon or NPC, for what only this player sees; never 
 - `toscreen3d(x, y, z)`: where a place of the map is in the view, an object with `x y` in pixels and `distance`, or `null` behind the camera; for health bars, markers and arrows (client 7.043 or newer).
 - `sit3d(part, x, y, z)`, `stand3d()`, `seat3d()`: seats on own parts; an own part with `drive` (and `drivepower`, `mass`) is a vehicle for this player alone, for single-player maps (client 7.045 or newer).
 - `newmesh3d()` and `addmesh3d(mesh, x, y, z)` as above, for this player alone; `part.mesh` of the server can only be read (client 7.045 or newer).
+- VR (client 7.048 or newer, see [VR](vr-client.md)) works in every 3D map without a script: clicks, prompts and things on `right_hand` and `left_hand` follow the controllers. `vractive`, `vrhead()`, `vrhand(hand)`, `vrpointer(hand)`, `vibratehand(hand, strength, seconds)`, `setvrhand(hand, "glove.glb", "glove_closed.glb")`, `attachtohand(part, hand)`, `releasehand(hand)`, `showvrpanel(control, x, y, z, width, turn)`, `setvrmove("teleport")`, `setvrscale(scale)`, with the events `onVRStart()`, `onVREnd()`, `onVRButton(hand, button, down)`, `onVRGrab(hand, part)` and `onVRRelease(hand, part)`; `hand` is `"left"` or `"right"`, in these events 0 or 1. Players take parts of the map with `grab=yes` by the grip, without a script.
 - Parts have `move3d`, `turn3d`, `lookat3d` and `clone3d` (both client 7.043 or newer), `resize3d`, `animate3d`, `attach3d` (own parts, on a part or on `player`), `destroy` (own parts) and the properties above without `driving`, `speedx` and `group`; `mass`, `drive` and `drivepower` can be written for own parts; `islocal` is `true` for own parts, `movedhere` while this client moves a part of the server.
 - GLB parts play several animations at once: `part.playlayer3d(layer, animation, bones, weight, fadein, fadeout, speed, end)` with `bones` such as `upperbody` or `left_arm,right_arm` and `end` `loop`, `once` or `hold`; `changelayer3d(layer, weight, seconds, speed)`, `stoplayer3d(layer, seconds)`. `part.reach3d(limb, x, y, z, seconds, weight)` bends `left_hand`, `right_hand`, `left_foot` or `right_foot` to a place, `part.gaze3d(x, y, z, seconds, weight, turn, tilt)` turns the head there; `stopreach3d(limb, seconds)` and `stopgaze3d(seconds)` end it. `animationspeed` and `animationblend` belong to `animation`.
 - `showgui3d(part, control, side, width, height)` shows a control (with buttons, lists, text fields, or a `GuiHtmlCtrl`) on a side of a part, where it can be clicked and typed in; sides `front back left right top bottom slope`; returns a screen with `glow` (0 lit by the map, 1 shines), `opacity`, `background`, `ontop`, `reach`, `rate`, `soundradius` (20) and `soundvolume` (1) of its videos and web pages, `visible`, `active`, `destroy()`. At most 32. A `<video>` or `<iframe>` (YouTube too) of a `GuiHtmlCtrl` plays on it with sound by distance; pause it with `embedcommand(id, "pause")`.
@@ -191,6 +196,11 @@ After `//#CLIENTSIDE` in a weapon or NPC, for what only this player sees; never 
 - Event `onClick3d(part, x, y, z)` in the client script: the player clicked a part.
 
 Everything else of this page does not exist there. More: [client scripts](map-clientside.md), [the own character, other players and shared values](map-client-character.md), [screens and cameras](map-client-screens.md).
+
+## Chat and changed files
+- Chat works as in a 2D level: an NPC in the map gets `onPlayerChats(message)`, and `player.chat` is the text over the head.
+- `player.enable3d("other.a3d")` also takes a player who is in a 3D map to another one.
+- When the `.a3d` file of a map is uploaded again, its players stay where they are and see the new map. It starts as the file says: parts that scripts added and changes they made are gone, so a script that builds something builds it again in `onLevelFileUpdated(filename)`, which every database NPC gets. A changed `.glb` is used for what players walk on as soon as it is uploaded.
 
 ## Usual mistakes
 1. **The script is not in the map.** A database NPC has to call `this.warpto("name.a3d", 0, 0)` in `onCreated` and use parts from `onTimeout` or `onPlayerEnters` on. Otherwise `find3d` gives `null`.

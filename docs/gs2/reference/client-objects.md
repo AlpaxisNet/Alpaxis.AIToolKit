@@ -120,7 +120,7 @@ function onCreated() {
 | `ani` | object | read, write | Current animation. Takes a name or, from client 7.025, the `ani` of another object (`this.ani = player.ani;`), without its parameters. `aniparams` (text) and `anistep` (integer) are read only. |
 | `dir` | integer | read, write | 0 up, 1 left, 2 down, 3 right. |
 | `body`, `bodyimg`, `head`, `headimg`, `shield`, `sword` | text | read, write | Look images. |
-| `colors` | object | read | The colour slots (skin, coat, sleeves, shoes, belt). `attr` holds the attributes `attr[1]` to `attr[255]` (see [Animations](../formats/older-animations.md#82-attributes-attr1attr255)). |
+| `colors` | object | read | The colour slots (skin, coat, sleeves, shoes, belt); from client 7.048 each also takes [`#rrggbb`](server-objects-player.md#hex-colors). `attr` holds the attributes `attr[1]` to `attr[255]` (see [Animations](../formats/older-animations.md#82-attributes-attr1attr255)). |
 | `sprite` | integer | read, write | |
 | `gmap` | object | read | The gmap the object is on. |
 | `attachedtoobject` | object | read | `attachid`, `attachtype` (integers) describe the attachment. |

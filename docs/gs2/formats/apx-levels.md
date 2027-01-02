@@ -62,7 +62,7 @@ A level is 64 by 64 tiles unless [`size`](#size) says otherwise. Positions are i
 | | `id`: a number above 0 for a further tileset, [below](#tilesets) | the first tileset |
 | `settings` | `music`, `volume`, `light`, `weather`, `pk`, `sparring`, `zoom`, [below](#settings) | those of the map, if it is on one |
 | `layer <number>:` | rows of tiles, [below](#tiles) | |
-| | `name`, `above`, `opacity`, `color`, `fade`, [below](#names-and-looks-of-layers) | a plain layer |
+| | `name`, `above`, `opacity`, `color`, `fade`, `blocks`, [below](#names-and-looks-of-layers) | a plain layer |
 | | `tileset`: the `id` of the layer's [tileset](#tilesets) | the first tileset |
 | `turns <number>:` | rows of [turned tiles](#turned-tiles) of the layer with that number | no tile is turned |
 | `link` | `x`, `y`, `width`, `height` in whole tiles | `width=1`, `height=1` |
@@ -70,6 +70,7 @@ A level is 64 by 64 tiles unless [`size`](#size) says otherwise. Positions are i
 | | `at`: the [named spot](#named-spots) of that level where the player arrives | none |
 | | `newx`, `newy`: where the player arrives without a spot, a number, `playerx` or `playery` | 0 |
 | | `newlayer`, `layer` | 0 |
+| | `z2`: the height among the [tile layers](../reference/tile-layers.md#links-and-npcs-on-a-layer) at which the link works, 0 for the ground; client 7.048 and later | at every height |
 | `spot <name>` | `x`, `y` with a fraction, `dir`, `layer`, [below](#named-spots) | keeps the player's direction, `layer=0` |
 | `sign` | `x`, `y` in whole tiles, `layer`; the block is the text | `layer=0` |
 | `chest` | `x`, `y` in whole tiles, `layer` | `layer=0` |
@@ -78,9 +79,11 @@ A level is 64 by 64 tiles unless [`size`](#size) says otherwise. Positions are i
 | `baddy` | `x`, `y` with a fraction, `type`, `layer` | `type=0`, `layer=0` |
 | | the block has up to three lines: on sight, when hurt, on attack; an empty line is a verse without text | |
 | `area <name>` | `x`, `y`, `width`, `height` with a fraction, [below](#named-areas) | `width=1`, `height=1` |
+| | `z2`: the height among the [tile layers](../reference/tile-layers.md#links-and-npcs-on-a-layer) at which the area counts, 0 for the ground; client 7.048 and later | at every height |
 | `road <name>:` | points of a line, and how it looks: a road, bridge, ramp or platform at a height, [below](#roads-and-walls) | on the ground, `width=4` |
 | `wall <name>:` | points of a line, and how it looks: a straight or bent wall, or a plateau, [below](#roads-and-walls) | `width=1`, `height=3` |
 | `npc`, `npc <name>` | `x`, `y` with a fraction, `image`, `class`, `layer`; the block is the script, [below](#names-and-classes-of-npcs) | no name, no image, no class, `layer=0` |
+| | `z2`: the height among the [tile layers](../reference/tile-layers.md#links-and-npcs-on-a-layer) at which players meet the NPC and at which it is drawn, 0 for the ground; client 7.048 and later | players at every height |
 | `heights:` | heights of the ground, one for every 8 tiles, [below](#ground) | flat |
 | `terrain` | `seed`, `base`, `height`, `chaos`, `evenborders`, `levelheight`, `levelchaos`: generated hills, [below](#ground) | flat |
 | `heightmap:`, `seeds:` | the ground every 64 tiles, and a seed for each such part, [below](#ground) | made from `terrain` |
@@ -183,6 +186,7 @@ area shop x=20 y=10 width=12 height=8
 - A player is inside while the middle of their body is, 1.5 tiles right of and 2 tiles below their `x` and `y`.
 - `width` and `height` are 1 without a value. An area ends at the edge of its level.
 - Areas may lie over each other. A player can be in several at once.
+- `z2`, a whole number from 0 to 200, is a height among the [tile layers](../reference/tile-layers.md#links-and-npcs-on-a-layer): with `area bridge x=20 y=10 width=12 height=3 z2=1` only players whose `player.z2` is 1 are in the area, with `z2=0` only those on the ground. Without it the area counts at every height. Client 7.048 and GameServer 1.0.239 or newer.
 - The name has letters, digits, `_` and `-`. It is found in any case of its letters. Of two areas with one name in a level the first counts for `findarea`.
 
 ```gs2
@@ -195,7 +199,7 @@ function onPlayerLeavesArea(area) {
 }
 ```
 
-The events reach the player's weapons and the NPCs of the area's level. `level.findarea("shop")` gives the area, `player.areas` the ones a player is in. The server can move an area, change its size and switch it off, for everyone until the level is loaded again. See [Level scripting](../reference/level-scripting.md#areas-of-a-level).
+The events reach the player's weapons and the NPCs of the area's level. `level.findarea("shop")` gives the area, `player.areas` the ones a player is in. The server can move an area, change its size and its `z2`, and switch it off, for everyone until the level is loaded again. See [Level scripting](../reference/level-scripting.md#areas-of-a-level).
 
 ## Roads and walls
 
@@ -468,14 +472,16 @@ end
 | `opacity` | 0 (invisible) to 1 | 1 |
 | `color` | Red, green and blue from 0 to 1, multiplied with the picture. `0.5,0.5,0.8` looks like night | `1,1,1` |
 | `fade` | `yes`: the layer fades out while the player stands under one of its tiles and comes back afterwards. Only that player sees it fade | `no` |
+| `blocks` | `no`: players, NPCs, shots and light pass the blocking tiles of the layer. It is drawn where it always was, under the players without an `above` | `yes` |
 
 - They work on layer 0 too. `layer 0 color=0.6,0.6,1:` makes the ground bluish.
 - They need no tiles: `layer 2 name=bridge` alone is a layer that scripts fill later.
+- With `blocks=no` only the types that block (4, 20, 21 and 22, see [types of tiles](apt-tilesets.md#types-of-tiles)) stop counting. Water, lava, swamp, chairs, lower halves of beds and the walking speed of the layer work as before, and so do things that can be lifted or cut. What a layer without `blocks=no` has at the same place still blocks, and nobody walks past the edge of a level. Client 7.048 and later; for older clients the layer blocks.
 - On a map every level has its own. The colour of one level ends exactly at its edge.
 - The whole layer fades, in the level the player is in. For houses that fade one by one, put their roofs on different layers.
 - From an `.nw` a layer comes without any of this, and it is lost when the level is saved as one. A `.tmx` keeps name and opacity in both directions.
 
-**In scripts** `level.findtilelayer("roofs")` gives the layer by its name and `level.tilelayers[1]` by its number. On the server, writing `red`, `green`, `blue`, `alpha` or `z2` (the height of `above`) changes the layer for everyone in the level and for those who come later, until the level is loaded again:
+**In scripts** `level.findtilelayer("roofs")` gives the layer by its name and `level.tilelayers[1]` by its number. On the server, writing `red`, `green`, `blue`, `alpha`, `z2` (the height of `above`) or `blocks` changes the layer for everyone in the level and for those who come later, until the level is loaded again. `level.tilelayers[1].dontblock()` and `blockagain()` do the same as writing `blocks`:
 
 ```gs2
 function onSunset() {

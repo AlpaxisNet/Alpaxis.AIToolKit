@@ -178,7 +178,8 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 
 | Name | Type | Meaning |
 | --- | --- | --- |
-| `$pref::video::fps` | integer | Frames drawn per second, `21` to `480`, `60` by default (`0` before client 7.039). `0` and anything up to `20` draw once per game tick. Saved with the player's settings. The game tick does not change, so scripts, timers and movement speed stay the same: your own player and the camera move smoothly between ticks; other players, NPCs, images and projectiles still move at the tick rate. |
+| `$pref::video::vsync` | boolean | Since client 7.048. `true` (the default) draws one frame for every refresh of the monitor and shows it with that refresh; `$pref::video::fps` then does not count. `false` draws at the pace of `$pref::video::fps`, which answers keys and the mouse slightly sooner. Counts at once, in 2D and 3D. Saved with the player's settings. |
+| `$pref::video::fps` | integer | Frames drawn per second while `$pref::video::vsync` is off, `21` to `480`, `60` by default (`0` before client 7.039). `0` and anything up to `20` draw once per game tick. Saved with the player's settings. The game tick does not change, so scripts, timers and movement speed stay the same: your own player and the camera move smoothly between ticks; other players, NPCs, images and projectiles still move at the tick rate. |
 | `$pref::video::shadowquality` | integer | Since client 7.039. Shadows of [lights](client-shaders.md#shadows-on-the-ground): `0` none, `100` (the default) in full. Lower values are faster and coarser; below `50` the simpler shadows of `shadow(place, i)` are off too. |
 | `$pref::video::maxlights` | integer | Since client 7.039. The most lights in view that reach the shaders, `4` to `36` (the default). Suns do not count. |
 | `$pref::video::antialias` | integer | Since client 7.043. Edges of 3D pictures: `0` not smoothed, `1` a fast filter over the picture, `2`, `4` (the default) or `8` samples a pixel. Where samples are not possible (browser, phones) the last three do the same as `1`. Shows at once. |
@@ -186,6 +187,9 @@ Voice chat adds more preferences, all saved with the settings; `voiceoutputdevic
 | `$pref::video::sunshadows` | integer | Since client 7.043. Shadows of the sun in 3D maps: `0` none, `1` near the camera, `2` (the default) far ones too. |
 | `$pref::video::glow` | boolean | Since client 7.043. Whether bright places of 3D maps glow (default `true`). |
 | `$pref::video::creases` | boolean | Since client 7.043. Whether corners between things in 3D maps are darkened (default `true`); only computers draw it. |
+| `$pref::video::vr` | boolean | Since client 7.048. `true` shows 3D maps in the headset of the player, `false` (the default) in the window. A script that sets it to `true` only asks: it stays `false` until the player says yes. See [VR](../3d/vr-client.md#turning-it-on). |
+| `$pref::video::vrturn` | integer | Since client 7.048. By how many degrees the stick turns a player with a headset, `0` to `180`; `30` by default, `0` turns smoothly. |
+| `$pref::video::vrmove` | text | Since client 7.048. How a player with a headset [gets around](../3d/vr-client.md#getting-around): `smooth`, `teleport` or `seated`; empty (the default) is what the map says with `setvrmove()`. |
 | `$pref::video::defaultguistyle` | text | Style of in-game windows. Assigning a different value raises `onDefaultStyleChanges(style)`. |
 | `$pref::video::externalguistyle` | text | Style of external windows. Raises `onExternalStyleChanges(style)`. |
 | `$pref::video::screenshotformat` | text | Format of manual screenshots. |

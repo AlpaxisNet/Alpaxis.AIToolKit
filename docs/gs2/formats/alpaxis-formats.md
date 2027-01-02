@@ -21,6 +21,7 @@ The client reads them from version 7.031 (`.apu` from 7.033, `.a3d` from 7.043, 
 | Tileset | `.apt` | a picture and `addtiledef` | `APXTILES 1` | GameServer and client |
 | Shader | `.apshader` | none | `APXSHADER 1` | client |
 | Update package | `.apu` | `.gupd` (not in client 7.036) | `APXPACKAGE 1` | GameServer and client |
+| NPC file | `npcs/npc….txt`, `putnpcs/….npcs` | the same names with `GRNPC001` or `ALPAXISPUTNPCS001` | `APXNPCS 2` | GameServer, see [NPC files](npc-files.md) |
 
 - The files are plain text. A line is one thing: a link, a sign, a sprite, a frame.
 - **The first line decides how a file is read, the extension how it is written.** A file called `town.nw` that begins with `APXLEVEL 1` is read as an Alpaxis level.
@@ -162,11 +163,14 @@ A server that was set up before tileset files existed needs a `file` line for th
 | `SUBPACKAGE`, `ACCOUNTS a,b`, `FLAG key=value` | `include`, `accounts a b`, `flag key value` |
 | `ISMAINEXECUTABLE`, `SIGNATURE` | `program <file> signature=` |
 | `MAPIMG`, `MINIMAPIMG`, `NOAUTOMAPPING`, `LOADFULLMAP` | `image`, `minimap`, `noautomap`, `loadall` |
+| `STARTX`, `X`, `NICK`, `HP` and the other lines of an NPC file | `start`, `place`, `look`, `stats` and the other [elements of an NPC](npc-files.md) |
+| `FLAG name=value` | a line of `variables:` |
+| `NPCSCRIPT` … `NPCSCRIPTEND` | `script:` … `end` |
 
 
 ## Versions and unknown parts
 
-- A program reads files up to its own version, which is 2 for levels and maps and 1 for animations, tileset files and update packages. A file with a higher one is refused.
+- A program reads files up to its own version, which is 2 for levels, maps and [NPC files](npc-files.md) and 1 for animations, 3D maps, tileset files and update packages. A file with a higher one is refused.
 - A level with [turned tiles](apx-levels.md#turned-tiles), a [tileset](apx-levels.md#tilesets) that has an `id` or is a [tileset file](apt-tilesets.md), or a [`size`](apx-levels.md#size) of its own begins with `APXLEVEL 2`, so that a program that would show it wrong refuses it. All other levels are written as `APXLEVEL 1`. A map with [floors](apm-maps.md#floors) or a tileset file begins with `APXMAP 2`.
 - A new element or a new named value does not raise the version. A program skips an element it does not know, together with its block, and shows the rest. So a file with something new in it still works on a program that is a little older.
 - The version goes up only for something that changes what the other lines mean.
@@ -185,6 +189,9 @@ The server writes the reason and the file's name to its log, the client to its c
 | `Line … has no word` | the line is only a `:` |
 | `The map has no size` | `size` is missing or one of its numbers is not at least 1 |
 | `The tileset has no image` | `image` is missing |
+| `The file of a database NPC holds … NPCs` | a file in `npcs/` has none or more than one |
+| `… is no value for … of …`, `… is no list of numbers` | a number or `yes` of an NPC file is something else |
+| `The level's name is missing` | a file in `putnpcs/` has no `level` line |
 | `The type … is a built-in one` | a `type` line of a tileset file has the name of a [built-in type](apt-tilesets.md#types-of-tiles) |
 | `There is no type …` | a `tiles` line has a number that is not in the table of types |
 
